@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+---
+
+## v2.13.0 — 2026-12-21
+
 ### Modifié
 
 - **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
