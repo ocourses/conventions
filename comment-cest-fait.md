@@ -1,0 +1,62 @@
+<!-- LTeX: language=fr-FR -->
+
+# Comment ce cours est fait
+
+Ce texte s'adresse au **lecteur** d'un cours — étudiant ou simple curieux. Il
+explique comment le cours est écrit, relu et mis à jour. Les documents qu'il
+cite sont publics : chacun peut aller y voir le détail.
+
+## Des règles écrites, ouvertes et versionnées
+
+Le cours n'est pas rédigé au fil de la plume : il suit des règles explicites,
+publiées dans ce dépôt, et un gabarit de composition, publié à côté.
+
+- **Les conventions** (ce dépôt) disent quel texte autour des énoncés, dans
+  quel ordre, avec quelles notations : le socle commun est dans
+  [`communes.md`](communes.md), puis un fichier par support —
+  [`poly.md`](poly.md) pour le polycopié, [`slides.md`](slides.md) pour les
+  transparents, [`td.md`](td.md) pour les TD, [`exam.md`](exam.md) pour les
+  sujets d'examen.
+- **Le template** ([`ocots/latex-template`](https://github.com/ocots/latex-template))
+  dit comment tout cela se compose : commandes, environnements, rendu.
+
+Le fil conducteur des conventions, en une phrase : on n'enchaîne jamais des
+énoncés sans texte autour — chaque théorème est amené par une phrase qui dit
+pourquoi il arrive, et suivi d'une phrase qui exploite ce qu'il apporte.
+
+Chaque cours **épingle une version** de ces règles : sa propre page « Comment
+ce cours est fait » indique laquelle, et c'est celle-ci qui fait foi pour lui
+— pas nécessairement la plus récente.
+
+## Une méthode de relecture explicite
+
+Le cours est relu par passes, selon une méthode écrite dans
+[`methode.md`](methode.md). En résumé :
+
+- une passe est **soit de forme, soit de fond**, jamais les deux mêlangées —
+  le fond mathématique n'est jamais modifié sans validation humaine explicite ;
+- le travail avance par **salves** petites et cohérentes, chacune vérifiée et
+  relue avant d'être enregistrée ;
+- les règles qui peuvent l'être sont **vérifiées par un outil**
+  ([`ocots-lint`](https://github.com/ocourses/lint)) ; les autres — souvent les
+  plus importantes — se relisent à l'œil, l'outil ne certifie rien ;
+- chaque passe laisse une **trace** : ce qui était décidé, ce qui a changé, ce
+  qui reste à vérifier.
+
+## Une rédaction assistée d'un agent, sous validation humaine
+
+La rédaction et les relectures sont menées **avec l'assistance d'un agent
+conversationnel**. L'agent propose ; il ne décide pas. Toute modification est
+relue et validée par l'auteur avant d'être intégrée — chaque changement passe
+par une *pull request* visible sur le dépôt du cours, où l'on peut lire ce qui
+a changé, pourquoi, et ce qui a été vérifié.
+
+Les règles communes que suivent les agents elles-mêmes sont publiées dans
+[`ocots/agent-rules`](https://github.com/ocots/agent-rules) : une seule source
+de vérité, des commits atomiques, l'auteur seul fusionne.
+
+## Signaler une erreur
+
+Le cours indique l'adresse de son dépôt public sur son site et dans son PDF.
+C'est là qu'ouvrir une *issue* pour signaler une erreur, en précisant si
+possible la page et la section concernées.
