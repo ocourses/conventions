@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **C7** (`communes.md`) : s'assurer qu'un énoncé formalisé en Lean dit la même chose que le texte. Relecture, définitions reliées à Mathlib, modèles, modèles limites et contre-modèles. La page du lecteur (`comment-cest-fait.md`) l'explique en bref.
+
 ---
 
 ## v2.13.0 — 2026-12-21

@@ -55,6 +55,19 @@ Les règles communes que suivent les agents elles-mêmes sont publiées dans
 [`ocots/agent-rules`](https://github.com/ocots/agent-rules) : une seule source
 de vérité, des commits atomiques, l'auteur seul fusionne.
 
+## Des énoncés vérifiés par ordinateur
+
+Certains cours donnent une version **formelle** d'une partie de leurs énoncés,
+dont un assistant de preuve (Lean) vérifie la démonstration. L'ordinateur
+vérifie la preuve ; il ne sait pas si l'énoncé formel dit la même chose que la
+phrase du cours.
+
+La règle [C7](communes.md#c7--énoncés-formalisés--sassurer-quils-disent-la-même-chose-que-le-texte)
+dit comment s'en assurer : l'auteur relit les énoncés formels, relie ses
+définitions à celles de la bibliothèque commune, et met les énoncés à l'épreuve
+par des exemples. Un **modèle** vérifie les hypothèses ; un **contre-modèle**
+montre qu'on ne peut pas retirer l'une d'elles.
+
 ## Signaler une erreur
 
 Le cours indique l'adresse de son dépôt public sur son site et dans son PDF.

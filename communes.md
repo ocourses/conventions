@@ -388,3 +388,49 @@ Signalé par l'outil (C6).
 conventions françaises de liste (tirets cadratins, espacement resserré) ne
 s'appliquent pas, et c'est `\setlist` qui gouverne. **Ce réglage ne se
 « corrige » pas.**
+
+---
+
+## C7 — Énoncés formalisés : s'assurer qu'ils disent la même chose que le texte
+
+Un assistant de preuve (Lean) garantit qu'une preuve démontre l'énoncé
+**formel**. Il ne garantit pas que cet énoncé dit la même chose que la phrase du
+cours : une définition mal traduite ou une hypothèse en trop passe sans
+message. Cette correspondance ne se démontre pas ; elle s'établit par des
+vérifications indépendantes.
+
+1. **Relire** les définitions et les énoncés formels à côté du texte, sans les
+   preuves. C'est l'auteur qui valide.
+2. **Relier les définitions** à celles de la bibliothèque (Mathlib) : pour
+   chaque notion réécrite dans le cours, un théorème d'équivalence.
+3. **Mettre l'énoncé à l'épreuve** par des modèles et des contre-modèles,
+   formalisés eux aussi, avec les mêmes définitions que l'énoncé.
+4. Si un doute reste, **faire retraduire à l'aveugle** l'énoncé formel par
+   quelqu'un, ou un agent, qui n'a pas lu le texte, puis comparer. Un indice de
+   plus, pas une preuve.
+
+### Ce que chaque exemple détecte
+
+| Exemple | Ce qu'il montre | L'erreur qu'il détecte |
+|---|---|---|
+| **modèle** | un objet vérifie toutes les hypothèses | des hypothèses contradictoires |
+| **modèle limite** | il les vérifie de justesse | une hypothèse trop forte |
+| **contre-modèle** | il vérifie toutes les hypothèses sauf une, et la conclusion est fausse | une hypothèse superflue, une conclusion toujours vraie |
+
+Pour « toute suite croissante et majorée converge », une suite constante est un
+modèle limite. Sans elle, écrire « strictement croissante » par erreur dans
+l'énoncé formel ne se verrait pas : les modèles strictement croissants
+conviennent encore.
+
+Un contre-modèle par hypothèse, **quand elle est nécessaire**. Si l'on n'en
+trouve pas, l'hypothèse est peut-être superflue, ou seulement commode pour la
+preuve : le dire.
+
+### L'exemple formel dit tout ce que dit son texte
+
+Si le texte affirme qu'une suite est majorée par 2 et n'est pas croissante,
+l'énoncé formel de l'exemple contient les deux. Sinon, la marque « formalisé »
+promet plus que ce qui est vérifié.
+
+Dans le texte du cours, un contre-exemple suit la règle
+[P6](poly.md#p6--remark-vs-example).
