@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+---
+
+## v2.14.0 — 2026-12-22
+
 ### Ajouté
 
 - **C7** (`communes.md`) : un cours ouvert, reproductible et versionné. La règle renvoie aux règles communes aux cours et à la recherche (`open-documents.md` de `ocots/agent-rules`) et dit ce qu'elles donnent dans un cours. La page du lecteur (`comment-cest-fait.md`) dit ce qui est vérifié, ce qui ne l'est pas, et invite à contribuer ; la section « Signaler une erreur » y est intégrée.
