@@ -388,3 +388,40 @@ Signalé par l'outil (C6).
 conventions françaises de liste (tirets cadratins, espacement resserré) ne
 s'appliquent pas, et c'est `\setlist` qui gouverne. **Ce réglage ne se
 « corrige » pas.**
+
+---
+
+## C7 — Un cours ouvert, reproductible et versionné
+
+Un cours n'est pas un document figé : c'est un projet versionné, qui évolue, que
+chacun peut vérifier, refaire et critiquer. Il suit les règles communes aux
+cours et à la recherche, dans
+[`open-documents.md`](https://github.com/ocots/agent-rules/blob/main/open-documents.md)
+(`ocots/agent-rules`) : ce que le cours dit de ses vérifications (`OPN`), les
+preuves formelles (`FRM`), la reproduction (`RPR`), les contributions (`CTB`).
+
+Ce fichier ne les recopie pas. Ce qu'elles donnent dans un cours :
+
+- **Plusieurs moyens augmentent la confiance**, et aucun ne suffit seul :
+  démonstration rédigée, preuve en Lean, modèles et contre-modèles, TP et
+  figures que l'on peut relancer. Aucun n'est exigé pour chaque énoncé.
+- **Le cours ne dit que ce qui a été vérifié.** En particulier, les énoncés
+  écrits en Lean ne sont pas tous relus par l'auteur : on le dit.
+- **Le lecteur est invité à contribuer**, étudiant compris : un doute ou une
+  question suffit pour ouvrir une issue dans le dépôt public.
+- **Les sources du texte ne sont pas publiées** (`OPN5`) : le texte est déjà en
+  entier dans le PDF et sur le site. On peut refaire les preuves et les calculs,
+  pas la composition du document.
+
+### Modèles et contre-modèles
+
+Un énoncé important gagne à être mis à l'épreuve : un modèle, un modèle limite
+qui vérifie les hypothèses de justesse, un contre-modèle par hypothèse quand
+elle est nécessaire. `FRM3` dit quelle erreur chacun détecte.
+
+Pour « toute suite croissante et majorée converge », une suite constante est un
+modèle limite : elle est croissante sans l'être strictement. La suite des
+entiers et $((-1)^n)$ sont les deux contre-modèles.
+
+Dans le texte du cours, un contre-exemple suit la règle
+[P6](poly.md#p6--remark-vs-example).

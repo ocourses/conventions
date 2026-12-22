@@ -209,7 +209,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 
 | Fichier | État |
 |---|---|
-| `communes.md` | `C1`–`C6` — relues avec l’auteur |
+| `communes.md` | `C1`–`C6` — relues avec l’auteur ; `C7` — à relire |
 | `poly.md` | `P1`–`P14` — toutes relues avec l’auteur, éprouvées sur deux cours |
 | `methode.md` | v1 |
 | `td.md` | `TD1`–`TD9` — toutes relues avec l’auteur |
