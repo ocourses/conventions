@@ -409,6 +409,9 @@ Ce fichier ne les recopie pas. Ce qu'elles donnent dans un cours :
   écrits en Lean ne sont pas tous relus par l'auteur : on le dit.
 - **Le lecteur est invité à contribuer**, étudiant compris : un doute ou une
   question suffit pour ouvrir une issue dans le dépôt public.
+- **Les sources du texte ne sont pas publiées** (`OPN5`) : le texte est déjà en
+  entier dans le PDF et sur le site. On peut refaire les preuves et les calculs,
+  pas la composition du document.
 
 ### Modèles et contre-modèles
 
