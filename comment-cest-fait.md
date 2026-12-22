@@ -55,21 +55,29 @@ Les règles communes que suivent les agents elles-mêmes sont publiées dans
 [`ocots/agent-rules`](https://github.com/ocots/agent-rules) : une seule source
 de vérité, des commits atomiques, l'auteur seul fusionne.
 
-## Des énoncés vérifiés par ordinateur
+## Plusieurs façons de vérifier, aucune parfaite
 
-Certains cours donnent une version **formelle** d'une partie de leurs énoncés,
-dont un assistant de preuve (Lean) vérifie la démonstration. L'ordinateur
-vérifie la preuve ; il ne sait pas si l'énoncé formel dit la même chose que la
-phrase du cours.
+Rien ne garantit qu'un cours est sans erreur. Plusieurs moyens augmentent la
+confiance, chacun à sa manière :
 
-La règle [C7](communes.md#c7--énoncés-formalisés--sassurer-quils-disent-la-même-chose-que-le-texte)
-dit comment s'en assurer : l'auteur relit les énoncés formels, relie ses
-définitions à celles de la bibliothèque commune, et met les énoncés à l'épreuve
-par des exemples. Un **modèle** vérifie les hypothèses ; un **contre-modèle**
-montre qu'on ne peut pas retirer l'une d'elles.
+- les **démonstrations rédigées**, que l'on peut relire et refaire ;
+- pour une partie des énoncés, une preuve en **Lean**, vérifiée par
+  ordinateur ;
+- des **modèles**, qui vérifient les hypothèses d'un énoncé, et des
+  **contre-modèles**, qui montrent qu'on ne peut pas retirer l'une d'elles ;
+- des **calculs et des figures** que l'on peut relancer.
 
-## Signaler une erreur
+Lean vérifie la preuve de l'énoncé *formel* ; il ne sait pas si cet énoncé dit
+la même chose que la phrase du cours. L'auteur ne relit pas systématiquement
+cette correspondance : comparer les deux est une bonne façon de contribuer.
 
-Le cours indique l'adresse de son dépôt public sur son site et dans son PDF.
-C'est là qu'ouvrir une *issue* pour signaler une erreur, en précisant si
-possible la page et la section concernées.
+## Un cours ouvert, qui évolue
+
+Le cours n'est pas figé : il est corrigé et complété au fil des versions, et son
+journal dit ce qui a changé. L'idée est d'être le plus transparent possible,
+pour que chacun puisse relire, refaire et reproduire.
+
+**Une erreur, un oubli, un résultat que vous n'arrivez pas à reproduire ?**
+Ouvrez une *issue* dans le dépôt public du cours, dont l'adresse est sur le site
+et dans le PDF. Indiquez si possible la page et la section. Même un doute ou une
+question est utile, et il n'est pas nécessaire de proposer une correction.

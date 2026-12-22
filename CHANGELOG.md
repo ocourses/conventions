@@ -17,7 +17,7 @@ git -C conventions describe --tags --always
 
 ### Ajouté
 
-- **C7** (`communes.md`) : s'assurer qu'un énoncé formalisé en Lean dit la même chose que le texte. Relecture, définitions reliées à Mathlib, modèles, modèles limites et contre-modèles. La page du lecteur (`comment-cest-fait.md`) l'explique en bref.
+- **C7** (`communes.md`) : un cours ouvert, reproductible et versionné. La règle renvoie aux règles communes aux cours et à la recherche (`open-documents.md` de `ocots/agent-rules`) et dit ce qu'elles donnent dans un cours. La page du lecteur (`comment-cest-fait.md`) dit ce qui est vérifié, ce qui ne l'est pas, et invite à contribuer ; la section « Signaler une erreur » y est intégrée.
 
 ---
 
