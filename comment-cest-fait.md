@@ -2,6 +2,8 @@
 
 # Comment ce cours est fait
 
+*[English version](comment-cest-fait.en.md)*
+
 Ce texte s'adresse au **lecteur** d'un cours — étudiant ou simple curieux. Il
 explique comment le cours est écrit, relu et mis à jour. Les documents qu'il
 cite sont publics : chacun peut aller y voir le détail.
@@ -33,7 +35,7 @@ ce cours est fait » indique laquelle, et c'est celle-ci qui fait foi pour lui
 Le cours est relu par passes, selon une méthode écrite dans
 [`methode.md`](methode.md). En résumé :
 
-- une passe est **soit de forme, soit de fond**, jamais les deux mêlangées —
+- une passe est **soit de forme, soit de fond**, jamais les deux mélangées —
   le fond mathématique n'est jamais modifié sans validation humaine explicite ;
 - le travail avance par **salves** petites et cohérentes, chacune vérifiée et
   relue avant d'être enregistrée ;
