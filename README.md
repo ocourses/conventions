@@ -215,7 +215,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `methode.md` | v1 |
 | `td.md` | `TD1`–`TD9` — toutes relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
-| `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur |
+| `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur ; les passages sur Quarto, à relire |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur ; `WEB21`–`WEB26` (activités) proposées, tirées d’un essai de deux activités |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
 
