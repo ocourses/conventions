@@ -15,8 +15,13 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **[`comment-cest-fait.en.md`](comment-cest-fait.en.md)** : la page du lecteur en anglais, pour les cours qui ont un site anglais. Chaque version commence par un lien vers l'autre, et un test vérifie qu'elles ont les mêmes sections et citent les mêmes documents (ocourses/demo-course.dev#143). Aucune règle ne change.
+
 ### Modifié
 
+- **WEB15** (`site.md`) distingue l'activité, où l'animation se lance par une case « animer », de l'illustration sans réglage, qui peut démarrer seule si elle a un bouton pause (ocourses/demo-course.dev#139).
 - **SL2** (variante) et **SL14** (`slides.md`) : des transparents qui choisissent gardent le numéro du poly quand l'outil le calcule (ocourses/demo-course.dev#41).
 
 ---
