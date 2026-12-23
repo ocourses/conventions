@@ -22,6 +22,7 @@ git -C conventions describe --tags --always
 ### Modifié
 
 - **WEB15** (`site.md`) distingue l'activité, où l'animation se lance par une case « animer », de l'illustration sans réglage, qui peut démarrer seule si elle a un bouton pause (ocourses/demo-course.dev#139).
+- **SL2** (variante) et **SL14** (`slides.md`) : des transparents qui choisissent gardent le numéro du poly quand l'outil le calcule (ocourses/demo-course.dev#41).
 
 ---
 

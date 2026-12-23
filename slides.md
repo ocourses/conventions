@@ -19,7 +19,7 @@ Un cours choisit l'une des deux, une fois pour toutes, et le dit dans son guide 
 |---|---|---|
 | Exemple | `mesure-integration` | `controle-optimal` |
 | Contenu | tous les résultats, dans l'ordre du poly | ce qui porte le discours ([SL12](#sl12--un-discours-pas-un-déroulé)) |
-| Numérotation | celle du poly ([SL2](#sl2--viser-une-numérotation-identique-au-polycopié)) | boîtes non numérotées, titrées ([SL2](#variante--boîtes-non-numérotées)) |
+| Numérotation | celle du poly ([SL2](#sl2--viser-une-numérotation-identique-au-polycopié)) | boîtes non numérotées, titrées, ou numéro du poly s'il est calculé ([SL2](#variante--boîtes-non-numérotées)) |
 | Preuves | complètes, fractionnées s'il le faut ([SL5](#sl5--preuves-en-transparent--un-choix-de-cours-une-seule-bonne-façon)) | courte, idée ou renvoi ([SL5](#variante--courte-idée-ou-renvoi)) |
 | Manipulation | une par section ([SL10](#sl10--un-temps-de-manipulation-par-section)) | au plus deux par chapitre ([SL10](#variante--au-plus-deux-par-chapitre)) |
 
@@ -79,6 +79,12 @@ de celle du poly et induirait en erreur. On n'en met donc **aucune** :
   un **titre** (« Règle des multiplicateurs ») ;
 - seul le **numéro de chapitre** est celui du poly ;
 - on renvoie au poly **par le titre** du résultat, pas par son numéro.
+
+**Exception : le numéro du poly est calculé.** Quand les transparents incluent
+les blocs du poly et que l'outil y reporte leur numéro (`doc-engine`), ce
+numéro ne peut pas différer : les boîtes le gardent, et les renvois aussi. Un
+énoncé simplifié, écrit pour les transparents, reste sans numéro et dit de quel
+énoncé du poly il est un cas particulier.
 
 [SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens) reste entière
 pour le fond, avec une liberté : un énoncé peut être une **version simplifiée**
@@ -385,7 +391,8 @@ et une formule, ce qu'il apporte, puis sur le sommaire.
 Il se **clôt** sur « **À savoir faire** » : la liste des **gestes attendus**
 (« écrire l'équation adjointe d'un problème discret »), chacun renvoyant aux
 exercices du poly qui le font travailler, **par leur intitulé** (pas par leur
-numéro, qui peut changer). C'est ce qui dit aux étudiants sur quoi ils seront
+numéro, qui peut changer, sauf s'il est calculé :
+[SL2](#variante--boîtes-non-numérotées)). C'est ce qui dit aux étudiants sur quoi ils seront
 évalués.
 
 ## SL15 — Questions éclair, à main levée
