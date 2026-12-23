@@ -32,8 +32,9 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés
    - **[`exam.md`](exam.md)** — sujets d'examen
-   - **[`site.md`](site.md)** — sites web des cours (`WEB1`–`WEB20`), construits sur
-     `site-kit`, et activités d'un cours (`WEB21`–`WEB26`) ; seules la langue et les notations de `communes.md` s'y appliquent
+   - **[`site.md`](site.md)** — pages interactives d'un cours (`WEB1`–`WEB26`),
+     dans un site séparé ou comme activités du cours, avec les briques de
+     `site-kit` ; seules la langue et les notations de `communes.md` s'y appliquent
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
    salves, périmètre, compilation, PR, format du rapport.
 
@@ -133,7 +134,7 @@ réordonner, fusionner ou scinder les règles.
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD2`, … |
 | `exam.md` | `EX1`, `EX2`, … |
-| `site.md` | `WEB1`, `WEB2`, … |
+| `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, élargies aux activités d’un cours ; `WEB21`–`WEB26` proposées ; tout est à relire avec l’auteur |
 
 Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces
 conventions-ci. Un **nombre nu** (« règle 5 ») est une citation antérieure à ce
