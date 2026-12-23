@@ -15,6 +15,17 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **WEB21 à WEB24** (`site.md`) : les activités d'un cours fait avec `doc-engine`. Quand en faire une, la phrase qui amène sa carte, ses deux ouvertures, le lien dans le PDF et les transparents (ocourses/demo-course.dev#140).
+- **WEB25 et WEB26** : les jeux et les quiz, dans un site séparé comme dans un cours.
+
+### Modifié
+
+- **`site.md` devient un guide de toutes les pages interactives.** Il s'ouvre sur les deux façons d'en offrir, un site séparé ou des activités dans le cours. Chaque règle donne d'abord son principe, puis les moyens connus de le tenir, avec les deux cas distingués quand ils diffèrent. Les identifiants ne changent pas ; seul le titre de WEB1 change (« Un cadre commun, sans copie modifiée »).
+- **Assouplies** : WEB2 (une page qui se lit de haut en bas peut défiler), WEB6 (une légende peut être un cran plus petite), WEB9 (une page suit la typographie de sa langue), WEB10 (la légende peut être écrite au-dessus de la figure), WEB11 (un verdict a son liseré), WEB13 (un jeu ou un quiz court repart du début), WEB20 (les tailles sont des repères).
+- **Précisées** : WEB2 (sur un petit écran, une figure n'en prend pas toute la hauteur), WEB11 (la couleur ne porte jamais seule une information), WEB14 (un verdict qui change est annoncé ; curseur logarithmique), WEB17 (le texte d'un essai ne reste pas quand il n'est plus vrai), WEB20 (un tour de la page au clavier, les mauvais coups d'un jeu). Un site existant ne les tient peut-être pas toutes.
+
 ### Corrigé
 
 - La page du lecteur (`comment-cest-fait.md`) disait que toute modification est relue et validée par l'auteur, et que les *pull requests* du cours sont visibles. Elle dit maintenant que l'auteur décide de ce qui est intégré sans relire chaque modification dans le détail, et que le dépôt de travail n'est pas public. Aucune règle ne change.
