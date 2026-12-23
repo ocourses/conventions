@@ -357,9 +357,16 @@ tests du cours pour l'aimantation ; relecture au clavier.
 
 - On n'anime que ce qui bouge ; une figure immobile n'est pas redessinée à
   chaque image. `prefers-reduced-motion` est respecté : rien ne bouge
-  (`outils.mouvementReduit` dans un site séparé).
-- Une grandeur qui parcourt une suite ou le temps peut s'animer en boucle, avec
-  une courte pause, par une case « animer » ; toucher au curseur l'arrête.
+  (`outils.mouvementReduit` dans un site séparé) tant que le lecteur ne lance pas
+  lui-même l'animation.
+- **Dans une activité, le lecteur a la main** : une grandeur qui parcourt une
+  suite ou le temps peut s'animer en boucle, avec une courte pause, par une case
+  « animer » ; toucher au curseur l'arrête.
+- **Une illustration sans réglage**, dans la page du cours ou un transparent, peut
+  démarrer seule. Elle a un bouton pause visible, utilisable au clavier. Elle
+  s'arrête hors de l'écran, et montre son image finale si le lecteur a demandé
+  moins de mouvement. Dans un cours, `animation` (`ocots-interactive.js` de
+  `design-tokens`) fait tout cela.
 - Ce qui se recalcule lentement ne s'efface jamais : l'ancien résultat reste
   affiché pendant le calcul, le nouveau apparaît en fondu (350 ms, sans fondu
   si le mouvement est réduit), et un calcul relancé abandonne le précédent.

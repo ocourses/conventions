@@ -19,6 +19,10 @@ git -C conventions describe --tags --always
 
 - **[`comment-cest-fait.en.md`](comment-cest-fait.en.md)** : la page du lecteur en anglais, pour les cours qui ont un site anglais. Chaque version commence par un lien vers l'autre, et un test vérifie qu'elles ont les mêmes sections et citent les mêmes documents (ocourses/demo-course.dev#143). Aucune règle ne change.
 
+### Modifié
+
+- **WEB15** (`site.md`) distingue l'activité, où l'animation se lance par une case « animer », de l'illustration sans réglage, qui peut démarrer seule si elle a un bouton pause (ocourses/demo-course.dev#139).
+
 ---
 
 ## v2.15.0 — 2026-12-23
