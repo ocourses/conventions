@@ -13,6 +13,14 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **SL2** (variante) et **SL14** (`slides.md`) : des transparents qui choisissent gardent le numéro du poly quand l'outil le calcule (ocourses/demo-course.dev#41).
+
+---
+
 ## v2.15.0 — 2026-12-23
 
 ### Ajouté
