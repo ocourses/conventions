@@ -26,6 +26,10 @@ git -C conventions describe --tags --always
 - **Assouplies** : WEB2 (une page qui se lit de haut en bas peut défiler), WEB6 (une légende peut être un cran plus petite), WEB9 (une page suit la typographie de sa langue), WEB10 (la légende peut être écrite au-dessus de la figure), WEB11 (un verdict a son liseré), WEB13 (un jeu ou un quiz court repart du début), WEB20 (les tailles sont des repères).
 - **Précisées** : WEB2 (sur un petit écran, une figure n'en prend pas toute la hauteur), WEB11 (la couleur ne porte jamais seule une information), WEB14 (un verdict qui change est annoncé ; curseur logarithmique), WEB17 (le texte d'un essai ne reste pas quand il n'est plus vrai), WEB20 (un tour de la page au clavier, les mauvais coups d'un jeu). Un site existant ne les tient peut-être pas toutes.
 
+### Corrigé
+
+- La page du lecteur (`comment-cest-fait.md`) disait que toute modification est relue et validée par l'auteur, et que les *pull requests* du cours sont visibles. Elle dit maintenant que l'auteur décide de ce qui est intégré sans relire chaque modification dans le détail, et que le dépôt de travail n'est pas public. Aucune règle ne change.
+
 ---
 
 ## v2.14.0 — 2026-12-22
