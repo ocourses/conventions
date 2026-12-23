@@ -13,6 +13,15 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **`exam.md` couvre les deux façons d'écrire un sujet**, en LaTeX ou en Quarto avec `doc-engine` ; les identifiants et les titres des règles ne changent pas (ocourses/demo-course.dev#197).
+- **EX1** : le corrigé peut renvoyer au cours. **EX2** et **EX3** citent les champs de la classe, venus avec le chantier 4, au lieu de les annoncer. **EX5** : les exercices d'un examen sont différents de ceux du polycopié. **EX6** : le sujet et le corrigé se publient séparément, rien par défaut.
+
+---
+
 ## v2.16.0 — 2026-12-23
 
 ### Ajouté
