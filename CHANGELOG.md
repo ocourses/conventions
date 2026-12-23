@@ -13,6 +13,14 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **[`comment-cest-fait.en.md`](comment-cest-fait.en.md)** : la page du lecteur en anglais, pour les cours qui ont un site anglais. Chaque version commence par un lien vers l'autre, et un test vérifie qu'elles ont les mêmes sections et citent les mêmes documents (ocourses/demo-course.dev#143). Aucune règle ne change.
+
+---
+
 ## v2.15.0 — 2026-12-23
 
 ### Ajouté
