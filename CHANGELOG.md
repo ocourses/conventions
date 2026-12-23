@@ -13,6 +13,14 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+### Modifié
+
+- **WEB15** (`site.md`) distingue l'activité, où l'animation se lance par une case « animer », de l'illustration sans réglage, qui peut démarrer seule si elle a un bouton pause (ocourses/demo-course.dev#139).
+
+---
+
 ## v2.15.0 — 2026-12-23
 
 ### Ajouté
