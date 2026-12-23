@@ -33,7 +33,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`td.md`](td.md)** — TD et corrigés
    - **[`exam.md`](exam.md)** — sujets d'examen
    - **[`site.md`](site.md)** — sites web des cours (`WEB1`–`WEB20`), construits sur
-     `site-kit` ; seules la langue et les notations de `communes.md` s'y appliquent
+     `site-kit`, et activités d'un cours (`WEB21`–`WEB26`) ; seules la langue et les notations de `communes.md` s'y appliquent
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
    salves, périmètre, compilation, PR, format du rapport.
 
@@ -215,7 +215,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `td.md` | `TD1`–`TD9` — toutes relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur |
-| `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur |
+| `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur ; `WEB21`–`WEB26` (activités) proposées, tirées d’un essai de deux activités |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
 
 ---

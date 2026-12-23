@@ -8,6 +8,10 @@ site est construit sur le socle
 [`site-kit`](https://github.com/ocourses/site-kit), monté en sous-module
 dans `site/socle/` : gabarits, feuilles de style, briques et tests communs.
 
+Une **activité** d'un cours (une page interactive ouverte depuis le site du
+polycopié) suit une partie de ces règles, et les siennes : voir
+[Les activités d'un cours](#les-activités-dun-cours).
+
 Prérequis : [`communes.md`](communes.md), pour la langue
 ([C1](communes.md#c1--langue-et-registre)) et les notations
 ([C2](communes.md#c2--cohérence-terminologique-et-notationnelle)). Les règles
@@ -368,3 +372,146 @@ chaque cours tournent avec le code du socle).
 Vérifié par : la CI du cours (`npm test`, workflow Pages du socle) pour le
 point 1 ; la relecture pour les autres. La fumée du socle (`scripts/fumee.py`)
 automatise la recherche d'erreurs JavaScript sur une liste de pages.
+
+---
+
+# Les activités d'un cours
+
+Un cours fait avec [`doc-engine`](https://github.com/ocots/doc-engine) a déjà
+son site, tiré du polycopié. Ses pages interactives n'y forment pas un second
+site : ce sont des **activités**, déclarées dans `content/activities.toml`,
+placées dans les chapitres par une carte et rassemblées sur la page
+« Activités ». Elles emploient les briques de `site-kit`, avec les couleurs du
+cours (`css/theme-ocots.css`).
+
+Ces règles décrivent `doc-engine` **v0.4.0**, `design-tokens` **v0.19.0** et
+`site-kit` **v0.6.0**. Elles viennent d'un premier essai de deux activités, un
+atelier et un jeu ; aucun quiz n'a encore été fait.
+
+**Ce qui s'applique des règles précédentes :**
+
+| Règles | Pour une activité |
+|---|---|
+| WEB5, WEB6, WEB8, WEB9, WEB11, WEB14, WEB15, WEB18, WEB19 | telles quelles |
+| WEB2, WEB3, WEB4, WEB7, WEB17 | pour le type « Manipuler » ; un jeu ou un quiz peut défiler et n'a pas d'essais |
+| WEB10 | la légende peut rester écrite au-dessus de la figure quand il faut la lire pour faire l'activité |
+| WEB13 | un atelier met ses réglages dans l'URL ; un jeu ou un quiz peut repartir du début à chaque ouverture |
+| WEB20 | les points 2 à 6, et l'ouverture par-dessus le cours ([WEB23](#web23--une-page-complète-ouverte-par-dessus-le-cours)) |
+| WEB1, WEB12, WEB16 | non : la page suit [WEB23](#web23--une-page-complète-ouverte-par-dessus-le-cours), les termes renvoient au cours, et la galerie est calculée dans l'ordre du cours |
+
+## WEB21 — Une activité se fait, une figure se regarde
+
+Une **figure** se regarde dans le fil du texte, presque sans réglage ; elle est
+numérotée. Une **activité** demande de régler, de chercher ou de répondre : il
+lui faut de la place et quelques minutes.
+
+- Elle travaille **un énoncé** du cours (`about`), et un seul geste ou une seule
+  difficulté de cet énoncé.
+- Le cours se lit **sans elle** : aucune définition, aucun résultat, aucune
+  méthode exigée n'est seulement dans une activité.
+- Elle a l'un des trois types affichés sur sa carte : **Manipuler** (régler et
+  observer), **Jouer** (relever un défi), **Se tester** (répondre).
+
+Le test : si le lecteur n'a rien à y décider, c'est une figure.
+
+Vérifié par : le moteur (énoncé existant, type connu) ; relecture.
+
+## WEB22 — Une carte est amenée par une phrase
+
+La carte se place avec la phrase qui l'amène, dans le même bloc :
+
+```markdown
+::: {activity="atelier-epsilon-n"}
+Toutes les suites n'entrent pas dans la bande aussi sagement. L'atelier permet
+d'en essayer d'autres, et de régler $\varepsilon$.
+:::
+```
+
+- La phrase dit **ce que l'activité apporte de plus** que ce qu'on vient de lire
+  ([P3](poly.md#p3--une-phrase-damorce-motivée-avant-chaque-boîte)). « Voici une
+  activité. » ne suffit pas.
+- Le PDF n'a **ni la phrase ni la carte** : le paragraphe d'avant et celui
+  d'après s'enchaînent sans elles, et rien ailleurs ne renvoie à cette phrase.
+- Un atelier se place après l'énoncé et sa figure ; un jeu ou un quiz, là où
+  l'on s'exerce, par exemple au début des exercices. Deux cartes ne se suivent
+  pas.
+- Le **résumé** de la carte dit en une phrase ce qu'on va y faire ou y
+  comprendre, pas comment la page est faite. La durée est celle d'un étudiant
+  qui découvre l'activité.
+
+Vérifié par : le moteur (une phrase dans le bloc, une activité placée une seule
+fois et entre les blocs du chapitre, vignette et page présentes) ; relecture du
+PDF autour de chaque activité.
+
+## WEB23 — Une page complète, ouverte par-dessus le cours
+
+Une activité est une vraie page, avec son adresse. Un clic sur sa carte l'ouvre
+**par-dessus le cours** ; un lien partagé, Ctrl ou Cmd + clic et un téléphone
+mènent à **la page seule**. Les deux se valent, et on vérifie les deux.
+
+- L'en-tête donne « ← Retour au cours », qui ramène à la **carte** (à la galerie
+  si l'activité n'est pas placée dans un chapitre), le type, le chapitre et
+  l'énoncé travaillé, puis le titre, le même que sur la carte.
+- Par-dessus le cours, ce lien disparaît : on ferme par ✕, par Échap ou par le
+  bouton Retour du navigateur, et l'on retrouve sa place. La page charge pour
+  cela `ocots-activity.js` (design-tokens), qui suit aussi le thème du site.
+- Un lien de la page vers le cours sort de la fenêtre (`target="_top"`).
+- Un énoncé rappelé dans la page reprend **les mots du cours**, avec un lien vers
+  lui. S'il change dans le cours, il change ici.
+- Sans KaTeX, les formules restent lisibles en LaTeX ; sans JavaScript, la page
+  dit qu'elle en a besoin.
+
+Vérifié par : les tests de design-tokens pour la fenêtre ; relecture des deux
+ouvertures, au clavier et sur un écran de téléphone.
+
+## WEB24 — Dans le PDF et les transparents, un lien
+
+Une activité n'est ni dans le PDF ni dans les transparents, mais elle ne s'y
+perd pas : le moteur y met « À faire sur le site », le titre et l'adresse, en
+note de bas de page dans le PDF et sur la première diapositive de l'énoncé
+travaillé.
+
+- On n'écrit pas ce lien à la main. Il lui faut l'adresse du site (`site`, dans
+  `content/metadata.toml`) : sans elle, le PDF ne donne que le titre.
+- Une activité **n'est pas numérotée** : on la cite par son titre.
+- Elle peut n'exister que dans une langue : sans titre dans l'autre
+  (`title.en`), ni la carte ni le lien n'y paraissent.
+
+Vérifié par : le moteur, et ses tests.
+
+## WEB25 — Un jeu où perdre apprend quelque chose
+
+- **La règle du jeu est l'énoncé.** On gagne en faisant ce que la définition ou
+  le théorème demande, rien de plus : un $N$ plus grand que nécessaire gagne, et
+  le jeu le dit.
+- **Un coup perdu montre pourquoi**, par un contre-exemple calculé pour ce coup
+  (« $u_8$ est hors de la bande »), jamais par un simple « Faux ». Un coup
+  illisible (une lettre, un nombre négatif) n'est pas un coup perdu : on dit ce
+  qui est attendu.
+- **Rien ne presse et rien ne se perd** : pas de chronomètre, pas de points
+  retirés, on rejoue autant qu'on veut et on va au tour qu'on veut.
+- **La figure ne donne pas la réponse avant le coup.** Après, elle la montre.
+- **Le verdict est juste.** Il vient d'une inégalité ou d'un calcul exact, testé
+  sous Node ([WEB18](#web18--le-code-du-cours--testé-sous-node-sans-effet-à-limport)).
+  « Pour tout $n \geq N$ » ne se vérifie pas sur les termes affichés, et la page
+  ne présente jamais quelques cas réussis comme une preuve.
+- Les tours vont du plus simple au plus fin, et le dernier dit ce que l'on vient
+  d'établir.
+
+Vérifié par : tests du cours pour les verdicts et les contre-exemples ; relecture
+pour les textes, en jouant aussi **les mauvais coups**.
+
+## WEB26 — Un quiz qui explique chaque réponse
+
+Règle proposée avant tout essai : à revoir avec le premier quiz.
+
+- Chaque réponse a son explication, **la bonne comme les mauvaises** : pourquoi
+  elle est juste, ou quelle erreur mène à elle.
+- Une mauvaise réponse est une **erreur que font les étudiants** (quantificateurs
+  échangés, hypothèse oubliée), pas un piège de lecture.
+- La question porte sur le sens d'un énoncé ou sur le choix d'une méthode ; un
+  calcul long reste un exercice.
+- Le quiz ne note pas : il peut dire combien de réponses sont justes, sans rien
+  garder ni envoyer. Aucune activité ne recueille de donnée sur le lecteur.
+
+Vérifié par : relecture.

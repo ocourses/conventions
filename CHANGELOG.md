@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **WEB21 à WEB26** (`site.md`) : les activités d'un cours, c'est-à-dire ses pages interactives ouvertes depuis le site du polycopié. Quand en faire une, la phrase qui amène sa carte, la page et ses deux ouvertures, le lien dans le PDF et les transparents, les jeux, les quiz. Un tableau dit lesquelles de WEB1 à WEB20 s'y appliquent. WEB1 à WEB20 ne changent pas pour les sites existants (ocourses/demo-course.dev#140).
+
 ---
 
 ## v2.14.0 — 2026-12-22
