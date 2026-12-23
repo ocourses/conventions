@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v2.15.0 — 2026-12-23
 
 ### Ajouté
 
