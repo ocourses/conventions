@@ -43,17 +43,19 @@ Le cours est relu par passes, selon une méthode écrite dans
 - chaque passe laisse une **trace** : ce qui était décidé, ce qui a changé, ce
   qui reste à vérifier.
 
-## Une rédaction assistée d'un agent, sous validation humaine
+## Une rédaction assistée d'un agent
 
 La rédaction et les relectures sont menées **avec l'assistance d'un agent
-conversationnel**. L'agent propose ; il ne décide pas. Toute modification est
-relue et validée par l'auteur avant d'être intégrée — chaque changement passe
-par une *pull request* visible sur le dépôt du cours, où l'on peut lire ce qui
-a changé, pourquoi, et ce qui a été vérifié.
+conversationnel**. L'agent propose ; l'auteur décide de ce qui est intégré. Il ne
+relit pas pour autant chaque modification dans le détail : une erreur peut lui
+échapper, et la signaler est une bonne façon de contribuer.
 
-Les règles communes que suivent les agents elles-mêmes sont publiées dans
-[`ocots/agent-rules`](https://github.com/ocots/agent-rules) : une seule source
-de vérité, des commits atomiques, l'auteur seul fusionne.
+Chaque changement passe par une *pull request*, qui dit ce qui a changé, pourquoi,
+et ce qui a été vérifié. Elle est dans le dépôt de travail du cours, qui n'est pas
+public ; le journal du cours, lui, l'est.
+
+Les règles que suivent les agents sont publiées dans
+[`ocots/agent-rules`](https://github.com/ocots/agent-rules).
 
 ## Plusieurs façons de vérifier, aucune parfaite
 

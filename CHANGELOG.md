@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Corrigé
+
+- La page du lecteur (`comment-cest-fait.md`) disait que toute modification est relue et validée par l'auteur, et que les *pull requests* du cours sont visibles. Elle dit maintenant que l'auteur décide de ce qui est intégré sans relire chaque modification dans le détail, et que le dépôt de travail n'est pas public. Aucune règle ne change.
+
 ---
 
 ## v2.14.0 — 2026-12-22
