@@ -16,6 +16,10 @@ git -C conventions describe --tags --always
 ## Non publié
 
 - `ocots-lint` passe à
+  [`v0.13.1`](https://github.com/ocourses/lint/releases/tag/v0.13.1) : Aucun
+  changement pour les documents vérifiés : seul le relais de publication vers
+  `ocourses/conventions` est réparé.
+- `ocots-lint` passe à
   [`v0.13.0`](https://github.com/ocourses/lint/releases/tag/v0.13.0) : Le
   corrigé d'un cours au template v1.16.0 ou plus est de nouveau reconnu : une
   montée peut **faire apparaître** des trouvailles de `TD8`. Le dépôt a changé
