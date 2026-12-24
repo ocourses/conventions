@@ -34,9 +34,9 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`tp.md`](tp.md)** — travaux pratiques en machine (`TP1`–`TP8`)
    - **[`exam.md`](exam.md)** — sujets d'examen (`EX1`–`EX7`) ; en LaTeX, aussi **[`latex.md`](latex.md)**
-   - **[`site.md`](site.md)** — pages interactives d'un cours (`WEB1`–`WEB26`),
-     dans un site séparé ou comme activités du cours, avec les briques de
-     `site-kit` ; seules la langue et les notations de `communes.md` s'y appliquent
+   - **[`site.md`](site.md)** — activités interactives d'un cours (19 règles, de `WEB1` à
+     `WEB26`) ; un site séparé suit la page de la
+     [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md)
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
    salves, périmètre, compilation, PR, format du rapport.
 
@@ -139,7 +139,7 @@ réordonner, fusionner ou scinder les règles.
 | `tp.md` | `TP1`–`TP8` |
 | `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `EX1`–`EX7` en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
-| `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, élargies aux activités d’un cours ; `WEB21`–`WEB26` proposées ; tout est à relire avec l’auteur |
+| `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
 
 Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces
 conventions-ci. Un **nombre nu** (« règle 5 ») est une citation antérieure à ce
@@ -203,10 +203,12 @@ Ce dépôt porte les **règles**. Restent propres à chaque cours, dans
   plutôt que « point de fonctionnement », « Lyapunov » plutôt que
   « Liapounov »…).
 
-Pour le site web, le `site/CONVENTIONS.md` du cours ne garde que ses
-arbitrages et renvoie à [`site.md`](site.md) pour le reste : la page de
+Pour un site séparé, le `site/CONVENTIONS.md` du cours ne garde que ses
+arbitrages et renvoie à la page
+[`site.md` de la v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md)
+pour le reste : la page de
 référence, le tableau des rôles de ses couleurs
-([WEB11](site.md#web11--une-couleur-un-rôle-défini-par-le-cours)), ses
+(`WEB11`), ses
 notations, ses briques propres et l'ordre de son catalogue.
 
 ---
@@ -224,7 +226,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | réécrite pour la version 3, à relire avec l’auteur |
-| `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur ; `WEB21`–`WEB26` (activités) proposées, tirées d’un essai de deux activités |
+| `site.md` | réécrite pour la version 3, à relire avec l’auteur |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
 
 ---
