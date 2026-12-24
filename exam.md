@@ -3,8 +3,8 @@
 # Règles de rédaction — sujets d'examen
 
 Prérequis : [`communes.md`](communes.md) et
-[`td.md`](td.md) (un sujet d'examen partage l'essentiel de la mécanique d'un TD :
-`exercise`, `question`, `subquestion`, `correction`).
+[`td.md`](td.md) ; en LaTeX, aussi [`latex.md`](latex.md) (un sujet d'examen partage
+l'essentiel de la mécanique d'un TD : `exercise`, `question`, `subquestion`, `correction`).
 
 ### Deux façons d'écrire un sujet
 
@@ -45,7 +45,7 @@ En **Quarto**, le renvoi se résoudrait : c'est donc le moteur qui le refuse, da
 le sujet. Le corrigé, lui, peut renvoyer au cours : il se lit après l'épreuve.
 
 C'est la différence avec un TD, qui lui **cite** le cours
-([TD5](td.md#td5--citer-le-résultat-du-cours-mobilisé-pas-le-redémontrer)) : en TD le polycopié est
+([TD5](td.md#td5--citer-le-résultat-du-cours-ne-pas-le-redémontrer)) : en TD le polycopié est
 à portée de main, à l'examen non.
 
 ### Le corpus
@@ -142,13 +142,15 @@ une décision pédagogique, pas un détail.
 > **Sans prise mécanique.** Ni label partagé ni contenu dupliqué détecté entre
 > `exams/` et `td/` sur `mesure-integration` — mais une reprise ne se voit pas
 > forcément à un label commun. Reste un jugement de relecture, comme
-> [TD2](td.md#td2--un-énoncé-se-colle-tel-quel-du-td-au-polycopié).
+> [TD2](latex.md#td2--un-énoncé-se-colle-tel-quel-du-td-au-polycopié).
 
 ## EX6 — Corrigé et barème détaillé
 
-Même mécanique qu'en TD (règles [TD6](td.md#td6--corrigés--synthétiques-pour-les-intervenants)
-à [TD8](td.md#td8--un-corrigé-au-fil-des-questions)) : une seule source donne le
-sujet et le corrigé, et chaque correction suit la question qu'elle corrige.
+Le corrigé est rédigé comme en TD
+([TD10](td.md#td10--un-corrigé-est-rédigé-comme-on-attend-que-létudiant-rédige)). Une seule
+source donne le sujet et le corrigé, et chaque correction suit la question qu'elle
+corrige (en LaTeX, [TD7](latex.md#td7--une-source-deux-versions) et
+[TD8](latex.md#td8--un-corrigé-au-fil-des-questions)).
 
 **LaTeX** : le contenu commun vit dans `contenu.tex` ; le sujet compile avec
 `solutions=none` et la version corrigée avec `solutions=inline`. Chaque
@@ -182,7 +184,7 @@ faute de sujet, pas une variante.
 
 ### Le corpus
 
-Le même macro-diff qu'en [TD1](td.md#td1--le-polycopié-fait-référence),
+Le même macro-diff qu'en [TD1](latex.md#le-signal-de-td1--comparer-les-macros-de-td-et-de-poly),
 appliqué à `exams/` vs `poly/` :
 
 - **`\defeqq`** — redéfinie localement dans **quatre** sujets distincts (2021,

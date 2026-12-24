@@ -318,7 +318,7 @@ permet d'y renvoyer.
 | liste ordinaire dans le texte courant | `enumerate` ou `itemize`, réglages par défaut |
 | énumération **courte, dans le fil d'une phrase** | `enumerate*` / `itemize*` — `enumitem` est chargé avec `[inline]` |
 | **termes définis** ou corrigé structuré par numéros d'énoncé | `description` (`\item[1.]`, `\item[a.]`) |
-| **questions** d'un TD ou d'un examen | `question` / `subquestion` — voir [`td.md` TD3](td.md#td3--questions--les-environnements-pas-la-numérotation-manuelle) |
+| **questions** d'un TD ou d'un examen | `question` / `subquestion` — voir [`latex.md` TD3](latex.md#td3--questions--les-environnements-pas-la-numérotation-manuelle) |
 
 Les points numérotés d'un énoncé prennent **toujours** `label=\roman*)` :
 

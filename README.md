@@ -30,7 +30,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
-   - **[`td.md`](td.md)** — TD et corrigés
+   - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`exam.md`](exam.md)** — sujets d'examen
    - **[`site.md`](site.md)** — pages interactives d'un cours (`WEB1`–`WEB26`),
      dans un site séparé ou comme activités du cours, avec les briques de
@@ -132,7 +132,8 @@ réordonner, fusionner ou scinder les règles.
 | `communes.md` | `C1`, `C2`, … |
 | `poly.md` | `P1`, `P2`, … |
 | `slides.md` | `SL1`, `SL2`, … |
-| `td.md` | `TD1`, `TD2`, … |
+| `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
+| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX |
 | `exam.md` | `EX1`, `EX2`, … |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, élargies aux activités d’un cours ; `WEB21`–`WEB26` proposées ; tout est à relire avec l’auteur |
 
@@ -213,7 +214,8 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `communes.md` | `C1`–`C6` — relues avec l’auteur ; `C7` — à relire |
 | `poly.md` | `P1`–`P14` — toutes relues avec l’auteur, éprouvées sur deux cours |
 | `methode.md` | v1 |
-| `td.md` | `TD1`–`TD9` — toutes relues avec l’auteur |
+| `td.md` | réécrite pour la version 3, à relire avec l’auteur |
+| `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur ; les passages sur Quarto, à relire |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur ; `WEB21`–`WEB26` (activités) proposées, tirées d’un essai de deux activités |
