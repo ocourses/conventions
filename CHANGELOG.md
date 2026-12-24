@@ -40,6 +40,16 @@ désormais à l'étudiant, qui s'en sert comme modèle.
 
 `EX6` suit : le corrigé d'un examen est rédigé selon `TD10`, et non plus selon `TD6`.
 
+### `exercices.md` créée
+
+Les exercices écrits dans un chapitre ont leur page.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `P2`, exception des séries d'exercices | `P2`, précisée par `EXO2` et `EXO3` | la série n'est toujours pas commentée entre ses exercices, mais chaque groupe s'ouvre sur une phrase d'objectif |
+| `P3`, « Les exercices aussi » | `P3`, précisée par `EXO1` | même sens |
+| — | `EXO1` à `EXO5` | nouvelles : au fil du texte, groupes par objectif, rien entre les exercices, du direct au long, tous corrigés |
+
 ### Outils
 
 - `ocots-lint` passe à
