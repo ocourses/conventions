@@ -13,6 +13,17 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+- `ocots-lint` passe à
+  [`v0.13.0`](https://github.com/ocourses/lint/releases/tag/v0.13.0) : Le
+  corrigé d'un cours au template v1.16.0 ou plus est de nouveau reconnu : une
+  montée peut **faire apparaître** des trouvailles de `TD8`. Le dépôt a changé
+  de nom : un cours qui appelle `verifier-pr.yml` doit écrire `uses:
+  ocourses/lint/…`.
+
+---
+
 ## v2.17.0 — 2026-12-24
 
 ### Modifié
