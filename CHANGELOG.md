@@ -57,6 +57,22 @@ durée, calcul sur feuille d'abord, ce qui est donné et ce qui est à écrire, 
 la fonction à compléter, test après chaque fonction, question sur ce qui s'affiche, corrigé,
 même résultat sur toute machine. Aucune règle existante ne change.
 
+### `exam.md` réécrite
+
+Les règles sur les examens gardent leur numéro et leur titre. Elles sont réécrites pour les
+cours en Quarto ; les moyens propres à LaTeX passent dans [`latex.md`](latex.md#sujets-dexamen).
+Les mesures faites sur les sujets restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `EX1` | `EX1` | même sens, plus courte |
+| `EX2` | `EX2` | précisée : dire aussi s'il faut justifier, et ce qui se rend à part |
+| `EX3` | `EX3` | même sens, plus courte |
+| `EX4` | `EX4` | précisée : l'énoncé donne la réponse dont la suite se sert, ou la fait admettre |
+| `EX5` | `EX5` | précisée : refaire le sujet en entier, des questions accessibles tôt |
+| `EX6` | `EX6` | précisée : chaque question a son corrigé, avec ce que l'étudiant connaît le jour de l'épreuve |
+| `EX7` | `EX7` | précisée : une notation absente du cours est définie dans l'énoncé |
+
 ### Outils
 
 - `ocots-lint` passe à

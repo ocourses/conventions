@@ -111,3 +111,45 @@ Puis vérifier que le `\label` / `\ref` qui le vise pointe toujours (règle
 [P13](poly.md#p13--figures), qui donne la liste complète des environnements
 concernés — tout ce qui porte une décoration `tcolorbox`, `example` et `lemma`
 exceptés.
+
+---
+
+# Sujets d'examen
+
+Les règles sont dans [`exam.md`](exam.md) ; voici comment un sujet en LaTeX les tient. Il
+emploie la classe `ocots-exam` et partage l'essentiel de la mécanique d'un TD : `exercise`,
+`question`, `subquestion`, `correction`.
+
+## EX1 en LaTeX — Pas de renvoi au polycopié
+
+Pas de `\ref{…}` vers le polycopié dans un sujet : c'est un autre document, le renvoi ne
+résout donc pas, et [C5](communes.md#c5--labels-et-renvois) exige zéro référence non
+résolue.
+
+## EX2 en LaTeX — Les conditions dans le préambule
+
+`\duree`, `\documents`, `\calculatrice` et `\examnote` (la remarque libre), dans le
+préambule. Un champ oublié n'est pas signalé : il manque dans le sujet, à voir en relecture.
+
+## EX3 en LaTeX — Les points en clé de l'exercice
+
+`\begin{exercise}[points=4]` : les points s'affichent après le numéro de l'exercice, et le
+total se calcule.
+
+## EX4 en LaTeX — Les parties
+
+Les parties d'un sujet s'écrivent avec `docpart`.
+
+## EX6 en LaTeX — Une source, le sujet et le corrigé
+
+Le contenu commun vit dans `contenu.tex` ; `sujet.tex` le compile avec `solutions=none`, et
+`correction.tex` avec `solutions=inline` ([TD7](#td7--une-source-deux-versions)). Chaque
+environnement `correction` est dans l'`exercise`, après sa question
+([TD8](#td8--un-corrigé-au-fil-des-questions)). Le sujet et le corrigé se publient
+séparément, chacun par une entrée dans `publication.toml`.
+
+## Le signal de EX7 : comparer les macros de `exams/` et de `poly/`
+
+La règle est [EX7](exam.md#ex7--notations-identiques-au-cours). La commande est celle de
+[TD1](#le-signal-de-td1--comparer-les-macros-de-td-et-de-poly), appliquée à `exams/` : une
+macro utilisée dans les sujets mais jamais dans le poly est un candidat direct.

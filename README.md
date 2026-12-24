@@ -33,7 +33,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`tp.md`](tp.md)** — travaux pratiques en machine (`TP1`–`TP8`)
-   - **[`exam.md`](exam.md)** — sujets d'examen
+   - **[`exam.md`](exam.md)** — sujets d'examen (`EX1`–`EX7`) ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`site.md`](site.md)** — pages interactives d'un cours (`WEB1`–`WEB26`),
      dans un site séparé ou comme activités du cours, avec les briques de
      `site-kit` ; seules la langue et les notations de `communes.md` s'y appliquent
@@ -137,8 +137,8 @@ réordonner, fusionner ou scinder les règles.
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `tp.md` | `TP1`–`TP8` |
-| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX |
-| `exam.md` | `EX1`, `EX2`, … |
+| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `EX1`–`EX7` en LaTeX |
+| `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, élargies aux activités d’un cours ; `WEB21`–`WEB26` proposées ; tout est à relire avec l’auteur |
 
 Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces
@@ -223,7 +223,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `tp.md` | nouvelle dans la version 3, à relire avec l’auteur |
 | `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
-| `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur ; les passages sur Quarto, à relire |
+| `exam.md` | réécrite pour la version 3, à relire avec l’auteur |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur ; `WEB21`–`WEB26` (activités) proposées, tirées d’un essai de deux activités |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
 
