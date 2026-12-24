@@ -15,6 +15,33 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+**Version 3, en cours.** Elle est écrite page par page, et ne sera publiée qu'une fois
+toutes les pages prêtes. Un cours en LaTeX reste sur la version 2.
+
+### `td.md` réécrite, `latex.md` créée
+
+Les règles de TD sont réécrites pour les cours en Quarto. Ce qui ne vaut que pour LaTeX
+passe, sans changement de fond, dans [`latex.md`](latex.md). Le corrigé s'adresse
+désormais à l'étudiant, qui s'en sert comme modèle.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `TD1` | `TD1` | même sens, plus courte ; la comparaison des macros est dans `latex.md` |
+| `TD2` | `TD2`, dans `latex.md` | en Quarto, l'exercice n'est écrit qu'une fois |
+| `TD3` | `TD3`, dans `latex.md` | en Quarto, les questions sont une liste numérotée |
+| `TD4` | `TD4` | même sens, plus courte |
+| `TD5` | `TD5` | même sens, plus courte |
+| `TD6` | **retirée** | « corrigés synthétiques, pour les intervenants » : remplacée par `TD10` (le corrigé complet, pour l'étudiant) et `TD11` (la version courte) |
+| `TD7` | `TD7`, dans `latex.md` | en Quarto, le moteur tire les deux versions de la même source |
+| `TD8` | `TD8`, dans `latex.md` | en Quarto, le moteur place le corrigé |
+| `TD9` | `TD9`, dans `latex.md` | sans objet en Quarto |
+| — | `TD10`, `TD11` | nouvelles, à la place de `TD6` |
+| — | `TD12` | nouvelle : objectifs en tête, volume de la séance, « Pour aller plus loin » |
+
+`EX6` suit : le corrigé d'un examen est rédigé selon `TD10`, et non plus selon `TD6`.
+
+### Outils
+
 - `ocots-lint` passe à
   [`v0.13.1`](https://github.com/ocourses/lint/releases/tag/v0.13.1) : Aucun
   changement pour les documents vérifiés : seul le relais de publication vers

@@ -711,7 +711,7 @@ strict n'est pas artificiellement exigeant.
 - **Une figure ne vit pas dans une boîte décorée** : elle en casse la mise en
   page (`! LaTeX Error: Float(s) lost.`). Elle est sortie en `figure`
   flottante — et le `\ref` qui la vise vérifié après déplacement. Même
-  contrainte dans un exercice, [TD9](td.md#td9--flottants-dans-un-exercice).
+  contrainte dans un exercice, [TD9](latex.md#td9--flottants-dans-un-exercice).
 
 > **Vérifié par compilation, pas déduit.** Une version antérieure de cette
 > règle citait `Not in outer par mode` et visait `remark`/`example`. Les deux
