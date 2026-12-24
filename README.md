@@ -29,6 +29,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    **À lire dans tous les cas.**
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
+     et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`exam.md`](exam.md)** — sujets d'examen
@@ -131,6 +132,7 @@ réordonner, fusionner ou scinder les règles.
 |---|---|
 | `communes.md` | `C1`, `C2`, … |
 | `poly.md` | `P1`, `P2`, … |
+| `exercices.md` | `EXO1`–`EXO5` |
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX |
@@ -215,6 +217,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `poly.md` | `P1`–`P14` — toutes relues avec l’auteur, éprouvées sur deux cours |
 | `methode.md` | v1 |
 | `td.md` | réécrite pour la version 3, à relire avec l’auteur |
+| `exercices.md` | nouvelle dans la version 3, à relire avec l’auteur |
 | `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur ; les passages sur Quarto, à relire |

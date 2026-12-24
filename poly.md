@@ -100,8 +100,8 @@ lignes plus haut n'est pas une faute, c'est la règle.
 ### Deux exceptions
 
 **Une série d'exercices.** `exercise` → `exercise` est légitime : une série en
-fin de chapitre est une **liste**, pas une narration, et n'a pas à être
-commentée entre chaque item.
+fin de chapitre est une **liste**, pas une narration. Chaque groupe s'ouvre sur une
+phrase, et rien ne sépare ses exercices ([`exercices.md`](exercices.md)).
 
 **L'entrée dans une remarque.** Une `remark` peut suivre directement n'importe
 quelle boîte, y compris une autre `remark` : elle se rattache à ce qui précède,
@@ -181,8 +181,8 @@ la » suivi de `\begin{definition}`) : l'amorce est une phrase complète.
 
 Un **exercice isolé** au fil du texte s'amorce comme les autres boîtes : on dit
 ce qu'il fait travailler. L'exception de [P2](#p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte)
-ne porte que sur les **séries** d'exercices en fin de chapitre, où la liste se
-présente une fois pour toutes.
+ne porte que sur les **séries** d'exercices en fin de chapitre, où une phrase présente
+chaque groupe ([EXO2](exercices.md#exo2--à-la-fin-du-chapitre-un-groupe-par-objectif-annoncé-en-une-phrase)).
 
 ### Deux signaux automatisables
 
