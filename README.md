@@ -32,6 +32,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
      et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
+   - **[`tp.md`](tp.md)** — travaux pratiques en machine (`TP1`–`TP8`)
    - **[`exam.md`](exam.md)** — sujets d'examen
    - **[`site.md`](site.md)** — pages interactives d'un cours (`WEB1`–`WEB26`),
      dans un site séparé ou comme activités du cours, avec les briques de
@@ -135,6 +136,7 @@ réordonner, fusionner ou scinder les règles.
 | `exercices.md` | `EXO1`–`EXO5` |
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
+| `tp.md` | `TP1`–`TP8` |
 | `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX |
 | `exam.md` | `EX1`, `EX2`, … |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, élargies aux activités d’un cours ; `WEB21`–`WEB26` proposées ; tout est à relire avec l’auteur |
@@ -218,6 +220,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `methode.md` | v1 |
 | `td.md` | réécrite pour la version 3, à relire avec l’auteur |
 | `exercices.md` | nouvelle dans la version 3, à relire avec l’auteur |
+| `tp.md` | nouvelle dans la version 3, à relire avec l’auteur |
 | `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur ; les passages sur Quarto, à relire |

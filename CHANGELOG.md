@@ -50,6 +50,13 @@ Les exercices écrits dans un chapitre ont leur page.
 | `P3`, « Les exercices aussi » | `P3`, précisée par `EXO1` | même sens |
 | — | `EXO1` à `EXO5` | nouvelles : au fil du texte, groupes par objectif, rien entre les exercices, du direct au long, tous corrigés |
 
+### `tp.md` créée
+
+La version 2 n'avait aucune règle sur les TP. `TP1` à `TP8` sont nouvelles : objectifs et
+durée, calcul sur feuille d'abord, ce qui est donné et ce qui est à écrire, documentation de
+la fonction à compléter, test après chaque fonction, question sur ce qui s'affiche, corrigé,
+même résultat sur toute machine. Aucune règle existante ne change.
+
 ### Outils
 
 - `ocots-lint` passe à
