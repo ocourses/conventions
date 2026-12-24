@@ -73,6 +73,34 @@ Les mesures faites sur les sujets restent dans la v2.17.0.
 | `EX6` | `EX6` | précisée : chaque question a son corrigé, avec ce que l'étudiant connaît le jour de l'épreuve |
 | `EX7` | `EX7` | précisée : une notation absente du cours est définie dans l'énoncé |
 
+### `site.md` réécrite
+
+La page ne parle plus que des activités d'un cours en Quarto. Un cours qui a un site séparé
+suit la page de la [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md),
+comme un cours en LaTeX. Les règles gardent leur numéro ; elles sont rangées dans l'ordre où
+l'on s'en sert, et les noms des briques sont réunis dans « Dans la source ».
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `WEB1` | `WEB1` | même sens, plus courte ; reprend `WEB19` |
+| `WEB2` | `WEB2` | même sens, plus courte ; reprend de `WEB3` la figure qui rétrécit avant le texte |
+| `WEB3`, `WEB4`, `WEB6`, `WEB9` | **retirées** | ce que `site-kit` fait déjà ; les moyens utiles sont dans « Dans la source » |
+| `WEB5` | `WEB5` | même sens, plus courte |
+| `WEB7` | `WEB7` | reprend `WEB12` : un lien vers la définition du cours, sans second glossaire |
+| `WEB8` | `WEB8` | même sens, plus courte |
+| `WEB10`, `WEB11` | `WEB10`, `WEB11` | même sens, plus courtes |
+| `WEB12` | **retirée** | dans `WEB7` |
+| `WEB13` | `WEB13` | même sens, plus courte |
+| `WEB14` | `WEB14` | précisée : bouton gauche pour l'objet, bouton droit ou Maj + gauche pour la vue ; une grandeur qui se lit sur une figure s'y règle aussi (ocourses/conventions#57) |
+| `WEB15` | `WEB15` | même sens, plus courte ; l'illustration sans réglage n'est pas une activité, et n'y est plus |
+| `WEB16` | **retirée** | le moteur range la page « Activités » dans l'ordre du cours |
+| `WEB17` | `WEB17` | précisée : un essai pose une question avant de donner la réponse |
+| `WEB18` | `WEB18` | même sens, plus courte |
+| `WEB19` | **retirée** | dans `WEB1` |
+| `WEB20` | `WEB20` | même sens ; essayer aussi au doigt |
+| `WEB21` | `WEB21` | précisée : un quiz peut porter sur tout un chapitre |
+| `WEB22` à `WEB26` | `WEB22` à `WEB26` | même sens, plus courtes |
+
 ### Outils
 
 - `ocots-lint` passe à
