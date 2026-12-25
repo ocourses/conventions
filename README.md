@@ -2,30 +2,32 @@
 
 # `ocourses/conventions` — conventions de rédaction des cours
 
-Comment on **rédige** un support de cours — polycopié, transparents, TD, sujet
-d'examen. C'est le pendant de
-[`ocots-latex-template`](https://github.com/ocourses/ocots-latex-template), qui
-dit comment on le **compose**.
+Comment on **rédige** un cours : polycopié, exercices, TD, TP, transparents, examens,
+activités du site. Ce sont des conventions générales, un guide et pas un carcan : une règle
+dit ce qu'on cherche pour le lecteur, et l'auteur garde le dernier mot.
+
+La **version 3** est écrite pour les cours en Quarto : une seule source donne le site, les
+PDF, les transparents et les notebooks. Un cours en LaTeX reste sur la
+[version 2](https://github.com/ocourses/conventions/tree/v2.17.0).
+
+Les conventions disent quoi écrire. Le reste est ailleurs :
 
 | Dépôt | Question à laquelle il répond |
 |---|---|
-| `ocots-latex-template` | quelle commande, quel environnement, quel rendu ? |
-| `ocourses/conventions` (ici) | quel texte autour, dans quel ordre, avec quelles notations ? |
-| `ocots-lint` | quelles règles LaTeX sont vérifiées mécaniquement, et avec quelle garantie ? |
-| `ocots-publication` | comment publier les supports vers le dépôt étudiant ? |
-| `site-kit` | comment construire, tester et déployer le site web interactif d'un cours ? |
-
-Le template et les conventions couvrent les **mêmes quatre supports** LaTeX.
-Un cours les monte tous les deux en sous-module et **épingle une version de
-chacun** — les conventions citent des macros du template (`\keyword`,
-`\index`, `\norm`, `\diff`), les deux versions doivent rester cohérentes.
+| `ocourses/conventions` (ici) | quel texte, dans quel ordre, avec quelles notations ? |
+| [`ocots/doc-engine`](https://github.com/ocots/doc-engine) | comment la source devient-elle un site, des PDF, des transparents et des notebooks ? |
+| [`ocots/latex-template`](https://github.com/ocots/latex-template) | quelles commandes et quels environnements, pour quel rendu en PDF ? |
+| [`ocots/design-tokens`](https://github.com/ocots/design-tokens) | quelles couleurs et quel style ? |
+| [`ocourses/site-kit`](https://github.com/ocourses/site-kit) | avec quelles briques construire une activité interactive ? |
+| [`ocots/publish-tool`](https://github.com/ocots/publish-tool) | comment publier un cours en LaTeX vers le dépôt des étudiants ? |
+| [`ocourses/lint`](https://github.com/ocourses/lint) | quelles règles un outil vérifie-t-il dans un cours en LaTeX ? |
 
 ---
 
 ## À lire dans cet ordre
 
-1. **[`communes.md`](communes.md)** — le socle : ce qui vaut sur les quatre
-   supports (langue, notations, macros, typographie, labels, listes).
+1. **[`communes.md`](communes.md)** — le socle : ce qui vaut sur tous
+   les supports (langue, notations, macros, typographie, labels, listes).
    **À lire dans tous les cas.**
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
@@ -44,6 +46,9 @@ chacun** — les conventions citent des macros du template (`\keyword`,
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
    salves, périmètre, compilation, PR, format du rapport.
 
+Pour les lecteurs d'un cours, **[`comment-cest-fait.md`](comment-cest-fait.md)** dit comment il
+est écrit, relu et mis à jour.
+
 En annexe, **[`template.md`](template.md)** — l'historique des sept chantiers
 de révision du template LaTeX. Les sept chantiers sont désormais appliqués au
 template ; le fichier est conservé ici parce que les règles et les documents
@@ -60,24 +65,21 @@ Le fil conducteur, si on ne devait retenir qu'une phrase :
 
 ## Installation dans un cours
 
+Les conventions se montent en sous-module, à une version choisie :
+
 ```bash
 git submodule add https://github.com/ocourses/conventions conventions
+git -C conventions checkout vX.Y.Z
+git add .gitmodules conventions
 git commit -m "chore: ajoute le sous-module conventions"
 ```
 
-Le dépôt de cours obtient alors la paire :
+Il n'y a rien à configurer. Le site d'un cours en Quarto renvoie de lui-même ses lecteurs à
+[`comment-cest-fait.md`](comment-cest-fait.md), dans la version choisie : cette page explique
+comment le cours est écrit et relu.
 
-```text
-template/       ← comment ça se compose   (ocots-latex-template)
-conventions/    ← comment ça se rédige    (ocourses/conventions)
-```
-
-**Rien à configurer** : pas de `TEXINPUTS`, pas d'impact sur `latexmk` ni sur
-la CI LaTeX. Seuls les outils de `bin/` demandent
-[`uv`](https://docs.astral.sh/uv/) (voir [Vérifier et corriger](#vérifier-et-corriger)).
-
-Mise à jour : épingler un tag, `git -C conventions checkout vX.Y.Z`, puis un
-commit du pointeur (voir [Versions](#versions)).
+Pour changer de version, choisir un autre tag de la même façon, puis enregistrer
+le pointeur dans un commit (voir [Versions](#versions)).
 
 ### Pour un agent `ocourses/agents`
 
@@ -92,26 +94,25 @@ faite par la couche mécanique, pas par l'agent — il n'a ni `webfetch` ni
 
 ## Vérifier et corriger
 
-Trois relais, depuis la racine du cours :
+**Dans un cours en Quarto**, le moteur signale deux règles pendant la construction :
+[P2](poly.md#p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte) (deux boîtes sans texte entre elles) et
+[P5](poly.md#p5--ce-quest-une-remark) (plus de trois remarques d'affilée). Ce sont des avertissements, qui
+n'arrêtent rien. `./build serve` les montre aussi sur la page concernée.
+
+**Dans un cours en LaTeX**, donc sur la version 2, l'outil est
+[`ocots-lint`](https://github.com/ocourses/lint). Son README documente les commandes, les
+options et les garanties. Trois relais l'appellent depuis la racine du cours, à la version
+que les conventions épinglent dans `bin/ocots-lint` ; ils demandent
+[`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-./conventions/bin/verifier    # ≡ ocots-lint verifier
-./conventions/bin/nettoyer    # ≡ ocots-lint nettoyer
-./conventions/bin/ocots-lint  # toutes les commandes d'ocots-lint
+./conventions/bin/verifier               # signale
+./conventions/bin/nettoyer               # corrige ce qui est mécanique
+./conventions/bin/ocots-lint couverture  # dit quelles règles sont vérifiées
 ```
 
-L'outil est [`ocots-lint`](https://github.com/ocourses/lint) : il y est
-développé, testé et publié, et **son README est la seule documentation** de
-ses commandes, options, garanties et limites connues. Chaque version des
-conventions épingle, dans `bin/ocots-lint` seulement, la version
-d'`ocots-lint` qui connaît ses règles. Prérequis : `uv` ; sans lui, sortie
-`2`.
-
-- **Quand et comment vérifier pendant une passe** :
-  [`methode.md`](methode.md#la-vérification-suit-chaque-salve).
-- **Quelles règles sont outillées, avec quelle garantie** :
-  `./conventions/bin/ocots-lint couverture`, calculé à partir de l'outil
-  lui-même — cette liste n'est recopiée nulle part.
+Quand et comment vérifier pendant une relecture :
+[`methode.md`](methode.md#la-vérification-suit-chaque-salve).
 
 **L'outil aide à l'analyse ; il ne certifie rien.** Seules les règles
 *mécaniques* sont outillées. Une règle qui demande de l'interprétation
@@ -221,21 +222,18 @@ notations, ses briques propres et l'ordre de son catalogue.
 
 ## État
 
+Dans la branche de la version 3 :
+
 | Fichier | État |
 |---|---|
-| `communes.md` | `C1`–`C6` — relues avec l’auteur ; `C7` — à relire |
-| `poly.md` | `P1`–`P14` — toutes relues avec l’auteur, éprouvées sur deux cours |
-| `methode.md` | v1 |
-| `td.md` | réécrite pour la version 3, à relire avec l’auteur |
-| `exercices.md` | nouvelle dans la version 3, à relire avec l’auteur |
-| `tp.md` | nouvelle dans la version 3, à relire avec l’auteur |
-| `latex.md` | règles de la v2 déplacées, relues avec l’auteur |
-| `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
-| `exam.md` | réécrite pour la version 3, à relire avec l’auteur |
-| `site.md` | réécrite pour la version 3, à relire avec l’auteur |
-| `illustrations.md` | nouvelle dans la version 3, à relire avec l’auteur |
-| `versions.md` | nouvelle dans la version 3, à relire avec l’auteur |
-| `template.md` | historique de 7 chantiers — **tous appliqués** au template |
+| `td.md`, `exam.md`, `site.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
+| `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
+| `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
+| `communes.md` | texte de la version 2 ; `C1`–`C6` relues avec l'auteur, `C7` à relire |
+| `poly.md` | texte de la version 2, relu avec l'auteur et éprouvé sur deux cours |
+| `slides.md` | texte de la version 2, relu avec l'auteur |
+| `methode.md` | texte de la version 2 : la vérification y est décrite pour LaTeX |
+| `template.md` | historique du template LaTeX |
 
 ---
 

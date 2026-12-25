@@ -3,7 +3,7 @@
 # Règles propres aux cours en LaTeX
 
 Un cours écrit en LaTeX, avec
-[`latex-template`](https://github.com/ocourses/latex-template), suit la **version 2**
+[`latex-template`](https://github.com/ocots/latex-template), suit la **version 2**
 de ces conventions. Cette page réunit ce qui, dans la v2, ne vaut que pour LaTeX :
 dans un cours en Quarto, le moteur
 ([`doc-engine`](https://github.com/ocots/doc-engine)) s'en charge.
