@@ -39,9 +39,9 @@ Le cours est relu par passes, selon une méthode écrite dans
   le fond mathématique n'est jamais modifié sans validation humaine explicite ;
 - le travail avance par **salves** petites et cohérentes, chacune vérifiée et
   relue avant d'être enregistrée ;
-- les règles qui peuvent l'être sont **vérifiées par un outil**
-  ([`ocots-lint`](https://github.com/ocourses/lint)) ; les autres — souvent les
-  plus importantes — se relisent à l'œil, l'outil ne certifie rien ;
+- quelques règles sont **vérifiées par l'outil qui construit le cours** ; les
+  autres, souvent les plus importantes, se relisent à l'œil : l'outil ne certifie
+  rien ;
 - chaque passe laisse une **trace** : ce qui était décidé, ce qui a changé, ce
   qui reste à vérifier.
 
