@@ -115,6 +115,14 @@ La version 2 disait la forme d'une figure (`P13`), pas quand ni pourquoi illustr
 `ILL4` sont nouvelles : ce qu'une figure montre, le moment où l'on cherche les figures d'un
 chapitre, ce qu'elle ne prouve pas, ses sources. `P13` garde son sens et renvoie à cette page.
 
+### `README.md` mis à jour
+
+Il présente les conventions d'un cours en Quarto, renvoie un cours en LaTeX à la version 2,
+et nomme les dépôts par leur nom actuel : `ocots/latex-template`, `ocourses/lint`,
+`ocots/publish-tool`, avec `ocots/doc-engine` et `ocots/design-tokens` en plus. Il dit ce que
+le moteur signale (`P2` et `P5`), et quelles pages gardent le texte de la version 2. Aucune
+règle ne change.
+
 ### Outils
 
 - `ocots-lint` passe à

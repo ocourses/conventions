@@ -1,6 +1,6 @@
 <!-- LTeX: language=fr-FR -->
 
-# Règles communes aux quatre supports
+# Règles communes à tous les supports
 
 Ce qui vaut aussi bien dans un polycopié que sur un transparent, dans un TD ou
 dans un sujet d'examen. **À lire dans tous les cas**, avant le fichier du
