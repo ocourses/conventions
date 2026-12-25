@@ -227,7 +227,7 @@ Dans la branche de la version 3 :
 | Fichier | État |
 |---|---|
 | `td.md`, `exam.md`, `site.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
-| `communes.md` | réécrite pour la version 3, à juger avec l'auteur |
+| `communes.md` | réécrite pour la version 3, jugée avec l'auteur sur un essai |
 | `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
 | `poly.md` | texte de la version 2, relu avec l'auteur et éprouvé sur deux cours |
