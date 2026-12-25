@@ -101,6 +101,14 @@ l'on s'en sert, et les noms des briques sont réunis dans « Dans la source ».
 | `WEB21` | `WEB21` | précisée : un quiz peut porter sur tout un chapitre |
 | `WEB22` à `WEB26` | `WEB22` à `WEB26` | même sens, plus courtes |
 
+### `versions.md` créée
+
+La version 2 n'avait aucune règle sur les versions d'un cours. `VC2`, `VC4` et `VC5` sont
+nouvelles : ce que dit le numéro, le journal pour les étudiants, la rentrée. Elles viennent
+du cours de démonstration, où elles étaient numérotées `VC1` à `VC5` ; `VC1` (une version
+est un tag) et `VC3` (la version et l'année affichées partout) ne sont pas des règles à
+suivre, puisque le moteur s'en charge, et leurs numéros ne sont pas réutilisés.
+
 ### Outils
 
 - `ocots-lint` passe à
