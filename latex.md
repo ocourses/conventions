@@ -13,6 +13,298 @@ restées dans la v2.17.0.
 
 ---
 
+# Règles communes
+
+Les règles de [`communes.md`](communes.md) valent aussi pour un cours en LaTeX. Voici les
+moyens qui lui sont propres, avec le texte de la version 2 pour `C3` à `C6`.
+
+## C1 en LaTeX — La langue et les abréviations
+
+La langue du cours est déclarée par l'option `lang=` du template (`fr` par défaut, `en` pour
+les rares cours en anglais). Elle vaut pour le texte, les intitulés et les commentaires
+LaTeX (`%`). Pour les abréviations d'usage, employer les macros du template `\ie`, `\cf`,
+`\resp`.
+
+## Le signal de C2 : mesurer avec `grep`
+
+La règle est [C2](communes.md#c2--cohérence-terminologique-et-notationnelle). La commande compte
+chaque variante. Elle sert à ne rien oublier et à voir ce que coûte un changement ; elle ne
+désigne pas le bon terme.
+
+```bash
+# combien de fois chaque variante, et où
+grep -rn -E "point d'équilibre|point de fonctionnement" --include='*.tex' . \
+  | sed -E "s/.*(point d'équilibre|point de fonctionnement).*/\1/" | sort | uniq -c
+```
+
+De même pour les noms propres :
+
+```bash
+grep -rn -E "Liapounov|Lyapounov|Pontriaguine" --include='*.tex' .
+```
+
+L'exception locale se trouve, par exemple, dans le cours de calcul différentiel
+(`cd-application-differentiable.tex`) : le paragraphe qui pose
+$f'(x) = \dif f(x) \cdot 1$ emploie les deux notations. Elle se signale par un commentaire
+LaTeX.
+
+## C3 — Macros du template plutôt que du LaTeX manuel
+
+Utiliser systématiquement les macros dédiées du template plutôt que le LaTeX
+manuel équivalent (normes, valeurs absolues, produit scalaire, notations de
+Landau, intervalles, définition d'application, différentielle, opérateurs
+usuels...), et `\dot{x}` (**jamais** `x'` pour une dérivée en temps — mais voir
+l'exception locale de [C2](communes.md#c2--cohérence-terminologique-et-notationnelle), où
+`f'` et `\dif f` coexistent exprès).
+
+> Les noms de ces macros sont ceux du template, pas fixés ici : la liste à
+> jour est **`template/doc/notations.md`**, référence vivante qui suit le
+> template au fil de ses chantiers de renommage. Ne pas la dupliquer dans ce
+> document — elle redaterait dès le prochain chantier.
+
+### Vérifier avant de supposer
+
+Le jeu disponible dépend du module chargé par l'option `math=` du cours
+(`base`, `analysis`, `control`, `measure`). **Ne jamais inventer une macro du
+template** : la chercher d'abord.
+
+```bash
+# la macro \foo existe-t-elle, et dans quel module ?
+grep -rn -E '\\(newcommand|DeclareMathOperator)\*?\{\\foo\}' template/tex/math/
+```
+
+### Trois pièges vérifiés
+
+| Piège | Réalité |
+|---|---|
+| `\Im` | **n'existe pas** dans le template. C'est le `\Im` standard de LaTeX = partie imaginaire, rendu **ℑ** en fraktur. Pour l'image d'une application : **`\im`** |
+| `\ker` | le `\ker` standard donne « ker » minuscule ; le template fournit **`\Ker`** |
+| `\rang` / `\rank` | résolu (chantier 2) : seul `\rank` existe, localisé par `lang=` (« rg » en français, « rank » en anglais). `\rang` est un alias déprécié, conservé pour compatibilité |
+
+### Divers
+
+- Une macro absente du template : définition locale minimale et **commentée**
+  dans le préambule, signalée en relecture. Exemple existant :
+  `\renewcommand{\M}{\mathcal M}`, parce que le template définit `\M` comme un M
+  **gras**.
+- `\functiondef` du template produit un `array` **nu** : ne s'utilise qu'en mode
+  maths (`\[ \functiondef{...} \]`).
+
+## C4 — Typographie
+
+**Ne pas faire à la main ce que le paquet fait mieux.** Le template charge
+babel dans la langue du cours, et babel connaît la typographie de cette langue —
+les deux premières lignes du tableau existent pour rappeler de le **laisser
+faire**.
+
+| Point | Règle | Vérification |
+|---|---|---|
+| Deux-points | **ne pas écrire `~:`** — babel-french pose l'espace tout seul | `grep -rn '~:' --include='*.tex' .` |
+| Guillemets | **`\enquote{…}`** — jamais `` `` `` ni `"` ni `\og` | `grep -rn "\`\`\|\\\\og\b" --include='*.tex' .` |
+| Apostrophes | U+2019 → U+0027 dans les sources | `grep -rn $'’' --include='*.tex' .` |
+| Terme défini | première occurrence : `\keyword{terme}` **et** `\index{terme}` | — |
+| Renvois | capitalisés et insécables : `Théorème~\ref{…}`, `Définition~\ref{…}`, `Figure~\ref{…}`, `Exemple~\ref{…}`, `Section~\ref{…}`, `Sous-section~\ref{…}`, `Exercice~\ref{…}` ; **le mot nomme le niveau de la cible** (voir ci-dessous) | `grep -rn -E '(^\|[^-[:alpha:]])(théorème\|définition\|figure\|exemple\|section\|sous-section\|exercice)[ ~]*\\ref' --include='*.tex' .` |
+| Niveau du renvoi | `Section~\ref{sec:…}`, `Sous-section~\ref{ssec:…}` : le mot suit le préfixe du label ([C5](#c5--labels-et-renvois)) | `grep -rn -E 'Section~\\ref\{ssec:\|Sous-section~\\ref\{sec:' --include='*.tex' .` |
+| Étapes de preuve | `\newstep` pour séparer les étapes d'une preuve longue | — |
+| Mots composés | « sous-section », « sous-espace » (trait d'union) | `grep -rn 'sous [a-zé]' --include='*.tex' .` |
+
+### Le mot du renvoi nomme le niveau de la cible
+
+Un renvoi vers une `\subsection` s'écrit `Sous-section~\ref{ssec:…}`, vers une
+`\section` `Section~\ref{sec:…}` : **le préfixe du label** (table de
+[C5](#c5--labels-et-renvois)) **décide du mot**. Écrire « Section » pour une
+sous-section fait croire au lecteur que la cible est plus grande qu'elle ne
+l'est, et la règle n'a alors qu'une seule bonne façon par cas.
+
+Cette règle est **vérifiable sans jugement** : le préfixe est déjà celui que
+`ocots-lint` contrôle pour C5, la commande du tableau trouve les deux écarts
+(`Section~\ref{ssec:…}`, `Sous-section~\ref{sec:…}`). Les sous-sous-sections ne
+sont pas couvertes : C5 n'a pas de préfixe pour elles, on l'ajoutera avec le
+premier cours qui en emploie.
+
+### Pourquoi pas `~:`
+
+babel-french rend le `:` actif et pose lui-même l'espace insécable. Les trois
+écritures donnent **exactement** le même résultat — mesuré sur `mot: fin`,
+`mot : fin` et `mot~: fin` :
+
+```text
+COLLE = 44.37804pt   ESPACE = 44.37804pt   TILDE = 44.37804pt
+```
+
+Le `~` est donc du bruit dans la source, qui laisse croire à une règle
+typographique là où il n'y en a pas. Idem pour `\ie~` et `\cf~`, qui
+contournent un défaut du template (voir [`template.md`](template.md)) plutôt qu'une
+règle de langue.
+
+### Pourquoi `\enquote{…}`
+
+`` ``ceci'' `` ne donne **pas** de guillemets français : sous `[french]{babel}`,
+la sortie est **“ceci”** (guillemets anglais, U+201C/U+201D). `\enquote{…}`, de
+`csquotes` avec `autostyle`, suit `lang=` tout seul et gère l'imbrication :
+
+| Source | `lang=fr` | `lang=en` |
+|---|---|---|
+| `\enquote{ceci}` | « ceci » | “ceci” |
+| `\enquote{a \enquote{b}}` | « a “b” » | “a ‘b’ ” |
+
+C'est la seule écriture qu'un cours bilingue n'a pas à retoucher, et la seule
+qu'on ne peut pas se tromper à écrire. (Une macro maison `\quote` était
+impossible : `\begin{quote}` se développe en `\quote`.)
+
+## C5 — Labels et renvois
+
+> **La clé qu'on écrit est la clé qu'on référence.**
+
+Une seule règle, valable pour **tout** objet étiquetable — boîte du template,
+figure, tableau, section, équation :
+
+| | |
+|---|---|
+| on déclare | `label=<clé>` (environnements du template) ou `\label{<clé>}` (objets LaTeX) |
+| le label posé est | **exactement** `<clé>` — le template n'ajoute rien |
+| on cite | `\ref{<clé>}` — la même chaîne, caractère pour caractère |
+
+Aucun préfixe automatique : c'est le seul dessin uniforme sur tout un document,
+puisqu'une `figure` ou une `section` ne peut de toute façon pas être préfixée
+par le template.
+
+### Le préfixe fait partie de la clé
+
+Il est écrit par l'auteur, jamais ajouté par la mécanique. **Nommer est une
+convention, pas une mécanique.**
+
+| Objet | Préfixe | Objet | Préfixe |
+|---|---|---|---|
+| théorème (`theorem`) | `thm:` | figure (`figure`) | `fig:` |
+| définition (`definition`) | `def:` | tableau (`table`) | `tab:` |
+| proposition (`proposition`) | `prop:` | section (`\section`) | `sec:` |
+| corollaire (`corollary`) | `cor:` | sous-section (`\subsection`) | `ssec:` |
+| lemme (`lemma`) | `lem:` | chapitre (`\chapter`) | `chap:` |
+| exemple (`example`) | `exa:` | partie (`\part`) | `part:` |
+| remarque (`remark`) | `rem:` | équation (`equation`, `align`, `gather`, `multline`) | `eq:` |
+| exercice (`exercise`) | `ex:` | hypothèse (`assumption`) | `hyp:` |
+| conjecture (`conjecture`) | `conj:` | | |
+
+Entre parenthèses, le nom LaTeX de l'objet : `ocots-lint` lit cette table
+pour vérifier qu'un label porte le préfixe de ce qu'il étiquette (les alias
+du template, `mytheorem`…, suivent leur cible). Un label posé dans un
+objet absent de la table n'est pas vérifié.
+
+**Une hypothèse se cite avec `\eqref`**, pas `\ref` : le template étiquette les
+`assumption` par un compteur `H1`, `H2`…, et `\eqref` les rend entre parenthèses.
+La forme est « sous les Hypothèses~`\eqref{hyp:ocp}` ». C'est l'usage constant du
+poly de contrôle optimal (8 renvois sur 8).
+
+### Ne poser un label que si l'objet est cité
+
+Vérifier au `grep` les renvois réels avant d'en ajouter un. Ne pas étiqueter en
+masse « au cas où ».
+
+```bash
+grep -rn 'ref{thm:cauchy}' --include='*.tex' .
+```
+
+`./conventions/bin/verifier C5` le fait pour tout le cours : label jamais
+cité, préfixe qui ne nomme pas l'objet (table ci-dessus), hypothèse citée
+par `\ref`. Les références non résolues et labels dupliqués, eux, se lisent
+dans le journal de compilation : la CI des cours en fait échouer la PR.
+
+### Zéro référence non résolue
+
+Un document se compile sans aucune référence non résolue ni label multiplement
+défini. Un `??` dans le PDF est un bug, pas un détail.
+
+Sans préfixe automatique, deux objets peuvent se disputer une clé — LaTeX
+**erreur** alors sur un label dupliqué, ce n'est jamais silencieux.
+
+## C6 — Listes et énumérations
+
+**Jamais de numérotation saisie à la main.** Pas de « 1) 2) 3) » ni de
+« (i) (ii) » tapés dans le texte : `enumerate` sait le faire, et lui seul
+permet d'y renvoyer.
+
+### Choisir l'environnement
+
+| Besoin | Environnement |
+|---|---|
+| points numérotés d'un **énoncé** (conditions équivalentes, assertions d'un théorème) | `enumerate[label=\roman*)]` → i), ii), iii) |
+| liste ordinaire dans le texte courant | `enumerate` ou `itemize`, réglages par défaut |
+| énumération **courte, dans le fil d'une phrase** | `enumerate*` / `itemize*` — `enumitem` est chargé avec `[inline]` |
+| **termes définis** ou corrigé structuré par numéros d'énoncé | `description` (`\item[1.]`, `\item[a.]`) |
+| **questions** d'un TD ou d'un examen | `question` / `subquestion` — voir [TD3](#td3--questions--les-environnements-pas-la-numérotation-manuelle) |
+
+Les points numérotés d'un énoncé prennent **toujours** `label=\roman*)` :
+
+```latex
+Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=\roman*)]
+  \item $f$ est mesurable ;
+  \item $f^{-1}(B)$ est mesurable pour tout borélien $B$.
+\end{enumerate}
+```
+
+### Ne jamais régler l'espacement dans un document
+
+Le **support** s'en charge, une fois pour tous les documents :
+
+```latex
+\setlist{itemsep=0.0em}     % ocots-carrier-book.sty:96
+\setlist{itemsep=0.25em}    % ocots-carrier-slides.sty:157
+```
+
+Un `\setlist`, un `itemsep=`, un `topsep=` ou un `\vspace` posé à la main dans
+un document est ce qui fait diverger l'allure d'un poly et de ses transparents.
+Si un réglage manque, il se corrige **dans le support**, pas dans le cours.
+
+```bash
+grep -rn -E '\\(setlist|vspace)|itemsep|topsep|parsep' --include='*.tex' .
+```
+
+`./conventions/bin/verifier --mesure` compte ces espaces manuels (avec
+`\smallskip`, `\medskip`, `\bigskip`) sans bloquer : il y en a trop dans le
+corpus pour en faire une règle aujourd'hui.
+
+### Finir une preuve sur une liste ou une équation : `\qedhere`
+
+Le symbole de fin (■ pour `proof`, □ pour `example`) est posé à `\end{…}`. Si
+la boîte se termine par une liste ou une équation hors texte, il passe **seul
+sur une nouvelle ligne**. On écrit `\qedhere` là où il doit apparaître : dans
+le dernier `\item`, ou dans l'équation. **Jamais de `\vspace` négatif** pour
+le remonter.
+
+```latex
+\begin{proof}
+    \begin{enumerate}
+        \item premier point ;
+        \item second point. \qedhere
+    \end{enumerate}
+\end{proof}
+```
+
+Signalé par l'outil (C6), qui lit la source. Il ne voit pas le cas d'une
+dernière ligne de texte **pleine**, qui rejette aussi le symbole : pour
+celui-là, `template/examples/check-qed.sh main.pdf` lit le PDF rendu.
+
+### Note de bas de page dans un énoncé : pas de compensation
+
+Dans une boîte, la note s'appelle par `\footnotemark` et son texte se pose par
+`\footnotetext` **juste après la boîte**, même si une preuve suit. Le template
+ne laisse plus d'écart en trop (ocots-latex-template#51) : un `\vspace` collé à
+un `\footnotetext` compense un défaut disparu et resserre désormais la page.
+Signalé par l'outil (C6).
+
+### Pourquoi les listes ne suivent pas la typographie française
+
+`ocots-lang-fr.def:22` pose `\frenchbsetup{StandardLists=true}`, qui
+**désactive** la mise en forme française des listes de babel — nécessaire, car
+`frenchb` et `enumitem` se marchent dessus. Conséquence assumée : les
+conventions françaises de liste (tirets cadratins, espacement resserré) ne
+s'appliquent pas, et c'est `\setlist` qui gouverne. **Ce réglage ne se
+« corrige » pas.**
+
+---
+
 # TD et corrigés
 
 ## Le signal de TD1 : comparer les macros de `td/` et de `poly/`
@@ -35,7 +327,7 @@ sans retouche.
 
 - `question` pour 1., 2., … · `subquestion` pour 2.1., 2.2., …
 - **Jamais** de « 1) 2) 3) » saisis à la main, ni d'`enumerate` détourné pour
-  numéroter des questions (règle [C6](communes.md#c6--listes-et-énumérations)).
+  numéroter des questions (règle [C6](#c6--listes-et-énumérations)).
 - `\begin{exercise}` **n'accepte pas de titre libre**, seulement des clés :
   `label`, `points`, `nosolution`. Une citation de source
   (« d'après Sontag, ex. 1.4 ») se met en **texte d'intro** de l'exercice, on ne
@@ -44,7 +336,7 @@ sans retouche.
 
 > **`exercise` est déjà la forme cible.** C'est le seul environnement du template
 > qui prenne une liste clé-valeur et pose son label **tel quel**, sans préfixe
-> ajouté — exactement ce que demande [C5](communes.md#c5--labels-et-renvois), et
+> ajouté — exactement ce que demande [C5](#c5--labels-et-renvois), et
 > ce vers quoi le [chantier 1](template.md#chantier-1--signature-des-environnements-et-labels)
 > veut amener tous les autres. Écrire `label=ex:matrices` puis citer
 > `\ref{ex:matrices}` fonctionne donc **dès aujourd'hui**.
@@ -107,7 +399,7 @@ boîte, ou le passer en non-flottant :
 ```
 
 Puis vérifier que le `\label` / `\ref` qui le vise pointe toujours (règle
-[C5](communes.md#c5--labels-et-renvois)). Même contrainte dans le polycopié,
+[C5](#c5--labels-et-renvois)). Même contrainte dans le polycopié,
 [P13](poly.md#p13--figures), qui donne la liste complète des environnements
 concernés — tout ce qui porte une décoration `tcolorbox`, `example` et `lemma`
 exceptés.
@@ -123,7 +415,7 @@ emploie la classe `ocots-exam` et partage l'essentiel de la mécanique d'un TD :
 ## EX1 en LaTeX — Pas de renvoi au polycopié
 
 Pas de `\ref{…}` vers le polycopié dans un sujet : c'est un autre document, le renvoi ne
-résout donc pas, et [C5](communes.md#c5--labels-et-renvois) exige zéro référence non
+résout donc pas, et [C5](#c5--labels-et-renvois) exige zéro référence non
 résolue.
 
 ## EX2 en LaTeX — Les conditions dans le préambule

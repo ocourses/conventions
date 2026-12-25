@@ -15,9 +15,9 @@ qui doit y être corrigé pour que les règles soient applicables.
 
 | Chantier | Objet | État | Règle concernée |
 |---|---|---|---|
-| **1** | [Signature des environnements et labels](#chantier-1--signature-des-environnements-et-labels) | appliqué | [C5](communes.md#c5--labels-et-renvois) |
-| **2** | [Nommage des macros mathématiques](#chantier-2--nommage-des-macros-mathématiques) | appliqué | [C3](communes.md#c3--macros-du-template-plutôt-que-du-latex-manuel) |
-| **3** | [Correctifs divers](#chantier-3--correctifs-divers) | appliqué | [C1](communes.md#c1--langue-et-registre), [C4](communes.md#c4--typographie) |
+| **1** | [Signature des environnements et labels](#chantier-1--signature-des-environnements-et-labels) | appliqué | [C5](latex.md#c5--labels-et-renvois) |
+| **2** | [Nommage des macros mathématiques](#chantier-2--nommage-des-macros-mathématiques) | appliqué | [C3](latex.md#c3--macros-du-template-plutôt-que-du-latex-manuel) |
+| **3** | [Correctifs divers](#chantier-3--correctifs-divers) | appliqué | [C1](communes.md#c1--langue-et-registre), [C4](latex.md#c4--typographie) |
 | **4** | [Champs d'examen et barème calculé](#chantier-4--champs-dexamen-et-barème-calculé) | appliqué | [EX2](exam.md#ex2--conditions-annoncées-en-tête), [EX3](exam.md#ex3--barème-par-les-clés-pas-à-la-main) |
 | **5** | [Logo dans l'en-tête, pas au-dessus du titre](#chantier-5--logo-dans-len-tête-pas-au-dessus-du-titre) | appliqué | td.md, exam.md |
 | **6** | [Un seul environnement de diapositive, titre optionnel](#chantier-6--un-seul-environnement-de-diapositive-titre-optionnel) | appliqué | [SL4](slides.md#sl4--le-transparent-nest-pas-le-polycopié) |
@@ -127,7 +127,7 @@ Ce que ça règle :
   `\newtcbtheorem` au profit de la clé `label=` de `tcolorbox` — celle
   qu'`exercise` utilise déjà, et qui pose un label brut.
 - `cleveref` aurait aussi supprimé la règle des renvois capitalisés de
-  [C4](communes.md#c4--typographie) (`Théorème~\ref{…}`). **Il ne s'intègre pas**
+  [C4](latex.md#c4--typographie) (`Théorème~\ref{…}`). **Il ne s'intègre pas**
   avec `\newtcbtheorem` — testé, 249 erreurs, y compris avec l'ordre de
   chargement documenté. À réessayer une fois le chantier 1 fait, puisque les
   boîtes ne passeront plus par `\newtcbtheorem`.
@@ -159,7 +159,7 @@ et remplace le numéro par un `\ref` ou par le nom du résultat.
 # Chantier 2 — Nommage des macros mathématiques
 
 Spec de refonte des modules `tex/math/`. Complète la règle
-[C3](communes.md#c3--macros-du-template-plutôt-que-du-latex-manuel), qui dit
+[C3](latex.md#c3--macros-du-template-plutôt-que-du-latex-manuel), qui dit
 d'utiliser les macros ; cette partie dit **comment elles s'appellent**.
 
 ## Les six principes de nommage
@@ -389,7 +389,7 @@ Défauts relevés en passant, indépendants des deux chantiers précédents.
 | Fichier | Défaut | Correctif |
 |---|---|---|
 | `ocots-text.sty:38-39` | `\ie` et `\cf` n'ont pas `\xspace` : `\ie foo` donne « i.e.foo ». C'est ce qui oblige à écrire `\ie~` partout dans les cours | ajouter `\xspace` — le paquet est déjà chargé |
-| `ocots-packages.sty` | rien ne fournit de guillemets suivant la langue, d'où `` ``…'' `` — des guillemets **anglais** — dans les trois cours français | charger `csquotes` avec `autostyle=true`, documenter `\enquote{…}` ([C4](communes.md#c4--typographie)) |
+| `ocots-packages.sty` | rien ne fournit de guillemets suivant la langue, d'où `` ``…'' `` — des guillemets **anglais** — dans les trois cours français | charger `csquotes` avec `autostyle=true`, documenter `\enquote{…}` ([C4](latex.md#c4--typographie)) |
 | `ocots-text.sty:38-39` | `\ie` et `\cf` sont figés, alors que d'autres chaînes passent par `\ocotsstring` | les localiser (principe N1) |
 | `doc/commandes.md:117` | annonce que `label=<nom>` pose `\label{ex:<nom>}` — faux, la clé est brute | corrigé par le chantier 1 ; en attendant, aligner la doc sur le code |
 | `ocots-env.sty` | **rien pour l'introduction de chapitre**, alors que la règle [P7](poly.md#p7--ouverture-de-chapitre-et-de-section) en demande une, composée en retrait. Les cours détournent `quote` ou `quotation` — des environnements de *citation* — et le corpus est incohérent : `controle_optimal` emploie les deux, dans le même polycopié | ajouter un environnement `chapterintro` : le retrait voulu, un nom qui dit ce que c'est, et un rendu réglable par le thème |

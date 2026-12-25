@@ -123,6 +123,25 @@ et nomme les dépôts par leur nom actuel : `ocots/latex-template`, `ocourses/li
 le moteur signale (`P2` et `P5`), et quelles pages gardent le texte de la version 2. Aucune
 règle ne change.
 
+### `communes.md` réécrite
+
+Les règles communes sont réécrites pour les cours en Quarto. Elles gardent leur numéro, et
+leur titre sauf `C3`. La page renvoie à `writing.md` et `writing-course.md`
+(`ocots/agent-rules`) pour la façon d'écrire. Les moyens propres à LaTeX passent, avec leur
+texte, dans [`latex.md`](latex.md#règles-communes).
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `C1` | `C1` | même sens, plus courte |
+| `C2` | `C2` | même sens, plus courte ; la mesure avec `grep` est dans `latex.md` |
+| `C3` | `C3` | en Quarto : les macros du cours sont dans un seul fichier, et la page des notations est tirée de `notations.toml` ; celles du template sont dans `latex.md` |
+| `C4` | `C4` | en Quarto : l'espace avant « : » et les guillemets « … » se tapent, à l'inverse de LaTeX |
+| `C5` | `C5` | en Quarto : le moteur écrit le mot et le numéro ; un exercice s'étiquette `exo:`, et non `ex:` ; seule une équation attend d'être citée pour avoir une étiquette |
+| `C6` | `C6` | précisée : une liste énumère, un raisonnement reste en phrases ; `enumitem`, `\qedhere` et les notes de bas de page sont dans `latex.md` |
+| `C7` | `C7` | même sens, plus courte |
+
+La table des préfixes que lit `ocots-lint` est désormais dans `latex.md`.
+
 ### Outils
 
 - `ocots-lint` passe à
