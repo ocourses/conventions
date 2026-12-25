@@ -704,6 +704,9 @@ strict n'est pas artificiellement exigeant.
 
 ## P13 — Figures
 
+Cette règle dit la forme d'une figure. Quand illustrer, et où vivent les sources :
+[`illustrations.md`](illustrations.md).
+
 - Une figure est **annoncée et référencée dans le texte avant** d'apparaître
   (« … `\cf` l'illustration Figure~\ref{…} »).
 - Légende **courte et descriptive**.

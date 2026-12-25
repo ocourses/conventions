@@ -37,6 +37,8 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`site.md`](site.md)** — activités interactives d'un cours (19 règles, de `WEB1` à
      `WEB26`) ; un site séparé suit la page de la
      [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md)
+   - **[`illustrations.md`](illustrations.md)** — quand illustrer, et d'où vient une figure, sur
+     tous les supports (`ILL1`–`ILL4`)
    - **[`versions.md`](versions.md)** — numéros de version, journal pour les étudiants,
      rentrée (`VC2`, `VC4`, `VC5`)
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
@@ -142,6 +144,7 @@ réordonner, fusionner ou scinder les règles.
 | `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `EX1`–`EX7` en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
+| `illustrations.md` | `ILL1`–`ILL4` |
 | `versions.md` | `VC2`, `VC4`, `VC5` |
 
 Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces
@@ -230,6 +233,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | réécrite pour la version 3, à relire avec l’auteur |
 | `site.md` | réécrite pour la version 3, à relire avec l’auteur |
+| `illustrations.md` | nouvelle dans la version 3, à relire avec l’auteur |
 | `versions.md` | nouvelle dans la version 3, à relire avec l’auteur |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
 

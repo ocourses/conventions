@@ -109,6 +109,12 @@ du cours de démonstration, où elles étaient numérotées `VC1` à `VC5` ; `VC
 est un tag) et `VC3` (la version et l'année affichées partout) ne sont pas des règles à
 suivre, puisque le moteur s'en charge, et leurs numéros ne sont pas réutilisés.
 
+### `illustrations.md` créée
+
+La version 2 disait la forme d'une figure (`P13`), pas quand ni pourquoi illustrer. `ILL1` à
+`ILL4` sont nouvelles : ce qu'une figure montre, le moment où l'on cherche les figures d'un
+chapitre, ce qu'elle ne prouve pas, ses sources. `P13` garde son sens et renvoie à cette page.
+
 ### Outils
 
 - `ocots-lint` passe à
