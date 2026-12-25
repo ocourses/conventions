@@ -58,6 +58,11 @@ Ces points appliquent à un cours les règles `OPN1`, `CTB3` et `CTB4` des
 Il y a **une version à chaque rentrée**, même si rien n'a changé : elle porte la nouvelle
 année, et l'étudiant sait que le cours qu'il lit est bien celui de son année.
 
+**Seule la version de l'année est en ligne** : la suivante la remplace, à la même adresse.
+Un étudiant qui arrive par un vieux lien ou par une recherche tombe ainsi sur le bon cours.
+Les anciennes versions restent dans l'historique du dépôt public, et leurs entrées dans le
+journal.
+
 Le numéro situe le cours, il ne promet rien de plus : c'est le journal qui dit si une
 feuille est encore bonne.
 
@@ -81,6 +86,7 @@ conservation est passée.
 | Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
 |---|---|---|
 | exacte, par le moteur | la construction s'arrête | VC4, en partie : une version a son entrée dans le journal |
+| exacte, par le moteur | la publication le fait | VC2, en partie : la nouvelle version remplace l'ancienne en ligne |
 | signalée, par le moteur | un avertissement, la construction continue | VC4, en partie : il y a une entrée « À venir » hors version, et le journal est traduit si le cours l'est. VC5, en partie : `year` est rempli |
 | aucune | un humain ou un agent relit | tout le reste : ce que dit l'entrée, le choix du numéro, l'année mise à jour |
 
