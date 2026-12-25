@@ -333,7 +333,7 @@ $[0,+\infty]$ », etc.
 
 Il ne sert pas à marquer une conclusion ni un terme déjà défini. Une conclusion
 ou une emphase ordinaire utilise `\emph{…}` ou du texte normal ; un terme défini
-garde `\keyword{…}` conformément à [C4](communes.md#c4--typographie).
+garde `\keyword{…}` conformément à [C4](latex.md#c4--typographie).
 L'invite `\invite` reste l'autre usage prévu de la couleur dans une
 présentation.
 

@@ -27,8 +27,8 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
 ## À lire dans cet ordre
 
 1. **[`communes.md`](communes.md)** — le socle : ce qui vaut sur tous
-   les supports (langue, notations, macros, typographie, labels, listes).
-   **À lire dans tous les cas.**
+   les supports (langue, typographie, mots et notations, macros, renvois, listes, cours
+   ouvert). **À lire dans tous les cas** ; en LaTeX, avec **[`latex.md`](latex.md#règles-communes)**.
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
      et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
@@ -116,7 +116,7 @@ Quand et comment vérifier pendant une relecture :
 
 **L'outil aide à l'analyse ; il ne certifie rien.** Seules les règles
 *mécaniques* sont outillées. Une règle qui demande de l'interprétation
-([C2](communes.md#c2--cohérence-terminologique-et-notationnelle),
+([C2](latex.md#le-signal-de-c2--mesurer-avec-grep),
 [P1](poly.md#p1--placement-des-hypothèses)…) porte à la place une commande
 `grep` dans sa section : elle **mesure** l'ampleur, elle ne décide pas. Et les
 règles qui portent le plus —
@@ -136,13 +136,13 @@ réordonner, fusionner ou scinder les règles.
 
 | Fichier | Espace |
 |---|---|
-| `communes.md` | `C1`, `C2`, … |
+| `communes.md` | `C1`–`C7` |
 | `poly.md` | `P1`, `P2`, … |
 | `exercices.md` | `EXO1`–`EXO5` |
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `tp.md` | `TP1`–`TP8` |
-| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `EX1`–`EX7` en LaTeX |
+| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6` et de `EX1`–`EX7` en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
 | `illustrations.md` | `ILL1`–`ILL4` |
@@ -227,9 +227,9 @@ Dans la branche de la version 3 :
 | Fichier | État |
 |---|---|
 | `td.md`, `exam.md`, `site.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
+| `communes.md` | réécrite pour la version 3, jugée avec l'auteur sur un essai |
 | `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
-| `communes.md` | texte de la version 2 ; `C1`–`C6` relues avec l'auteur, `C7` à relire |
 | `poly.md` | texte de la version 2, relu avec l'auteur et éprouvé sur deux cours |
 | `slides.md` | texte de la version 2, relu avec l'auteur |
 | `methode.md` | texte de la version 2 : la vérification y est décrite pour LaTeX |

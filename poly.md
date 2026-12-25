@@ -38,7 +38,7 @@ est cité de loin, il doit se suffire à lui-même.**
 
 Ce n'est pas le type d'environnement qui décide, c'est cet usage. Et il est
 observable : *cité de loin* = **porte un label qui est `\ref`-encé ailleurs**
-(règle [C5](communes.md#c5--labels-et-renvois)).
+(règle [C5](latex.md#c5--labels-et-renvois)).
 
 ```bash
 grep -rn 'ref{thm:cauchy}' --include='*.tex' . | wc -l
@@ -515,7 +515,7 @@ hypothèses sur les données du problème. » — et les énoncés s'y réfèren
 ```
 
 Le renvoi se fait avec **`\eqref`**, pas `\ref` (règle
-[C5](communes.md#c5--labels-et-renvois)).
+[C5](latex.md#c5--labels-et-renvois)).
 
 > **Forme actuelle du label.** `assumption` est bâti sur `\newtheorem`, comme
 > `lemma`, `example` et `remark` : le label se pose par `\label{…}` dans le
@@ -570,7 +570,7 @@ le redémontrer en entier. Cela vaut aussi pour une définition redonnée dans u
 chapitre ultérieur, et pour une figure redondante.
 
 Renvoyer suppose de pouvoir citer : le résultat d'origine doit donc porter un
-label ([C5](communes.md#c5--labels-et-renvois)) et, dès lors qu'il est cité de
+label ([C5](latex.md#c5--labels-et-renvois)) et, dès lors qu'il est cité de
 loin, réénoncer ses hypothèses ([P1](#p1--placement-des-hypothèses)). C'est le
 cas typique où l'on **ajoute** un label plutôt que d'en retirer un.
 
@@ -620,7 +620,7 @@ alignent — pas l'inverse.
 
 ## P11 — Conventions typographiques
 
-→ voir **[`communes.md` C4](communes.md#c4--typographie)** pour la checklist.
+→ voir **[`latex.md` C4](latex.md#c4--typographie)** pour la checklist.
 
 **Deux règles ont changé de sens** depuis les documents d'origine, et le corpus
 suit encore l'ancienne :
@@ -663,7 +663,7 @@ Un polycopié dont l'index est vide n'a pas eu sa passe typographique.
 
 ## P12 — Labels `\ref`-ables uniquement si le résultat est cité
 
-→ voir **[`communes.md` C5](communes.md#c5--labels-et-renvois)** : la clé qu'on
+→ voir **[`latex.md` C5](latex.md#c5--labels-et-renvois)** : la clé qu'on
 écrit est la clé qu'on référence, et le préfixe (`thm:`, `fig:`…) en fait partie.
 
 Spécifique au polycopié : **ne pas étiqueter en masse**. Un label ne se pose que
@@ -785,7 +785,7 @@ le corps du document n'y revient pas.
   topologie, applications linéaires et matrices, différentiabilité…), chacun
   avec une `longtable` à deux colonnes : la notation, sa description.
 - Les entrées **utilisent les macros du template** (règle
-  [C3](communes.md#c3--macros-du-template-plutôt-que-du-latex-manuel)) : la page
+  [C3](latex.md#c3--macros-du-template-plutôt-que-du-latex-manuel)) : la page
   de notations est le premier endroit où une notation maison se voit.
 
 Les entrées de cette page ne sont **pas** redéfinies dans le corps (règle
