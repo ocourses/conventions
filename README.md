@@ -225,7 +225,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 
 ## État
 
-Dans la branche de la version 3 :
+Où en est chaque page de la version 3 :
 
 | Fichier | État |
 |---|---|

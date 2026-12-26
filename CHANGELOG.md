@@ -13,10 +13,13 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.0.0 — 2026-12-26
 
-**Version 3, en cours.** Elle est écrite page par page, et ne sera publiée qu'une fois
-toutes les pages prêtes. Un cours en LaTeX reste sur la version 2.
+**Version majeure**, écrite pour les cours en Quarto. Toutes les pages de règles sont
+réécrites, et des identifiants sont retirés ou déplacés : les tables ci-dessous disent,
+page par page, ce que devient chaque règle. Un cours en LaTeX reste sur la version 2, qui
+ne reçoit plus que des corrections, sur la branche
+[`v2`](https://github.com/ocourses/conventions/tree/v2).
 
 ### `td.md` réécrite, `latex.md` créée
 
