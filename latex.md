@@ -305,6 +305,198 @@ s'appliquent pas, et c'est `\setlist` qui gouverne. **Ce réglage ne se
 
 ---
 
+# Polycopié
+
+Les règles sont dans [`poly.md`](poly.md) ; voici leurs moyens en LaTeX. Un cours qui reste
+sur la version 2 suit aussi `P8`, `P10`, `P11` et `P12`, retirées de la version 3.
+
+## Le signal de P1 : compter les renvois
+
+Un résultat est cité de loin quand son label est référencé ailleurs (règle
+[C5](#c5--labels-et-renvois)) :
+
+```bash
+grep -rn 'ref{thm:cauchy}' --include='*.tex' . | wc -l
+```
+
+Sur un chapitre entier, `ocots-lint extraire` donne ce compte pour chaque boîte, et
+`citations.ailleurs` dit si elle est citée d'un autre fichier
+([l'extraction](#lextraction-pour-une-relecture-de-jugement)). Un argument qui ne sert qu'une
+fois reste une étape de preuve, introduite par `\newstep`.
+
+## Les signaux de P2, P3 et P5
+
+```bash
+./conventions/bin/verifier P2 poly/    # un \end{boîte} suivi d'un \begin{boîte}
+./conventions/bin/verifier P3 poly/    # deux formes sûres d'amorce manquante
+./conventions/bin/verifier P5 poly/    # plus de trois remarques d'affilée
+```
+
+P2 se détecte exactement. P3 ne se juge pas mécaniquement : l'outil repère seulement la phrase
+d'annonce qui **s'arrête** à l'annonce, et celle qui **ne se termine pas** avant `\begin{…}`.
+P5 donne la longueur des chaînes : il dit où regarder, pas où est la faute.
+
+## P6 en LaTeX — Le contre-exemple
+
+Un contre-exemple est un `example` : `\begin{example}[Contre-exemple]`.
+
+## P7 — Ouverture de chapitre et de section
+
+```latex
+\chapter{Théorie de la mesure}%
+\label{chap:theorie-mesure}%
+\minitoc%
+
+\begin{chapterintro}
+    <introduction du chapitre>
+\end{chapterintro}
+
+\section{Espaces mesurables}
+```
+
+`minitoc` est chargé par le support livre (`ocots-carrier-book.sty`, avec `minitocdepth=2`) :
+rien à faire d'autre que l'appeler.
+
+Lorsqu'un chapitre étoilé est ajouté à la table des matières, appeler `\adjustmtc` juste après
+`\addcontentsline` dans le fichier qui porte ce chapitre. Cette commande réajuste le compteur
+interne de `minitoc` et évite que les mini-tables des chapitres numérotés soient décalées. Elle
+ne doit pas être ajoutée pour un chapitre étoilé qui ne figure pas dans la table des matières.
+
+L'introduction est composée **en retrait**, dans l'environnement `chapterintro` du template
+([chantier 3](template.md#chantier-3--correctifs-divers)) — jamais en détournant `quote` ou
+`quotation`, qui sont des environnements de citation.
+
+### Le saut de page : seulement si l'introduction est courte
+
+**Un `\clearpage` après l'introduction ne se met que si elle est assez courte pour que la
+première section commence sur la page de titre du chapitre.** Une introduction qui remplit la
+page ou déborde sur la suivante enchaîne directement sur la première section : un saut de page
+y laisserait un grand blanc. Le critère se lit sur le PDF compilé, pas dans la source :
+
+```bash
+# sans \clearpage : même page pour 3 et 3.1 → en ajouter un
+grep -E 'numberline \{3(\.1)?\}' build/main.toc
+```
+
+À revérifier quand l'introduction change de longueur.
+
+### Le bloc `assumption`, pour un cadre lourd
+
+Quand le cadre a plusieurs conditions et que plusieurs résultats cités le partagent, il se pose
+dans un bloc `assumption` (étiqueté `H1`, `H2`…), amené par une phrase — « Rappelons les
+hypothèses sur les données du problème. » — et les énoncés s'y réfèrent :
+
+```latex
+\begin{assumption}%
+  \label{hyp:ocp}
+  Soit un système contrôlé non autonome $\dot{x}(t) = f(t,x(t),u(t))$ où $f$ est
+  une application lisse de $\Ical \times \Omega \times \Ucal$ dans $\R^n$…
+\end{assumption}
+
+… sous les Hypothèses~\eqref{hyp:ocp}, …
+```
+
+Le renvoi se fait avec **`\eqref`**, pas `\ref` (règle [C5](#c5--labels-et-renvois)).
+`assumption` est bâti sur `\newtheorem`, comme `lemma`, `example` et `remark` : le label se pose
+par `\label{…}` dans le corps. La forme `[label=hyp:ocp]` est la **cible** du
+[chantier 1](template.md#chantier-1--signature-des-environnements-et-labels), pas la syntaxe
+d'aujourd'hui.
+
+## P8 — Ne pas répéter une hypothèse
+
+Une hypothèse qui sert à plusieurs conséquences dans un même exemple ou une même preuve se pose
+**une seule fois**, à l'endroit qui les couvre toutes. `\newstep` sépare les étapes d'une preuve
+(existence, unicité, cas i)/ii)…) sans dupliquer leur cadre commun.
+
+## Le signal de P9 : un même intitulé, deux fois
+
+```bash
+grep -rhoE '\begin\{(my)?(theorem|proposition|corollary|definition)\}\{[^}]+\}' \
+  --include='*.tex' poly/ | sed -E 's/\\begin\{(my)?[a-z]+\}\{//' \
+  | sort | uniq -c | sort -rn | awk '$1>1'
+```
+
+Un signal, pas un verdict : écarter d'abord les lignes commentées.
+
+## P11 — Typographie et index
+
+La typographie est celle de [C4](#c4--typographie). Elle se corrige dans une passe à part :
+
+```bash
+./conventions/bin/nettoyer C4 poly/            # aperçu
+```
+
+La paire `\keyword{terme}` + `\index{terme}` à la première occurrence est ce qui **peuple
+l'index** ([P14](#p14--structure-du-polycopié)). Un index vide signale une passe qui n'a pas eu
+lieu.
+
+## P12 — Un label seulement si le résultat est cité
+
+La clé qu'on écrit est la clé qu'on référence, préfixe compris ([C5](#c5--labels-et-renvois)).
+**Ne pas étiqueter en masse** : *poser un label, c'est déclarer que le résultat sera lu
+isolément, donc s'engager à le rendre autonome* ([P1](poly.md#p1--placement-des-hypothèses)).
+
+**Aucune exception pour un résultat classique non cité** — Peano, Riesz, Lyapunov. Le label se
+pose le jour où un renvoi en a besoin.
+
+```bash
+./conventions/bin/verifier C5 poly/    # depuis la racine du cours : labels du poly, croisés
+                                       # avec les renvois de tout le cours
+```
+
+## P13 — Figures
+
+Placement `[ht!]` par défaut. **Une figure ne vit pas dans une boîte décorée** : elle en casse
+la mise en page (`! LaTeX Error: Float(s) lost.`, vérifié par compilation). Elle est sortie en
+`figure` flottante, et le `\ref` qui la vise est vérifié après déplacement. Même contrainte
+dans un exercice, [TD9](#td9--flottants-dans-un-exercice).
+
+| Cassent (`Float(s) lost.`) | Tolèrent une figure |
+|---|---|
+| `theorem` `definition` `proposition` `corollary` `conjecture` | `example` |
+| `remark` `assumption` `openquestion` `difficulty` `exercise` | `lemma` |
+
+Le critère : **décoré → casse**, **nu → passe**. `example` et `lemma` sont les deux seuls
+environnements de la famille `\newtheorem` sans habillage `tcolorbox`.
+
+## P14 — Structure du polycopié
+
+Référence :
+[`calcul-differentiel-edo-enseignants/poly/main.tex`](https://github.com/ocourses/calcul-differentiel-edo-enseignants/blob/main/poly/main.tex).
+
+| Partie | Contenu | Obligatoire |
+|---|---|---|
+| `\frontmatter` | `\maketitle` · **Avant-propos** · `\tableofcontents` · **Notations** | oui |
+| `\mainmatter` | `\part` / `\chapter`, corrections d'exercices en fin de partie (ou de document, si pas de `\part`) | oui |
+| `\begin{appendix}` | compléments, grands théorèmes | selon le cours |
+| `\backmatter` | **bibliographie** · **`\printindex`** | oui |
+
+**L'avant-propos**, un `\chapter*{Avant-propos}` court, dit :
+
+- la **genèse** du document — d'où il vient, sur quel cours antérieur il s'appuie, qui l'a
+  rédigé et quand ;
+- les **contributions** — collègues qui ont assuré le cours, complété des corrigés, relu ;
+- l'**assistance d'un agent conversationnel** quand il y en a eu une, en précisant que les
+  modifications ont fait l'objet d'une relecture et d'une validation humaines ;
+- **comment signaler une erreur** : lien vers les issues du dépôt public, en demandant page et
+  section.
+
+**La page de notations**, un `\chapter*{Notations}` dans `frontmatter/notations.tex`, fixe le
+décor global du cours, et le corps n'y revient pas :
+
+- un paragraphe d'ouverture pose les conventions permanentes (« Sauf mention contraire,
+  $(E,\norm{\cdot}_E)$ et $(F,\norm{\cdot}_F)$ désignent des espaces vectoriels normés sur
+  $\R$… ») ;
+- puis des `\paragraph*` thématiques, chacun avec une `longtable` à deux colonnes : la notation,
+  sa description ;
+- les entrées **utilisent les macros du template** (règle
+  [C3](#c3--macros-du-template-plutôt-que-du-latex-manuel)).
+
+**L'index**, `\printindex` en `\backmatter`, est alimenté par les `\index{…}` de
+[P11](#p11--typographie-et-index).
+
+---
+
 # TD et corrigés
 
 ## Le signal de TD1 : comparer les macros de `td/` et de `poly/`
@@ -400,7 +592,7 @@ boîte, ou le passer en non-flottant :
 
 Puis vérifier que le `\label` / `\ref` qui le vise pointe toujours (règle
 [C5](#c5--labels-et-renvois)). Même contrainte dans le polycopié,
-[P13](poly.md#p13--figures), qui donne la liste complète des environnements
+[P13](#p13--figures), qui donne la liste complète des environnements
 concernés — tout ce qui porte une décoration `tcolorbox`, `example` et `lemma`
 exceptés.
 

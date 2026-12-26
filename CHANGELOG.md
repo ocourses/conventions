@@ -161,6 +161,29 @@ ne change : la méthode n'a pas d'identifiants.
 `comment-cest-fait.md` dit que les règles sont vérifiées par l'outil qui construit le cours,
 et non plus par `ocots-lint`.
 
+### `poly.md` réécrite
+
+Les règles du polycopié sont réécrites pour les cours en Quarto, avec un avant et un après.
+Leurs moyens en LaTeX passent dans [`latex.md`](latex.md#polycopié). Les mesures faites sur
+les quatre polycopiés restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `P1` | `P1` | même sens, plus courte ; la mesure avec `grep` est dans `latex.md` |
+| `P2` | `P2` | précisée : des exemples présentés ensemble par une phrase peuvent se suivre ; le moteur avertit encore, et l'exemption s'écrit |
+| `P3` | `P3` | même sens, plus courte |
+| `P4` | `P4` | même sens, plus courte |
+| `P5` | `P5` | précisée : on relit à partir de deux remarques d'affilée, et non plus au-delà de trois ; l'avertissement du moteur reste au-delà de trois. Le titre change |
+| `P6` | `P6` | même sens, plus courte. Le titre change |
+| `P7` | `P7` | même sens, plus courte ; le moteur n'a pas de bloc d'hypothèses numérotées : chaque énoncé cité de loin redit les siennes |
+| `P8` | **retirée** | tient en une phrase dans `P7` ; reste dans `latex.md` |
+| `P9` | `P9` | même sens, plus courte. Le titre change |
+| `P10` | **retirée** | `C2` et `C3` la disent |
+| `P11` | **retirée** | `C4` la dit ; les commandes et l'index en LaTeX sont dans `latex.md` |
+| `P12` | **retirée** | en Quarto, `C5` : l'étiquette sert aussi au moteur, et seule une équation attend d'être citée ; reste dans `latex.md` |
+| `P13` | `P13` | même sens, plus courte ; les flottants sont dans `latex.md` |
+| `P14` | `P14` | en Quarto : ce que l'auteur fournit et ce que le moteur compose ; l'avant-propos n'est plus obligatoire, une notice est sur la page de titre |
+
 ### Outils
 
 - `ocots-lint` passe à
