@@ -445,3 +445,78 @@ séparément, chacun par une entrée dans `publication.toml`.
 La règle est [EX7](exam.md#ex7--notations-identiques-au-cours). La commande est celle de
 [TD1](#le-signal-de-td1--comparer-les-macros-de-td-et-de-poly), appliquée à `exams/` : une
 macro utilisée dans les sujets mais jamais dans le poly est un candidat direct.
+
+---
+
+# La méthode en LaTeX
+
+La méthode est dans [`methode.md`](methode.md) ; voici les commandes d'un cours en LaTeX,
+avec le texte de la version 2.
+
+## Avant de commencer
+
+Compiler et **noter les warnings existants**. Relever aussi le compte des règles outillées :
+il donne l'ampleur du travail et permet de l'annoncer.
+
+```bash
+./conventions/bin/verifier poly/ 2>&1 >/dev/null   # les comptes, par règle
+```
+
+Chaque salve annonce ensuite ce qu'elle change des deux côtés : warnings inchangés ou
+résorbés, compte de règle en baisse. La dernière salve vise **zéro warning**.
+
+## La vérification d'une salve
+
+1. **compiler** avec `latexmk` : exit 0, et le log **sans** référence non résolue ni label
+   multiplement défini, warnings comparés à ceux du départ ;
+2. **vérifier les trouvailles que la salve a introduites**, et elles seules :
+
+   ```bash
+   ./conventions/bin/ocots-lint verifier --nouvelles origin/main <périmètre>
+   ```
+
+   Les trouvailles déjà présentes sur `origin/main` ne sont pas celles de la salve : elles
+   relèvent de leur propre passe (ou d'une issue `[conventions]`). Une trouvaille nouvelle se
+   corrige, ou, si elle est jugée correcte, s'exempte dans la source avec sa raison (README
+   d'`ocots-lint`, « Exempter une trouvaille justifiée ») ;
+3. **relire le diff** et ne garder que les changements demandés ;
+4. ne pas ajouter d'artefact de compilation (`*.aux`, `build/`…). Si le PDF est suivi par
+   git, il a son propre commit, `build: recompilation`, en fin de salve.
+
+Zéro trouvaille nouvelle ne veut pas dire règle respectée : l'outil ne couvre qu'une partie
+des règles (`./conventions/bin/ocots-lint couverture`), le reste se relit.
+
+## Le nettoyage mécanique
+
+`bin/nettoyer` corrige d'un coup ce qui l'est : les `~:` inutiles, les guillemets. Il se fait
+seul, dans sa propre salve et sa propre PR. Il ne doit rien changer au rendu : recompiler, et
+**comparer le texte du PDF avant et après**.
+
+```bash
+pdftotext avant.pdf avant.txt && pdftotext apres.pdf apres.txt && diff avant.txt apres.txt
+```
+
+## L'extraction, pour une relecture de jugement
+
+P1, P3, P4 et P7 ne se vérifient pas : elles se jugent. `ocots-lint extraire` (à partir
+d'ocots-lint v0.8.0) en prépare la relecture, sans rien juger :
+
+```bash
+./conventions/bin/ocots-lint extraire poly/<chapitre>.tex > extraction.json
+```
+
+- **les boîtes**, chacune avec son empreinte, sa famille, sa section, ses citations
+  (`citations.ailleurs` : citée d'un autre fichier, donc lue isolément, pour P1), son amorce
+  et ce qui la précède (P3), sa preuve, sa reprise et ce qui la suit (P4) ;
+- **la carte des sections** : ouverture (texte, introduction de chapitre, `\minitoc`),
+  contenu dans l'ordre, blocs `assumption`, ce qui termine la section (P7, et P4 en fin de
+  section).
+
+L'extraction garantit que **rien n'est sauté** : le rapport juge chaque boîte et chaque
+section qu'elle liste, ni plus ni moins, et ne relit dans la source que ce qu'il faut (le
+corps d'un résultat pour P1). Le format est décrit par le schéma `extraire-1.schema.json`
+d'ocots-lint. Un agent suit le rôle `judgment-reviewer` d'`ocourses/agents`.
+
+P1 et P4 ne portent que sur les **résultats** (famille `resultat` de l'extraction) : un
+exemple qui suit un résultat *est* son exploitation, et une section qui finit sur un exemple
+n'est pas un point P4.

@@ -142,6 +142,25 @@ texte, dans [`latex.md`](latex.md#règles-communes).
 
 La table des préfixes que lit `ocots-lint` est désormais dans `latex.md`.
 
+### `methode.md` réécrite
+
+La page est réécrite pour les cours en Quarto, dans l'ordre où l'on s'en sert. Aucune règle
+ne change : la méthode n'a pas d'identifiants.
+
+- La vérification d'une salve se fait avec `./build`, en regardant la page et le PDF.
+- Nouveau : relire un accord ancien sur la source du jour ; quand la traduction doit suivre.
+- La relecture de jugement part d'une liste des sections et des boîtes. La section « Une
+  relecture de jugement se prépare avec l'extraction » devient « Une relecture de jugement
+  commence par une liste ».
+- Le suivi tient dans un seul fichier, `00-suivi.md`, qui porte aussi ce qui est propre au
+  cours (avant : `06-regles-style-relecture.md`). Une relecture ponctuelle est dans
+  `.agents/runs/`.
+- Les moyens propres à LaTeX (`latexmk`, `ocots-lint`, `bin/nettoyer`, l'extraction) passent
+  dans [`latex.md`](latex.md#la-méthode-en-latex).
+
+`comment-cest-fait.md` dit que les règles sont vérifiées par l'outil qui construit le cours,
+et non plus par `ocots-lint`.
+
 ### Outils
 
 - `ocots-lint` passe à

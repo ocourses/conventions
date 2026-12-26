@@ -22,9 +22,9 @@ typographie, labels).
 > jamais tomber sur un énoncé sans savoir ce qu'on cherche à en faire.
 
 > **Relire P1, P3, P4 et P7.** Ces règles se jugent, aucun outil ne les
-> tranche. `ocots-lint extraire` liste chaque boîte et chaque section avec ce
-> qu'il faut pour les juger : voir
-> [`methode.md`](methode.md#une-relecture-de-jugement-se-prépare-avec-lextraction).
+> tranche. Avant de juger, on dresse la liste des boîtes et des sections : voir
+> [`methode.md`](methode.md#une-relecture-de-jugement-commence-par-une-liste). En
+> LaTeX, [`ocots-lint extraire`](latex.md#lextraction-pour-une-relecture-de-jugement) la donne.
 
 ---
 
@@ -46,7 +46,7 @@ grep -rn 'ref{thm:cauchy}' --include='*.tex' . | wc -l
 
 Sur un chapitre entier, `ocots-lint extraire` donne ce compte pour chaque
 boîte, et `citations.ailleurs` dit si elle est citée d'un autre fichier
-([méthode](methode.md#une-relecture-de-jugement-se-prépare-avec-lextraction)).
+([méthode en LaTeX](latex.md#lextraction-pour-une-relecture-de-jugement)).
 
 ### Ce que le critère donne, par environnement
 
@@ -139,8 +139,8 @@ Relevé sur les quatre polycopiés, à la première passe :
 | `mesure-integration` | 106 | 40 | **66** | non relu |
 
 Le seul polycopié ayant reçu la passe est à 6, celui qui n'a rien reçu est à 66.
-Le compte suit le travail : il fait une bonne **baseline** au sens de
-[`methode.md`](methode.md), et une salve peut s'annoncer par la baisse qu'elle
+Le compte suit le travail : il fait une bonne **baseline**, à relever
+[avant de commencer](latex.md#avant-de-commencer), et une salve peut s'annoncer par la baisse qu'elle
 produit.
 
 La colonne du milieu est l'exception de [P5](#p5--ce-quest-une-remark), ajoutée
@@ -410,7 +410,7 @@ une remarque.
 Pour relire les ouvertures d'un polycopié, la carte des sections d'`ocots-lint
 extraire` donne pour chaque titre son ouverture (texte, `chapterintro`,
 `\minitoc`) et les blocs `assumption` de la section
-([méthode](methode.md#une-relecture-de-jugement-se-prépare-avec-lextraction)).
+([méthode en LaTeX](latex.md#lextraction-pour-une-relecture-de-jugement)).
 
 ### Le chapitre : une ossature fixe
 

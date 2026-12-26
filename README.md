@@ -44,7 +44,8 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
    - **[`versions.md`](versions.md)** — numéros de version, journal pour les étudiants,
      rentrée (`VC2`, `VC4`, `VC5`)
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
-   salves, périmètre, compilation, PR, format du rapport.
+   périmètre, salves, vérification, traductions, suivi, format du rapport ; en LaTeX, aussi
+   **[`latex.md`](latex.md)**
 
 Pour les lecteurs d'un cours, **[`comment-cest-fait.md`](comment-cest-fait.md)** dit comment il
 est écrit, relu et mis à jour.
@@ -112,7 +113,8 @@ que les conventions épinglent dans `bin/ocots-lint` ; ils demandent
 ```
 
 Quand et comment vérifier pendant une relecture :
-[`methode.md`](methode.md#la-vérification-suit-chaque-salve).
+[`methode.md`](methode.md#la-vérification-suit-chaque-salve), et ses commandes en LaTeX dans
+[`latex.md`](latex.md#la-vérification-dune-salve).
 
 **L'outil aide à l'analyse ; il ne certifie rien.** Seules les règles
 *mécaniques* sont outillées. Une règle qui demande de l'interprétation
@@ -142,7 +144,7 @@ réordonner, fusionner ou scinder les règles.
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `tp.md` | `TP1`–`TP8` |
-| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6` et de `EX1`–`EX7` en LaTeX |
+| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, de `EX1`–`EX7` et de la méthode en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
 | `illustrations.md` | `ILL1`–`ILL4` |
@@ -198,8 +200,8 @@ Publier une version :
 
 ## Ce qui reste dans le dépôt de cours
 
-Ce dépôt porte les **règles**. Restent propres à chaque cours, dans
-`reports/<passe>/06-regles-style-relecture.md` :
+Ce dépôt porte les **règles**. Restent propres à chaque cours, dans le
+suivi de la passe (`reports/<passe>/00-suivi.md`) :
 
 - le **décor de section** (règle [P7](poly.md#p7--ouverture-de-chapitre-et-de-section)) — la liste
   des objets courants du cours :
@@ -232,7 +234,7 @@ Dans la branche de la version 3 :
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
 | `poly.md` | texte de la version 2, relu avec l'auteur et éprouvé sur deux cours |
 | `slides.md` | texte de la version 2, relu avec l'auteur |
-| `methode.md` | texte de la version 2 : la vérification y est décrite pour LaTeX |
+| `methode.md` | réécrite pour la version 3, éprouvée sur un essai, à relire par l'auteur |
 | `template.md` | historique du template LaTeX |
 
 ---
