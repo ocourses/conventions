@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.1.0 — 2026-12-26
 
 - **La liste des règles, lisible par un programme** : [`regles.json`](regles.json), écrite par
   `bin/regles` à partir des pages. Les tests vérifient qu'elle est à jour, et que le tableau
