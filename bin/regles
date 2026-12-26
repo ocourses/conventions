@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Écrit regles.json, la liste des règles, à partir des pages de ce dépôt.
+
+    ./bin/regles             # écrit regles.json
+    ./bin/regles --verifier  # sort 1 si regles.json n'est plus à jour
+
+Une règle est un titre `### P2 — …` d'une page, ou un titre `## P8 — …` de `latex.md` si
+aucune autre page ne la donne. Ses garanties viennent du tableau « Ce qui est vérifié » de
+sa page : la première colonne de chaque ligne qui la cite, sauf « aucune ».
+"""
+
+import importlib.machinery
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+FICHIER = "regles.json"
+LATEX = "latex.md"
+IDENTIFIANT = r"(?:EXO|WEB|ILL|SL|TD|TP|EX|VC|C|P)\d+"
+RE_REGLE = re.compile(rf"^### ({IDENTIFIANT}) — (.+)$")
+RE_LATEX = re.compile(rf"^## ({IDENTIFIANT}) — (.+)$")
+RE_CITEE = re.compile(rf"\b({IDENTIFIANT})\b(?: à ({IDENTIFIANT})\b)?")
+
+
+class Erreur(Exception):
+    """Les pages ne donnent pas une liste cohérente."""
+
+
+def _liens():
+    """bin/liens, qui sait lire les titres hors des blocs de code et former une ancre."""
+    chemin = str(Path(__file__).resolve().parent / "liens")
+    chargeur = importlib.machinery.SourceFileLoader("liens", chemin)
+    module = importlib.util.module_from_spec(
+        importlib.util.spec_from_loader("liens", chargeur))
+    chargeur.exec_module(module)
+    return module
+
+
+def cle(identifiant):
+    prefixe, numero = re.match(r"([A-Z]+)(\d+)", identifiant).groups()
+    return prefixe, int(numero)
+
+
+def citees(texte):
+    """Les identifiants d'un texte ; « SL6 à SL16 » les donne tous."""
+    trouvees = []
+    for debut, fin in RE_CITEE.findall(texte):
+        (prefixe, a), (autre, b) = cle(debut), cle(fin or debut)
+        if prefixe != autre or b < a:
+            raise Erreur(f"intervalle illisible : {debut} à {fin}")
+        trouvees += [f"{prefixe}{n}" for n in range(a, b + 1)] if fin else [debut]
+    return trouvees
+
+
+def garanties(lignes):
+    """{identifiant: [garanties]} d'après le tableau « Ce qui est vérifié » d'une page."""
+    trouvees, dedans = {}, False
+    for ligne in lignes:
+        if ligne.startswith("## "):
+            dedans = ligne.strip() == "## Ce qui est vérifié"
+        elif dedans and ligne.startswith("|"):
+            nom, _, couvre = [c.strip() for c in ligne.strip("|").split("|", 2)]
+            mot = re.split(r"[ ,]", nom)[0]
+            if mot not in ("exacte", "signalée", "aucune"):
+                if mot == "Garantie" or set(mot) <= set("-:"):
+                    continue
+                raise Erreur(f"garantie inconnue : {nom}")
+            for regle in citees(couvre):
+                liste = trouvees.setdefault(regle, [])
+                if mot != "aucune" and mot not in liste:
+                    liste.append(mot)
+    return trouvees
+
+
+def liste(pages):
+    """{identifiant: règle} pour {nom de page: texte}."""
+    outils = _liens()
+    regles = {}
+    for page in sorted(pages, key=lambda p: (p == LATEX, p)):   # latex.md en dernier
+        lignes = outils.hors_code(pages[page].split("\n"))
+        verifiees = garanties(lignes)
+        siennes = set()
+        for ligne in lignes:
+            m = (RE_LATEX if page == LATEX else RE_REGLE).match(ligne)
+            if not m:
+                continue
+            regle, titre = m.groups()
+            if regle in regles:
+                if page == LATEX and regle not in siennes:
+                    continue    # le moyen en LaTeX d'une règle donnée ailleurs
+                raise Erreur(f"{page} : {regle} est déjà dans {regles[regle]['page']}")
+            siennes.add(regle)
+            regles[regle] = {"titre": titre.strip(), "page": page,
+                             "ancre": outils.ancre(ligne.lstrip("# ")),
+                             "cours": "latex" if page == LATEX else "tous",
+                             "garanties": verifiees.get(regle, [])}
+        if page != LATEX and siennes and set(verifiees) - siennes:
+            autres = ", ".join(sorted(set(verifiees) - siennes, key=cle))
+            raise Erreur(f"{page} : « Ce qui est vérifié » cite {autres}, "
+                         "qui n'est pas une règle de cette page")
+    return dict(sorted(regles.items(), key=lambda r: cle(r[0])))
+
+
+def lire(racine):
+    """Les pages du dépôt ; ni le journal, ni les traductions."""
+    return {f.name: f.read_text(encoding="utf-8") for f in racine.glob("*.md")
+            if f.name != "CHANGELOG.md" and f.name.count(".") == 1}
+
+
+def ecrire(regles):
+    return json.dumps({"format": 1, "regles": regles}, ensure_ascii=False, indent=2) + "\n"
+
+
+def main(args, racine=RACINE):
+    if args not in ([], ["--verifier"]):
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    try:
+        attendu = ecrire(liste(lire(racine)))
+    except Erreur as e:
+        print(e, file=sys.stderr)
+        return 1
+    fichier = racine / FICHIER
+    if args:
+        if not fichier.exists() or fichier.read_text(encoding="utf-8") != attendu:
+            print(f"{FICHIER} n'est plus à jour : lancer ./bin/regles", file=sys.stderr)
+            return 1
+        return 0
+    fichier.write_text(attendu, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
