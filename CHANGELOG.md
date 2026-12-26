@@ -21,6 +21,10 @@ git -C conventions describe --tags --always
 - **P2 et TD11, possibles avec le moteur** : `doc-engine` v0.13.0 accepte des exemples présentés
   ensemble, et une version courte dans un exercice corrigé. Les deux encadrés « Pas encore
   possible » sont retirés. Les règles ne changent pas.
+- **« Comment ce cours est fait »** (fr, en) : la page ne promet plus que ce qui est fait. Un
+  changement de fond est soumis à l'auteur, parfois après son intégration ; les salves sont
+  relues par l'agent ; on évite, sans dire « jamais », d'enchaîner des énoncés sans texte. Aucune
+  règle ne change.
 
 ## v3.0.0 — 2026-12-26
 
