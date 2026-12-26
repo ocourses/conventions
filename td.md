@@ -101,8 +101,9 @@ n'ajoute rien. Un corrigé qui tient déjà en deux ou trois lignes n'en a pas b
 | site | les deux, au choix du lecteur |
 | TD en PDF, avec corrigés | court, ou complet s'il n'y a qu'une version |
 
-> **Pas encore possible.** Le moteur refuse aujourd'hui deux versions dans un exercice
-> corrigé. D'ici là, on n'écrit que la version complète, et elle paraît partout.
+Les deux versions s'écrivent dans la réponse, chacune dans son bloc : `{variant="short"}` et
+`{variant="full"}`. Il faut le moteur v0.13.0 ou plus ; une version antérieure refuse les deux
+versions dans un exercice corrigé.
 
 ---
 

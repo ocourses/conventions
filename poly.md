@@ -78,9 +78,8 @@ compte pas. Trois suites de boîtes s'en passent :
 > Après : entre les deux, « La convergence entraîne une première information, globale cette
 > fois, sur la suite : elle ne peut pas partir à l'infini. »
 
-> **Pas encore possible.** Le moteur avertit aussi pour des exemples présentés ensemble. D'ici
-> là, l'exemption s'écrit avant eux, avec sa raison :
-> `<!-- ocots-lint: ignore P2 — trois exemples présentés ensemble -->`.
+Le moteur accepte ces trois suites depuis sa version v0.13.0 ; avant elle, il avertit pour
+des exemples présentés ensemble.
 
 ### P3 — Une phrase d'amorce motivée avant chaque boîte
 

@@ -18,6 +18,9 @@ git -C conventions describe --tags --always
 - **La liste des règles, lisible par un programme** : [`regles.json`](regles.json), écrite par
   `bin/regles` à partir des pages. Les tests vérifient qu'elle est à jour, et que le tableau
   des identifiants du README donne les mêmes règles. Aucune règle ne change.
+- **P2 et TD11, possibles avec le moteur** : `doc-engine` v0.13.0 accepte des exemples présentés
+  ensemble, et une version courte dans un exercice corrigé. Les deux encadrés « Pas encore
+  possible » sont retirés. Les règles ne changent pas.
 
 ## v3.0.0 — 2026-12-26
 
