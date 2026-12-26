@@ -2,14 +2,17 @@ name: Release
 
 # Fusionner la PR qui transforme « ## Non publié » du CHANGELOG en
 # « ## vX.Y.Z — AAAA-MM-JJ » publie la version : l'action commune
-# ocots/agent-rules/actions/release pose le tag vX.Y.Z sur le commit de main qui a
+# ocots/agent-rules/actions/release pose le tag vX.Y.Z sur le commit de v2 qui a
 # ajouté cette section (le merge de la PR de version) et crée la release GitHub,
 # avec la section pour notes. Rien à faire sinon ; une relance après un échec fait
 # ce qui reste, jamais deux fois. Aucun tag à la main.
+#
+# Cette branche porte la version 2, pour les cours en LaTeX : des corrections seulement.
+# À la main : `gh workflow run release.yml --ref v2`.
 
 on:
   push:
-    branches: [main]
+    branches: [v2]
     paths: [CHANGELOG.md]
   workflow_dispatch:
 
@@ -27,4 +30,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ocots/agent-rules/actions/release@v0.2.0
+      - id: release
+        uses: ocots/agent-rules/actions/release@v0.2.0
+      # Une v2 publiée après une v3 ne doit pas devenir la « dernière » version du dépôt.
+      - name: La plus haute version reste « Latest »
+        if: steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          plus_haute="$(gh release list --limit 1000 --exclude-drafts --exclude-pre-releases \
+            --json tagName --jq '.[].tagName' | sort -V | tail -n 1)"
+          gh release edit "$plus_haute" --latest

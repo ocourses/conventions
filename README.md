@@ -173,6 +173,9 @@ cite.
 Tout changement majeur porte sa **table de correspondance** dans
 [`CHANGELOG.md`](CHANGELOG.md), pour qu'une trace ancienne reste lisible.
 
+Cette branche, `v2`, porte la version 2 et ne reçoit que des corrections ; une PR qui corrige
+la version 2 la prend pour base.
+
 Publier une version :
 
 1. une PR `chore(release): vX.Y.Z` où la section « Non publié » du CHANGELOG
