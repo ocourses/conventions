@@ -30,7 +30,7 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
    les supports (langue, typographie, mots et notations, macros, renvois, listes, cours
    ouvert). **À lire dans tous les cas** ; en LaTeX, avec **[`latex.md`](latex.md#règles-communes)**.
 2. Le fichier du support sur lequel on travaille :
-   - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
+   - **[`poly.md`](poly.md)** — polycopié (`P1`–`P7`, `P9`, `P13`, `P14`)
      et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
@@ -97,7 +97,7 @@ faite par la couche mécanique, pas par l'agent — il n'a ni `webfetch` ni
 
 **Dans un cours en Quarto**, le moteur signale deux règles pendant la construction :
 [P2](poly.md#p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte) (deux boîtes sans texte entre elles) et
-[P5](poly.md#p5--ce-quest-une-remark) (plus de trois remarques d'affilée). Ce sont des avertissements, qui
+[P5](poly.md#p5--une-remarque-est-un-aparté-que-lon-peut-sauter) (plus de trois remarques d'affilée). Ce sont des avertissements, qui
 n'arrêtent rien. `./build serve` les montre aussi sur la page concernée.
 
 **Dans un cours en LaTeX**, donc sur la version 2, l'outil est
@@ -119,8 +119,8 @@ Quand et comment vérifier pendant une relecture :
 **L'outil aide à l'analyse ; il ne certifie rien.** Seules les règles
 *mécaniques* sont outillées. Une règle qui demande de l'interprétation
 ([C2](latex.md#le-signal-de-c2--mesurer-avec-grep),
-[P1](poly.md#p1--placement-des-hypothèses)…) porte à la place une commande
-`grep` dans sa section : elle **mesure** l'ampleur, elle ne décide pas. Et les
+[P1](latex.md#le-signal-de-p1--compter-les-renvois)…) se mesure à la place avec une commande
+`grep`, donnée dans `latex.md` : elle donne l'ampleur, elle ne décide pas. Et les
 règles qui portent le plus —
 [P1](poly.md#p1--placement-des-hypothèses),
 [P4](poly.md#p4--un-résultat-qui-nest-pas-exploité-na-pas-été-posé),
@@ -139,12 +139,12 @@ réordonner, fusionner ou scinder les règles.
 | Fichier | Espace |
 |---|---|
 | `communes.md` | `C1`–`C7` |
-| `poly.md` | `P1`, `P2`, … |
+| `poly.md` | `P1`–`P7`, `P9`, `P13`, `P14` |
 | `exercices.md` | `EXO1`–`EXO5` |
 | `slides.md` | `SL1`, `SL2`, … |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `tp.md` | `TP1`–`TP8` |
-| `latex.md` | `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, de `EX1`–`EX7` et de la méthode en LaTeX |
+| `latex.md` | `P8`, `P11`, `P12`, `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, des autres règles `P`, de `EX1`–`EX7` et de la méthode en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
 | `illustrations.md` | `ILL1`–`ILL4` |
@@ -232,9 +232,8 @@ Dans la branche de la version 3 :
 | `communes.md` | réécrite pour la version 3, jugée avec l'auteur sur un essai |
 | `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
-| `poly.md` | texte de la version 2, relu avec l'auteur et éprouvé sur deux cours |
 | `slides.md` | texte de la version 2, relu avec l'auteur |
-| `methode.md` | réécrite pour la version 3, éprouvée sur un essai, à relire par l'auteur |
+| `methode.md`, `poly.md` | réécrites pour la version 3, éprouvées sur un essai, à relire par l'auteur |
 | `template.md` | historique du template LaTeX |
 
 ---
