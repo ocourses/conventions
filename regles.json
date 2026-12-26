@@ -1,0 +1,708 @@
+{
+  "format": 1,
+  "regles": {
+    "C1": {
+      "titre": "Langue et registre",
+      "page": "communes.md",
+      "ancre": "c1--langue-et-registre",
+      "cours": "tous",
+      "garanties": []
+    },
+    "C2": {
+      "titre": "Cohérence terminologique et notationnelle",
+      "page": "communes.md",
+      "ancre": "c2--cohérence-terminologique-et-notationnelle",
+      "cours": "tous",
+      "garanties": []
+    },
+    "C3": {
+      "titre": "Des macros pour les notations, et une page qui les réunit",
+      "page": "communes.md",
+      "ancre": "c3--des-macros-pour-les-notations-et-une-page-qui-les-réunit",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "C4": {
+      "titre": "Typographie",
+      "page": "communes.md",
+      "ancre": "c4--typographie",
+      "cours": "tous",
+      "garanties": []
+    },
+    "C5": {
+      "titre": "Labels et renvois",
+      "page": "communes.md",
+      "ancre": "c5--labels-et-renvois",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "C6": {
+      "titre": "Listes et énumérations",
+      "page": "communes.md",
+      "ancre": "c6--listes-et-énumérations",
+      "cours": "tous",
+      "garanties": []
+    },
+    "C7": {
+      "titre": "Un cours ouvert, reproductible et versionné",
+      "page": "communes.md",
+      "ancre": "c7--un-cours-ouvert-reproductible-et-versionné",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "EX1": {
+      "titre": "L'énoncé est autonome",
+      "page": "exam.md",
+      "ancre": "ex1--lénoncé-est-autonome",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "EX2": {
+      "titre": "Conditions annoncées en tête",
+      "page": "exam.md",
+      "ancre": "ex2--conditions-annoncées-en-tête",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "EX3": {
+      "titre": "Barème par les clés, pas à la main",
+      "page": "exam.md",
+      "ancre": "ex3--barème-par-les-clés-pas-à-la-main",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "EX4": {
+      "titre": "Parties indépendantes, et le dire",
+      "page": "exam.md",
+      "ancre": "ex4--parties-indépendantes-et-le-dire",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EX5": {
+      "titre": "Calibrage",
+      "page": "exam.md",
+      "ancre": "ex5--calibrage",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EX6": {
+      "titre": "Corrigé et barème détaillé",
+      "page": "exam.md",
+      "ancre": "ex6--corrigé-et-barème-détaillé",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "EX7": {
+      "titre": "Notations identiques au cours",
+      "page": "exam.md",
+      "ancre": "ex7--notations-identiques-au-cours",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EXO1": {
+      "titre": "Au fil du texte, un exercice court sur ce qui vient d'être vu",
+      "page": "exercices.md",
+      "ancre": "exo1--au-fil-du-texte-un-exercice-court-sur-ce-qui-vient-dêtre-vu",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EXO2": {
+      "titre": "À la fin du chapitre, un groupe par objectif, annoncé en une phrase",
+      "page": "exercices.md",
+      "ancre": "exo2--à-la-fin-du-chapitre-un-groupe-par-objectif-annoncé-en-une-phrase",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EXO3": {
+      "titre": "Rien entre les exercices d'un groupe",
+      "page": "exercices.md",
+      "ancre": "exo3--rien-entre-les-exercices-dun-groupe",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EXO4": {
+      "titre": "Du plus direct au plus long, pour que l'on puisse sauter",
+      "page": "exercices.md",
+      "ancre": "exo4--du-plus-direct-au-plus-long-pour-que-lon-puisse-sauter",
+      "cours": "tous",
+      "garanties": []
+    },
+    "EXO5": {
+      "titre": "Tous les exercices ont un corrigé",
+      "page": "exercices.md",
+      "ancre": "exo5--tous-les-exercices-ont-un-corrigé",
+      "cours": "tous",
+      "garanties": []
+    },
+    "ILL1": {
+      "titre": "Une figure montre ce qu'une phrase explique mal",
+      "page": "illustrations.md",
+      "ancre": "ill1--une-figure-montre-ce-quune-phrase-explique-mal",
+      "cours": "tous",
+      "garanties": []
+    },
+    "ILL2": {
+      "titre": "Chercher les figures quand le texte est écrit",
+      "page": "illustrations.md",
+      "ancre": "ill2--chercher-les-figures-quand-le-texte-est-écrit",
+      "cours": "tous",
+      "garanties": []
+    },
+    "ILL3": {
+      "titre": "Une figure montre, elle ne prouve pas",
+      "page": "illustrations.md",
+      "ancre": "ill3--une-figure-montre-elle-ne-prouve-pas",
+      "cours": "tous",
+      "garanties": []
+    },
+    "ILL4": {
+      "titre": "Une figure se refait à partir de ses sources",
+      "page": "illustrations.md",
+      "ancre": "ill4--une-figure-se-refait-à-partir-de-ses-sources",
+      "cours": "tous",
+      "garanties": [
+        "exacte",
+        "signalée"
+      ]
+    },
+    "P1": {
+      "titre": "Placement des hypothèses",
+      "page": "poly.md",
+      "ancre": "p1--placement-des-hypothèses",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P2": {
+      "titre": "Pas de blocs isolés ou enchaînés sans texte",
+      "page": "poly.md",
+      "ancre": "p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte",
+      "cours": "tous",
+      "garanties": [
+        "signalée"
+      ]
+    },
+    "P3": {
+      "titre": "Une phrase d'amorce motivée avant chaque boîte",
+      "page": "poly.md",
+      "ancre": "p3--une-phrase-damorce-motivée-avant-chaque-boîte",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P4": {
+      "titre": "Un résultat qui n'est pas exploité n'a pas été posé",
+      "page": "poly.md",
+      "ancre": "p4--un-résultat-qui-nest-pas-exploité-na-pas-été-posé",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P5": {
+      "titre": "Une remarque est un aparté que l'on peut sauter",
+      "page": "poly.md",
+      "ancre": "p5--une-remarque-est-un-aparté-que-lon-peut-sauter",
+      "cours": "tous",
+      "garanties": [
+        "signalée"
+      ]
+    },
+    "P6": {
+      "titre": "Un cas concret est un exemple",
+      "page": "poly.md",
+      "ancre": "p6--un-cas-concret-est-un-exemple",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P7": {
+      "titre": "Ouverture de chapitre et de section",
+      "page": "poly.md",
+      "ancre": "p7--ouverture-de-chapitre-et-de-section",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P8": {
+      "titre": "Ne pas répéter une hypothèse",
+      "page": "latex.md",
+      "ancre": "p8--ne-pas-répéter-une-hypothèse",
+      "cours": "latex",
+      "garanties": []
+    },
+    "P9": {
+      "titre": "Renvoyer à un résultat plutôt que le redonner",
+      "page": "poly.md",
+      "ancre": "p9--renvoyer-à-un-résultat-plutôt-que-le-redonner",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P11": {
+      "titre": "Typographie et index",
+      "page": "latex.md",
+      "ancre": "p11--typographie-et-index",
+      "cours": "latex",
+      "garanties": []
+    },
+    "P12": {
+      "titre": "Un label seulement si le résultat est cité",
+      "page": "latex.md",
+      "ancre": "p12--un-label-seulement-si-le-résultat-est-cité",
+      "cours": "latex",
+      "garanties": []
+    },
+    "P13": {
+      "titre": "Figures",
+      "page": "poly.md",
+      "ancre": "p13--figures",
+      "cours": "tous",
+      "garanties": []
+    },
+    "P14": {
+      "titre": "Structure du polycopié",
+      "page": "poly.md",
+      "ancre": "p14--structure-du-polycopié",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL1": {
+      "titre": "Le polycopié est la référence, dans un seul sens",
+      "page": "slides.md",
+      "ancre": "sl1--le-polycopié-est-la-référence-dans-un-seul-sens",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "SL2": {
+      "titre": "Un énoncé garde le numéro du poly",
+      "page": "slides.md",
+      "ancre": "sl2--un-énoncé-garde-le-numéro-du-poly",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL3": {
+      "titre": "Une idée par diapositive",
+      "page": "slides.md",
+      "ancre": "sl3--une-idée-par-diapositive",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL4": {
+      "titre": "Le transparent n'est pas le polycopié",
+      "page": "slides.md",
+      "ancre": "sl4--le-transparent-nest-pas-le-polycopié",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL5": {
+      "titre": "Une preuve : courte, en idée ou au poly",
+      "page": "slides.md",
+      "ancre": "sl5--une-preuve--courte-en-idée-ou-au-poly",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "SL6": {
+      "titre": "Une pause : progression, pas décoration",
+      "page": "slides.md",
+      "ancre": "sl6--une-pause--progression-pas-décoration",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL7": {
+      "titre": "Figures lisibles en projection",
+      "page": "slides.md",
+      "ancre": "sl7--figures-lisibles-en-projection",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL8": {
+      "titre": "Le thème est un réglage global",
+      "page": "slides.md",
+      "ancre": "sl8--le-thème-est-un-réglage-global",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL9": {
+      "titre": "Aérer quand la place le permet",
+      "page": "slides.md",
+      "ancre": "sl9--aérer-quand-la-place-le-permet",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL10": {
+      "titre": "Un ou deux temps de manipulation par chapitre",
+      "page": "slides.md",
+      "ancre": "sl10--un-ou-deux-temps-de-manipulation-par-chapitre",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL11": {
+      "titre": "En gras, l'hypothèse à ne pas oublier",
+      "page": "slides.md",
+      "ancre": "sl11--en-gras-lhypothèse-à-ne-pas-oublier",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL12": {
+      "titre": "Un discours, pas un déroulé",
+      "page": "slides.md",
+      "ancre": "sl12--un-discours-pas-un-déroulé",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL13": {
+      "titre": "Un titre qui dit ce qu'il faut retenir",
+      "page": "slides.md",
+      "ancre": "sl13--un-titre-qui-dit-ce-quil-faut-retenir",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL14": {
+      "titre": "Ouverture et « À savoir faire »",
+      "page": "slides.md",
+      "ancre": "sl14--ouverture-et--à-savoir-faire-",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL15": {
+      "titre": "Questions éclair, à main levée",
+      "page": "slides.md",
+      "ancre": "sl15--questions-éclair-à-main-levée",
+      "cours": "tous",
+      "garanties": []
+    },
+    "SL16": {
+      "titre": "Le bonus est signalé",
+      "page": "slides.md",
+      "ancre": "sl16--le-bonus-est-signalé",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TD1": {
+      "titre": "Le cours fait référence",
+      "page": "td.md",
+      "ancre": "td1--le-cours-fait-référence",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "TD2": {
+      "titre": "Un énoncé se colle tel quel du TD au polycopié",
+      "page": "latex.md",
+      "ancre": "td2--un-énoncé-se-colle-tel-quel-du-td-au-polycopié",
+      "cours": "latex",
+      "garanties": []
+    },
+    "TD3": {
+      "titre": "Questions : les environnements, pas la numérotation manuelle",
+      "page": "latex.md",
+      "ancre": "td3--questions--les-environnements-pas-la-numérotation-manuelle",
+      "cours": "latex",
+      "garanties": []
+    },
+    "TD4": {
+      "titre": "Un objectif par exercice, une mise en jambe, des thèmes équilibrés",
+      "page": "td.md",
+      "ancre": "td4--un-objectif-par-exercice-une-mise-en-jambe-des-thèmes-équilibrés",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TD5": {
+      "titre": "Citer le résultat du cours, ne pas le redémontrer",
+      "page": "td.md",
+      "ancre": "td5--citer-le-résultat-du-cours-ne-pas-le-redémontrer",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TD7": {
+      "titre": "Une source, deux versions",
+      "page": "latex.md",
+      "ancre": "td7--une-source-deux-versions",
+      "cours": "latex",
+      "garanties": []
+    },
+    "TD8": {
+      "titre": "Un corrigé au fil des questions",
+      "page": "latex.md",
+      "ancre": "td8--un-corrigé-au-fil-des-questions",
+      "cours": "latex",
+      "garanties": []
+    },
+    "TD9": {
+      "titre": "Flottants dans un exercice",
+      "page": "latex.md",
+      "ancre": "td9--flottants-dans-un-exercice",
+      "cours": "latex",
+      "garanties": []
+    },
+    "TD10": {
+      "titre": "Un corrigé est rédigé comme on attend que l'étudiant rédige",
+      "page": "td.md",
+      "ancre": "td10--un-corrigé-est-rédigé-comme-on-attend-que-létudiant-rédige",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TD11": {
+      "titre": "La version courte garde la démarche, les étapes-clés et le résultat",
+      "page": "td.md",
+      "ancre": "td11--la-version-courte-garde-la-démarche-les-étapes-clés-et-le-résultat",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TD12": {
+      "titre": "Dire ce que la séance fait travailler, et tenir dans l'horaire",
+      "page": "td.md",
+      "ancre": "td12--dire-ce-que-la-séance-fait-travailler-et-tenir-dans-lhoraire",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP1": {
+      "titre": "Ouvrir par ce que l'on saura faire, et tenir dans la séance",
+      "page": "tp.md",
+      "ancre": "tp1--ouvrir-par-ce-que-lon-saura-faire-et-tenir-dans-la-séance",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP2": {
+      "titre": "Le calcul d'abord sur feuille, quand il guide le code",
+      "page": "tp.md",
+      "ancre": "tp2--le-calcul-dabord-sur-feuille-quand-il-guide-le-code",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP3": {
+      "titre": "L'étudiant écrit ce qui est l'objet du TP ; le reste est donné",
+      "page": "tp.md",
+      "ancre": "tp3--létudiant-écrit-ce-qui-est-lobjet-du-tp--le-reste-est-donné",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP4": {
+      "titre": "Une fonction à compléter dit exactement ce qu'elle renvoie",
+      "page": "tp.md",
+      "ancre": "tp4--une-fonction-à-compléter-dit-exactement-ce-quelle-renvoie",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP5": {
+      "titre": "Un test suit chaque fonction à compléter",
+      "page": "tp.md",
+      "ancre": "tp5--un-test-suit-chaque-fonction-à-compléter",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "TP6": {
+      "titre": "Un résultat affiché appelle une question",
+      "page": "tp.md",
+      "ancre": "tp6--un-résultat-affiché-appelle-une-question",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP7": {
+      "titre": "Le corrigé donne le code et ce qu'il fallait comprendre",
+      "page": "tp.md",
+      "ancre": "tp7--le-corrigé-donne-le-code-et-ce-quil-fallait-comprendre",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP8": {
+      "titre": "Le TP donne le même résultat sur toute machine",
+      "page": "tp.md",
+      "ancre": "tp8--le-tp-donne-le-même-résultat-sur-toute-machine",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "VC2": {
+      "titre": "Le numéro dit où en est le cours",
+      "page": "versions.md",
+      "ancre": "vc2--le-numéro-dit-où-en-est-le-cours",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "VC4": {
+      "titre": "Le journal dit à l'étudiant ce qui change pour lui",
+      "page": "versions.md",
+      "ancre": "vc4--le-journal-dit-à-létudiant-ce-qui-change-pour-lui",
+      "cours": "tous",
+      "garanties": [
+        "exacte",
+        "signalée"
+      ]
+    },
+    "VC5": {
+      "titre": "La rentrée se prépare en quatre gestes",
+      "page": "versions.md",
+      "ancre": "vc5--la-rentrée-se-prépare-en-quatre-gestes",
+      "cours": "tous",
+      "garanties": [
+        "signalée"
+      ]
+    },
+    "WEB1": {
+      "titre": "Un cadre commun, fait de briques partagées",
+      "page": "site.md",
+      "ancre": "web1--un-cadre-commun-fait-de-briques-partagées",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB2": {
+      "titre": "Voir ensemble ce qu'on règle et ce qui change",
+      "page": "site.md",
+      "ancre": "web2--voir-ensemble-ce-quon-règle-et-ce-qui-change",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB5": {
+      "titre": "Rien ne bouge, sauf ce qu'on règle",
+      "page": "site.md",
+      "ancre": "web5--rien-ne-bouge-sauf-ce-quon-règle",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB7": {
+      "titre": "Rappeler l'énoncé, sans le démontrer",
+      "page": "site.md",
+      "ancre": "web7--rappeler-lénoncé-sans-le-démontrer",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB8": {
+      "titre": "Les notations du cours, jusque sur les figures",
+      "page": "site.md",
+      "ancre": "web8--les-notations-du-cours-jusque-sur-les-figures",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB10": {
+      "titre": "La légende est à portée de regard",
+      "page": "site.md",
+      "ancre": "web10--la-légende-est-à-portée-de-regard",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB11": {
+      "titre": "Une couleur, un rôle défini par le cours",
+      "page": "site.md",
+      "ancre": "web11--une-couleur-un-rôle-défini-par-le-cours",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB13": {
+      "titre": "Un réglage se partage par l'adresse de la page",
+      "page": "site.md",
+      "ancre": "web13--un-réglage-se-partage-par-ladresse-de-la-page",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB14": {
+      "titre": "Régler sur la figure, au curseur, au clavier et au doigt",
+      "page": "site.md",
+      "ancre": "web14--régler-sur-la-figure-au-curseur-au-clavier-et-au-doigt",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB15": {
+      "titre": "Une animation montre quelque chose, et s'arrête",
+      "page": "site.md",
+      "ancre": "web15--une-animation-montre-quelque-chose-et-sarrête",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB17": {
+      "titre": "Un essai pose une question, et montre ce qu'il annonce",
+      "page": "site.md",
+      "ancre": "web17--un-essai-pose-une-question-et-montre-ce-quil-annonce",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB18": {
+      "titre": "Les calculs à part, et testés",
+      "page": "site.md",
+      "ancre": "web18--les-calculs-à-part-et-testés",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB20": {
+      "titre": "Ouvrir la page comme un étudiant l'ouvrira",
+      "page": "site.md",
+      "ancre": "web20--ouvrir-la-page-comme-un-étudiant-louvrira",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB21": {
+      "titre": "Une activité se fait, une figure se regarde",
+      "page": "site.md",
+      "ancre": "web21--une-activité-se-fait-une-figure-se-regarde",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB22": {
+      "titre": "Une phrase amène la carte",
+      "page": "site.md",
+      "ancre": "web22--une-phrase-amène-la-carte",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB23": {
+      "titre": "La page s'ouvre seule ou par-dessus le cours",
+      "page": "site.md",
+      "ancre": "web23--la-page-souvre-seule-ou-par-dessus-le-cours",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB24": {
+      "titre": "Dans le PDF et les transparents, un lien",
+      "page": "site.md",
+      "ancre": "web24--dans-le-pdf-et-les-transparents-un-lien",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB25": {
+      "titre": "Un jeu où perdre apprend quelque chose",
+      "page": "site.md",
+      "ancre": "web25--un-jeu-où-perdre-apprend-quelque-chose",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    },
+    "WEB26": {
+      "titre": "Un quiz qui explique chaque réponse",
+      "page": "site.md",
+      "ancre": "web26--un-quiz-qui-explique-chaque-réponse",
+      "cours": "tous",
+      "garanties": [
+        "exacte"
+      ]
+    }
+  }
+}

@@ -155,6 +155,12 @@ Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces
 conventions-ci. Un **nombre nu** (« règle 5 ») est une citation antérieure à ce
 dépôt : voir [`CHANGELOG.md`](CHANGELOG.md) pour la correspondance.
 
+Un programme lit la même liste dans [`regles.json`](regles.json) : pour chaque règle, son
+titre, sa page, son ancre, les cours qu'elle concerne (`tous` ou `latex`) et ses garanties
+(`exacte`, `signalée`, ou une liste vide). Une garantie peut ne couvrir qu'une partie de la
+règle : le tableau « Ce qui est vérifié » de la page dit laquelle. Ce fichier s'écrit avec
+`./bin/regles`, à partir des pages ; les tests échouent s'il n'est plus à jour.
+
 ### Toute passe de relecture épingle sa version
 
 Le fichier de suivi (`reports/<passe>/00-suivi.md`, ou le fichier de run d'un
