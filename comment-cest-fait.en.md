@@ -38,9 +38,8 @@ The course is proofread in passes, following a method written in
   mathematical substance is never changed without explicit human validation;
 - the work moves forward in small, coherent **batches**, each one checked and
   proofread before it is recorded;
-- the rules that can be are **checked by a tool**
-  ([`ocots-lint`](https://github.com/ocourses/lint)); the others, often the most
-  important, are checked by eye: the tool certifies nothing;
+- a few rules are **checked by the tool that builds the course**; the others,
+  often the most important, are checked by eye: the tool certifies nothing;
 - each pass leaves a **trace**: what had been decided, what has changed, what
   remains to be checked.
 

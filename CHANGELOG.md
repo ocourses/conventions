@@ -13,7 +13,203 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.0.0 — 2026-12-26
+
+**Version majeure**, écrite pour les cours en Quarto. Toutes les pages de règles sont
+réécrites, et des identifiants sont retirés ou déplacés : les tables ci-dessous disent,
+page par page, ce que devient chaque règle. Un cours en LaTeX reste sur la version 2, qui
+ne reçoit plus que des corrections, sur la branche
+[`v2`](https://github.com/ocourses/conventions/tree/v2).
+
+### `td.md` réécrite, `latex.md` créée
+
+Les règles de TD sont réécrites pour les cours en Quarto. Ce qui ne vaut que pour LaTeX
+passe, sans changement de fond, dans [`latex.md`](latex.md). Le corrigé s'adresse
+désormais à l'étudiant, qui s'en sert comme modèle.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `TD1` | `TD1` | même sens, plus courte ; la comparaison des macros est dans `latex.md` |
+| `TD2` | `TD2`, dans `latex.md` | en Quarto, l'exercice n'est écrit qu'une fois |
+| `TD3` | `TD3`, dans `latex.md` | en Quarto, les questions sont une liste numérotée |
+| `TD4` | `TD4` | même sens, plus courte |
+| `TD5` | `TD5` | même sens, plus courte |
+| `TD6` | **retirée** | « corrigés synthétiques, pour les intervenants » : remplacée par `TD10` (le corrigé complet, pour l'étudiant) et `TD11` (la version courte) |
+| `TD7` | `TD7`, dans `latex.md` | en Quarto, le moteur tire les deux versions de la même source |
+| `TD8` | `TD8`, dans `latex.md` | en Quarto, le moteur place le corrigé |
+| `TD9` | `TD9`, dans `latex.md` | sans objet en Quarto |
+| — | `TD10`, `TD11` | nouvelles, à la place de `TD6` |
+| — | `TD12` | nouvelle : objectifs en tête, volume de la séance, « Pour aller plus loin » |
+
+`EX6` suit : le corrigé d'un examen est rédigé selon `TD10`, et non plus selon `TD6`.
+
+### `exercices.md` créée
+
+Les exercices écrits dans un chapitre ont leur page.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `P2`, exception des séries d'exercices | `P2`, précisée par `EXO2` et `EXO3` | la série n'est toujours pas commentée entre ses exercices, mais chaque groupe s'ouvre sur une phrase d'objectif |
+| `P3`, « Les exercices aussi » | `P3`, précisée par `EXO1` | même sens |
+| — | `EXO1` à `EXO5` | nouvelles : au fil du texte, groupes par objectif, rien entre les exercices, du direct au long, tous corrigés |
+
+### `tp.md` créée
+
+La version 2 n'avait aucune règle sur les TP. `TP1` à `TP8` sont nouvelles : objectifs et
+durée, calcul sur feuille d'abord, ce qui est donné et ce qui est à écrire, documentation de
+la fonction à compléter, test après chaque fonction, question sur ce qui s'affiche, corrigé,
+même résultat sur toute machine. Aucune règle existante ne change.
+
+### `exam.md` réécrite
+
+Les règles sur les examens gardent leur numéro et leur titre. Elles sont réécrites pour les
+cours en Quarto ; les moyens propres à LaTeX passent dans [`latex.md`](latex.md#sujets-dexamen).
+Les mesures faites sur les sujets restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `EX1` | `EX1` | même sens, plus courte |
+| `EX2` | `EX2` | précisée : dire aussi s'il faut justifier, et ce qui se rend à part |
+| `EX3` | `EX3` | même sens, plus courte |
+| `EX4` | `EX4` | précisée : l'énoncé donne la réponse dont la suite se sert, ou la fait admettre |
+| `EX5` | `EX5` | précisée : refaire le sujet en entier, des questions accessibles tôt |
+| `EX6` | `EX6` | précisée : chaque question a son corrigé, avec ce que l'étudiant connaît le jour de l'épreuve |
+| `EX7` | `EX7` | précisée : une notation absente du cours est définie dans l'énoncé |
+
+### `site.md` réécrite
+
+La page ne parle plus que des activités d'un cours en Quarto. Un cours qui a un site séparé
+suit la page de la [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md),
+comme un cours en LaTeX. Les règles gardent leur numéro ; elles sont rangées dans l'ordre où
+l'on s'en sert, et les noms des briques sont réunis dans « Dans la source ».
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `WEB1` | `WEB1` | même sens, plus courte ; reprend `WEB19` |
+| `WEB2` | `WEB2` | même sens, plus courte ; reprend de `WEB3` la figure qui rétrécit avant le texte |
+| `WEB3`, `WEB4`, `WEB6`, `WEB9` | **retirées** | ce que `site-kit` fait déjà ; les moyens utiles sont dans « Dans la source » |
+| `WEB5` | `WEB5` | même sens, plus courte |
+| `WEB7` | `WEB7` | reprend `WEB12` : un lien vers la définition du cours, sans second glossaire |
+| `WEB8` | `WEB8` | même sens, plus courte |
+| `WEB10`, `WEB11` | `WEB10`, `WEB11` | même sens, plus courtes |
+| `WEB12` | **retirée** | dans `WEB7` |
+| `WEB13` | `WEB13` | même sens, plus courte |
+| `WEB14` | `WEB14` | précisée : bouton gauche pour l'objet, bouton droit ou Maj + gauche pour la vue ; une grandeur qui se lit sur une figure s'y règle aussi (ocourses/conventions#57) |
+| `WEB15` | `WEB15` | même sens, plus courte ; l'illustration sans réglage n'est pas une activité, et n'y est plus |
+| `WEB16` | **retirée** | le moteur range la page « Activités » dans l'ordre du cours |
+| `WEB17` | `WEB17` | précisée : un essai pose une question avant de donner la réponse |
+| `WEB18` | `WEB18` | même sens, plus courte |
+| `WEB19` | **retirée** | dans `WEB1` |
+| `WEB20` | `WEB20` | même sens ; essayer aussi au doigt |
+| `WEB21` | `WEB21` | précisée : un quiz peut porter sur tout un chapitre |
+| `WEB22` à `WEB26` | `WEB22` à `WEB26` | même sens, plus courtes |
+
+### `versions.md` créée
+
+La version 2 n'avait aucune règle sur les versions d'un cours. `VC2`, `VC4` et `VC5` sont
+nouvelles : ce que dit le numéro, le journal pour les étudiants, la rentrée. Elles viennent
+du cours de démonstration, où elles étaient numérotées `VC1` à `VC5` ; `VC1` (une version
+est un tag) et `VC3` (la version et l'année affichées partout) ne sont pas des règles à
+suivre, puisque le moteur s'en charge, et leurs numéros ne sont pas réutilisés.
+
+### `illustrations.md` créée
+
+La version 2 disait la forme d'une figure (`P13`), pas quand ni pourquoi illustrer. `ILL1` à
+`ILL4` sont nouvelles : ce qu'une figure montre, le moment où l'on cherche les figures d'un
+chapitre, ce qu'elle ne prouve pas, ses sources. `P13` garde son sens et renvoie à cette page.
+
+### `README.md` mis à jour
+
+Il présente les conventions d'un cours en Quarto, renvoie un cours en LaTeX à la version 2,
+et nomme les dépôts par leur nom actuel : `ocots/latex-template`, `ocourses/lint`,
+`ocots/publish-tool`, avec `ocots/doc-engine` et `ocots/design-tokens` en plus. Il dit ce que
+le moteur signale (`P2` et `P5`), et où en est chaque page. Aucune règle ne change.
+
+### `communes.md` réécrite
+
+Les règles communes sont réécrites pour les cours en Quarto. Elles gardent leur numéro, et
+leur titre sauf `C3`. La page renvoie à `writing.md` et `writing-course.md`
+(`ocots/agent-rules`) pour la façon d'écrire. Les moyens propres à LaTeX passent, avec leur
+texte, dans [`latex.md`](latex.md#règles-communes).
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `C1` | `C1` | même sens, plus courte |
+| `C2` | `C2` | même sens, plus courte ; la mesure avec `grep` est dans `latex.md` |
+| `C3` | `C3` | en Quarto : les macros du cours sont dans un seul fichier, et la page des notations est tirée de `notations.toml` ; celles du template sont dans `latex.md` |
+| `C4` | `C4` | en Quarto : l'espace avant « : » et les guillemets « … » se tapent, à l'inverse de LaTeX |
+| `C5` | `C5` | en Quarto : le moteur écrit le mot et le numéro ; un exercice s'étiquette `exo:`, et non `ex:` ; seule une équation attend d'être citée pour avoir une étiquette |
+| `C6` | `C6` | précisée : une liste énumère, un raisonnement reste en phrases ; `enumitem`, `\qedhere` et les notes de bas de page sont dans `latex.md` |
+| `C7` | `C7` | même sens, plus courte |
+
+La table des préfixes que lit `ocots-lint` est désormais dans `latex.md`.
+
+### `methode.md` réécrite
+
+La page est réécrite pour les cours en Quarto, dans l'ordre où l'on s'en sert. Aucune règle
+ne change : la méthode n'a pas d'identifiants.
+
+- La vérification d'une salve se fait avec `./build`, en regardant la page et le PDF.
+- Nouveau : relire un accord ancien sur la source du jour ; quand la traduction doit suivre.
+- La relecture de jugement part d'une liste des sections et des boîtes. La section « Une
+  relecture de jugement se prépare avec l'extraction » devient « Une relecture de jugement
+  commence par une liste ».
+- Le suivi tient dans un seul fichier, `00-suivi.md`, qui porte aussi ce qui est propre au
+  cours (avant : `06-regles-style-relecture.md`). Une relecture ponctuelle est dans
+  `.agents/runs/`.
+- Les moyens propres à LaTeX (`latexmk`, `ocots-lint`, `bin/nettoyer`, l'extraction) passent
+  dans [`latex.md`](latex.md#la-méthode-en-latex).
+
+`comment-cest-fait.md` dit que les règles sont vérifiées par l'outil qui construit le cours,
+et non plus par `ocots-lint`.
+
+### `poly.md` réécrite
+
+Les règles du polycopié sont réécrites pour les cours en Quarto, avec un avant et un après.
+Leurs moyens en LaTeX passent dans [`latex.md`](latex.md#polycopié). Les mesures faites sur
+les quatre polycopiés restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `P1` | `P1` | même sens, plus courte ; la mesure avec `grep` est dans `latex.md` |
+| `P2` | `P2` | précisée : des exemples présentés ensemble par une phrase peuvent se suivre ; le moteur avertit encore, et l'exemption s'écrit |
+| `P3` | `P3` | même sens, plus courte |
+| `P4` | `P4` | même sens, plus courte |
+| `P5` | `P5` | précisée : on relit à partir de deux remarques d'affilée, et non plus au-delà de trois ; l'avertissement du moteur reste au-delà de trois. Le titre change |
+| `P6` | `P6` | même sens, plus courte. Le titre change |
+| `P7` | `P7` | même sens, plus courte ; le moteur n'a pas de bloc d'hypothèses numérotées : chaque énoncé cité de loin redit les siennes |
+| `P8` | **retirée** | tient en une phrase dans `P7` ; reste dans `latex.md` |
+| `P9` | `P9` | même sens, plus courte. Le titre change |
+| `P10` | **retirée** | `C2` et `C3` la disent |
+| `P11` | **retirée** | `C4` la dit ; les commandes et l'index en LaTeX sont dans `latex.md` |
+| `P12` | **retirée** | en Quarto, `C5` : l'étiquette sert aussi au moteur, et seule une équation attend d'être citée ; reste dans `latex.md` |
+| `P13` | `P13` | même sens, plus courte ; les flottants sont dans `latex.md` |
+| `P14` | `P14` | en Quarto : ce que l'auteur fournit et ce que le moteur compose ; l'avant-propos n'est plus obligatoire, une notice est sur la page de titre |
+
+### `slides.md` réécrite
+
+Les règles des transparents sont réécrites pour les cours en Quarto, avec un avant et un après.
+La version 2 décrivait deux façons de faire : la version 3 ne garde que les transparents qui
+choisissent ce qu'ils montrent. L'autre façon et les moyens propres à LaTeX passent dans
+[`latex.md`](latex.md#transparents). Les règles sont rangées autrement, sans changer de numéro.
+Les mesures faites sur les cours restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `SL1` | `SL1` | précisée : tout résultat montré vient du poly, mais un énoncé du poly peut manquer aux transparents ; un énoncé simplifié est permis s'il est vrai et dit d'où il vient |
+| `SL2` | `SL2` | en Quarto, le moteur reporte le numéro du poly ; l'objectif de numérotation identique et les boîtes non numérotées sont dans `latex.md`. Le titre change |
+| `SL3` | `SL3` | même sens, plus courte |
+| `SL4` | `SL4` | même sens, plus courte ; `slide` et `frame` sont dans `latex.md` |
+| `SL5` | `SL5` | ne garde que la variante : courte, en idée ou au poly ; la preuve complète fractionnée est dans `latex.md`. Le titre change |
+| `SL6` | `SL6` | même sens, plus courte. Le titre change |
+| `SL7` | `SL7` | en Quarto, le poly et les transparents ont la même figure ; la copie est dans `latex.md` |
+| `SL8` | `SL8` | même sens ; en Quarto, le moteur compose la page de titre |
+| `SL9` | `SL9` | même sens, plus courte |
+| `SL10` | `SL10` | un ou deux temps par chapitre, et non plus un par section ; un calcul ou une preuve courte ; la réponse ne s'affiche pas avec la question. Le titre change |
+| `SL11` | `SL11` | même idée, avec du gras au lieu de `\emphB`. Le titre change |
+| `SL12` à `SL16` | `SL12` à `SL16` | même sens, plus courtes ; elles valent pour tous les transparents |
+
+### Outils
 
 - `ocots-lint` passe à
   [`v0.13.1`](https://github.com/ocourses/lint/releases/tag/v0.13.1) : Aucun

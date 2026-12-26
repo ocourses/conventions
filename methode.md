@@ -2,191 +2,192 @@
 
 # Méthode — conduire une passe de relecture
 
-Comment se déroule une relecture, quel qu'en soit le support. Éprouvée sur
-`calcul-differentiel-edo-enseignants` puis `automatique-enseignants`.
+Comment on relit ou corrige un cours, quel que soit le support. Lire d'abord
+[`communes.md`](communes.md) et la page du support. Pour un cours en LaTeX, les commandes
+sont dans [`latex.md`](latex.md#la-méthode-en-latex).
+
+**Le lecteur** est celui qui mène la passe, l'auteur ou un agent, puis celui qui en relit la
+trace un an plus tard.
+
+C'est un guide. Une coquille n'a pas besoin d'une passe : une branche, une correction, la
+vérification. Les erreurs citées dans les exemples sont inventées.
 
 ---
 
-## Le périmètre se déclare avant de commencer
+## Avant de commencer
 
-Une passe est **soit de forme, soit de fond**, jamais les deux mélangées.
+**Choisir la forme ou le fond.** Une passe ne mélange pas les deux.
 
-- **Forme** : amorces, transitions, placement des boîtes, typographie, cohérence
-  des notations. Pas d'ajout de contenu mathématique.
-- **Fond** : preuves manquantes ou fausses, énoncés incorrects, restructuration.
-  Décidé **avec l'auteur**, point par point, avant d'écrire une ligne.
+- **La forme** : amorces, transitions, place des boîtes, typographie, notations. Aucun
+  contenu mathématique ne change.
+- **Le fond** : une preuve manquante ou fausse, un énoncé incorrect, un plan à revoir. Chaque
+  point est décidé avec l'auteur avant d'écrire.
 
-Ce qu'on repère hors périmètre se **note**, ne se corrige pas. C'est ce qui
-alimente la passe suivante.
+**Noter la version des conventions**, en tête du [suivi](#le-suivi-est-le-plan-le-journal-et-le-bilan).
 
-## Le travail se fait par salves
+**Construire le cours, et noter les avertissements de départ.** Sans eux, on ne saura pas
+dire si un avertissement est nouveau. Garder aussi une copie des PDF, pour comparer.
 
-Une salve = un fichier, ou un groupe cohérent de points. Pour chacune :
+```bash
+./build test
+./build pdf
+./build review
+cp -R out ../avant    # hors du dépôt
+```
 
-1. présenter l'analyse et **une proposition de diff concrète**, attendre
-   confirmation avant d'éditer (pour une relecture pilotée par l'auteur) ;
+## Une salve
+
+Une passe avance par salves : un fichier, ou quelques points qui vont ensemble. Pour
+chacune :
+
+1. montrer le texte avant et après, et attendre l'accord de l'auteur si c'est lui qui mène la
+   relecture ;
 2. éditer ;
-3. **vérifier** : recompiler, puis les trouvailles de la salve seule (voir
-   [plus bas](#la-vérification-suit-chaque-salve)) ;
-4. commiter la **source lisible** ;
-5. en fin de salve seulement, un commit `build: recompilation` si le PDF est
-   suivi par git.
+3. [vérifier](#la-vérification-suit-chaque-salve) ;
+4. commiter, avant d'ouvrir la salve suivante : si la séance est coupée, rien n'est perdu.
 
-**Ne jamais garder plusieurs fichiers non commités en parallèle.** Sur un
-document de plusieurs centaines de lignes, c'est la seule façon de ne rien
-perdre si la session est coupée.
+**Un accord ancien se relit sur la source du jour.** Une partie des corrections a pu être
+faite entre-temps.
 
-## Les warnings de départ se relèvent d'abord
+> Sur cinq corrections approuvées dans un chapitre, trois étaient déjà dans la source quand
+> on les a reprises. La salve n'en contenait plus que deux.
 
-Avant la première édition : compiler et **noter les warnings existants**
-(la « baseline »). Sans ça, impossible de dire si un warning est nouveau.
+**Ce qui sort du périmètre se note dans le suivi**, et ne se corrige pas. C'est la matière de
+la passe suivante.
 
-Relever aussi le compte des règles outillées : il donne l'ampleur du travail et
-permet de l'annoncer.
+> Pendant une passe de forme, une majoration paraît fausse.
+>
+> Avant : la corriger au passage, dans le commit « améliore les transitions ».
+>
+> Après : l'écrire dans le suivi, « preuve de la proposition 2.3.1 : la majoration est
+> fausse pour $n = 0$ », et le dire à l'auteur.
 
-```bash
-./conventions/bin/verifier poly/ 2>&1 >/dev/null   # les comptes, par règle
-```
-
-Chaque salve annonce ensuite ce qu'elle change des deux côtés : warnings
-inchangés ou résorbés, compte de règle en baisse. La dernière salve vise **zéro
-warning**.
-
-Les comptes ne certifient rien — l'outil rate des choses et en signale d'autres
-à tort (voir [`README.md`](README.md#vérifier-et-corriger)). Ils mesurent
-une ampleur et suivent une tendance.
-
-## Un nettoyage mécanique est sa propre salve
-
-`bin/nettoyer` corrige d'un coup ce qui l'est — les `~:` inutiles, les
-guillemets. Sur un polycopié, cela touche des dizaines de fichiers pour un rendu
-identique. **Ce genre de correction ne se mêle jamais à une passe de fond** :
-elle noierait le diff qu'il faut relire.
-
-Elle se fait donc seule, dans sa propre salve et sa propre PR, avec la
-vérification qui va avec : recompiler, et **comparer le texte du PDF avant et
-après**. Un nettoyage typographique ne doit rien changer au rendu.
-
-```bash
-pdftotext avant.pdf avant.txt && pdftotext apres.pdf apres.txt && diff avant.txt apres.txt
-```
+**Une correction mécanique est une salve à part**, dans sa propre PR : la même espace ajoutée
+dans trente fichiers cacherait la phrase qu'il faut relire.
 
 ## La vérification suit chaque salve
 
 Après chaque salve, avant de la commiter :
 
-1. **compiler** avec `latexmk` : exit 0, et le log **sans** référence non
-   résolue ni label multiplement défini, warnings comparés à la baseline ;
-2. **vérifier les trouvailles que la salve a introduites**, et elles
-   seules :
+1. **`./build test`** : tout passe.
+2. **`./build review`** : comparer les avertissements à ceux du départ. Un avertissement
+   nouveau se corrige. Si le texte est juste, l'exemption s'écrit dans la source avec sa
+   raison : `<!-- ocots-lint: ignore P5 — quatre remarques indépendantes -->`.
+3. **Regarder la page** dans le site de relecture (`./build serve`), et pas seulement la
+   phrase corrigée.
+4. **`./build pdf`** : regarder les pages du chapitre, jusqu'à la fin. Une ligne de plus
+   déplace les coupures : une figure s'éloigne de son texte, une page reste presque vide.
+5. **Relire le diff**, et n'y garder que ce qui était demandé.
+6. **Voir si [la traduction](#les-traductions) doit suivre.**
 
-   ```bash
-   ./conventions/bin/ocots-lint verifier --nouvelles origin/main <périmètre>
-   ```
+`./build review` ne refait que les pages touchées, en quelques secondes. `./build pdf` refait
+tous les PDF : pour des salves courtes qui se suivent, une seule fois après la dernière
+suffit, avant de demander la relecture. L'option `--lang fr` limite les deux commandes à une
+langue.
 
-   Les trouvailles déjà présentes sur `origin/main` ne sont pas celles de la
-   salve : elles relèvent de leur propre passe (ou d'une issue
-   `[conventions]`). Une trouvaille nouvelle se corrige, ou, si elle est
-   jugée correcte, s'exempte dans la source avec sa raison (README
-   d'`ocots-lint`, « Exempter une trouvaille justifiée ») ;
-3. **relire le diff** et ne garder que les changements demandés ;
-4. ne pas ajouter d'artefact de compilation (`*.aux`, `build/`…).
+## Les traductions
 
-Zéro trouvaille nouvelle ne veut pas dire règle respectée : l'outil ne
-couvre qu'une partie des règles (`./conventions/bin/ocots-lint couverture`),
-le reste se relit.
+Quand une salve change ce que dit le texte, la traduction change dans la même salve. Si ce
+n'est pas possible, le suivi nomme le fichier et le passage à reprendre.
+
+Quand la salve ne change que la façon de le dire, la traduction reste telle quelle.
+
+> « Considérons la suite » devient « On considère la suite » : l'anglais, « Consider the
+> sequence », ne change pas. Une hypothèse ajoutée à un théorème s'ajoute aussi en anglais.
+
+Le moteur signale un fichier qui n'a pas de traduction. Il ne voit pas qu'une traduction est
+en retard sur l'original.
+
+## Une relecture de jugement commence par une liste
+
+[P1](poly.md#p1--placement-des-hypothèses),
+[P3](poly.md#p3--une-phrase-damorce-motivée-avant-chaque-boîte),
+[P4](poly.md#p4--un-résultat-qui-nest-pas-exploité-na-pas-été-posé) et
+[P7](poly.md#p7--ouverture-de-chapitre-et-de-section) se jugent : aucun outil ne les vérifie.
+Le risque est de sauter une boîte.
+
+Avant de juger, dresser donc la liste des sections et des boîtes du chapitre, dans l'ordre :
+
+```bash
+grep -nE '^#{1,4} |^:{3,} *\{#' content/1-suites/suites.qmd
+```
+
+Le titre d'une boîte y figure aussi, sous la boîte. Une boîte sans étiquette n'y est pas :
+l'ajouter à la main.
+
+Puis répondre pour chaque ligne, même quand il n'y a rien à dire :
+
+| Objet | Question |
+|---|---|
+| une section | s'ouvre-t-elle sur un texte qui dit où l'on va ? (P7) |
+| un résultat | s'il est cité de loin, dit-il ses hypothèses ? (P1) |
+| une boîte | la phrase qui l'amène dit-elle pourquoi elle arrive ? (P3) |
+| un résultat | le texte qui suit s'en sert-il ? Un exemple qui l'applique suffit. (P4) |
+
+> | Objet | Constat |
+> |---|---|
+> | `def:serie` | rien à dire |
+> | `prop:reste` | rien à dire |
+> | `thm:comparaison` | P4 : le texte qui suit ne s'en sert pas |
 
 ## Le suivi est le plan, le journal et le bilan
 
-Un fichier unique par passe, dans le dépôt de cours :
+Une passe qui relit tout un cours, ou tout un support, a son dossier dans le dépôt de cours :
+`reports/<nom-de-la-passe>/`. Un seul fichier suffit pour commencer, `00-suivi.md`. Une
+relecture ponctuelle a son fichier dans `.agents/runs/`.
 
-```text
-reports/<nom-de-la-passe>/
-  00-suivi.md                      cap retenu, méthode, journal par salve, bilan
-  06-regles-style-relecture.md     ce qui est propre au cours (voir plus bas)
-  0X-<sujet>.md                    documents de cadrage produits en route
-```
+Le suivi contient :
 
-`00-suivi.md` porte :
-
-- la **version des conventions appliquée**, en tête — sans elle, une citation de
-  règle n'est plus interprétable dans quelques mois :
+- **la version des conventions**, en tête. Sans elle, une règle citée ne se retrouve plus :
 
   ```text
-  Conventions : ocourses/conventions v1.0.0 (commit 1a2b3c4)
+  Conventions : ocourses/conventions vX.Y.Z (commit 1a2b3c4)
   ```
 
   ```bash
   git -C conventions describe --tags --always
   ```
 
-- le **cap retenu** — ce qu'on améliore, ce qu'on ne touche pas, décidé avec
-  l'auteur et daté ;
-- la **baseline** des warnings ;
-- le **journal**, une entrée par salve, avec les hash de commit ;
-- l'**état des documents** (tableau : fichier, contenu, état) ;
-- le **bilan** : ce qui a changé, ce qui est conservé en renvoi, et surtout
-  **ce qui reste à vérifier à la main**.
+- **le but** : ce qu'on améliore, ce qu'on ne touche pas, décidé avec l'auteur et daté ;
+- **ce qui est propre au cours** : les mots et les notations choisis, les objets dont on ne
+  redit pas l'hypothèse à chaque section (P7) ;
+- **les avertissements de départ** ;
+- **le journal** : une entrée par salve, avec son commit ;
+- **le bilan** : ce qui a changé, ce qui a été noté hors périmètre, et ce qui reste à vérifier
+  à la main.
 
-Travail sur une branche dédiée, **PR ouverte tôt et laissée en Draft** : le fond
-mathématique demande une relecture humaine avant fusion.
-
-## Une relecture de jugement se prépare avec l'extraction
-
-P1, P3, P4 et P7 ne se vérifient pas : elles se jugent. `ocots-lint extraire`
-(à partir d'ocots-lint v0.8.0) en prépare la relecture, sans rien juger :
-
-```bash
-./conventions/bin/ocots-lint extraire poly/<chapitre>.tex > extraction.json
-```
-
-- **les boîtes**, chacune avec son empreinte, sa famille, sa section, ses
-  citations (`citations.ailleurs` : citée d'un autre fichier, donc lue
-  isolément — P1), son amorce et ce qui la précède (P3), sa preuve, sa
-  reprise et ce qui la suit (P4) ;
-- **la carte des sections** : ouverture (texte, introduction de chapitre,
-  `\minitoc`), contenu dans l'ordre, blocs `assumption`, ce qui termine la
-  section (P7, et P4 en fin de section).
-
-L'extraction garantit que **rien n'est sauté** : le rapport juge chaque
-boîte et chaque section qu'elle liste, ni plus ni moins, et ne relit dans la
-source que ce qu'il faut (le corps d'un résultat pour P1). Le format est
-décrit par le schéma `extraire-1.schema.json` d'ocots-lint. Un agent suit le
-rôle `judgment-reviewer` d'`ocourses/agents`, qui applique ce qui précède.
-
-P1 et P4 ne portent que sur les **résultats** (famille `resultat` de
-l'extraction) : un exemple qui suit un résultat *est* son exploitation, et
-une section qui finit sur un exemple n'est pas un point P4.
+Les branches, les commits et les PR suivent les
+[règles communes aux dépôts](https://github.com/ocots/agent-rules/blob/main/RULES.md).
 
 ## Format d'un rapport de relecture
 
-Quand la passe produit un rapport plutôt que des corrections, trois niveaux :
+Quand la passe donne un rapport et non des corrections, chaque point a un niveau :
 
 | Niveau | Contenu |
 |---|---|
-| **Bloquant** | erreurs de fond, énoncés faux, incohérences |
-| **Important** | imprécisions, notations flottantes, renvois cassés |
-| **Mineur** | typographie, style, présentation |
+| **Bloquant** | une erreur de fond, un énoncé faux, une incohérence |
+| **Important** | une imprécision, une notation qui change, un renvoi qui ne mène pas au bon endroit |
+| **Mineur** | la typographie, le style, la présentation |
 
-Chaque point : **localisation** (`fichier:ligne` ou nom d'exercice),
-**description**, **suggestion**. Un relecteur liste les erreurs de fond, il ne
-les corrige pas — sauf les coquilles purement typographiques, dans un commit
-séparé et clairement nommé.
+Un point dit **où** (`fichier:ligne`, ou le nom de l'exercice), **ce qui ne va pas**, et **ce
+qu'on propose**.
 
-## Ce que le dépôt de cours garde en propre
+> Avant : « La preuve du théorème 2.3.2 est à revoir. »
+>
+> Après : « **Bloquant**, `series.qmd:131`, preuve de `thm:comparaison` : la somme est majorée
+> sans dire que les termes sont positifs. Proposition : ajouter l'hypothèse à l'énoncé. »
 
-`reports/<passe>/06-regles-style-relecture.md` ne recopie pas les règles : il
-renvoie ici et ne porte que les adaptations du cours —
+Celui qui relit signale les erreurs de fond, et ne les corrige pas. Il peut corriger une
+coquille, dans un commit à part.
 
-- le **décor de section** ([P7](poly.md#p7--ouverture-de-chapitre-et-de-section)) : la liste des
-  objets courants ;
-- les **arbitrages de terminologie** tranchés pour ce cours ;
-- les **cas concrets repérés** (`fichier:ligne`), qui sont la matière des salves.
+---
 
-## Commits
+## Ce qui est vérifié
 
-Conventional Commits **en français**, atomiques, un par groupe de points :
-`type(scope): description` (`feat`, `fix`, `refactor`, `style`, `docs`,
-`chore`). Jamais `git push --force`, jamais `git add -A` aveugle. On ne commite
-pas d'artefact de compilation (`*.aux`, `build/`) — le PDF seulement s'il est
-déjà suivi, et dans son propre commit de fin de salve.
+| Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
+|---|---|---|
+| exacte, par le moteur | `./build test` échoue | les fichiers Quarto s'assemblent dans chaque langue, les feuilles de style sont valides |
+| signalée, par le moteur | un avertissement, la construction continue | P2 et P5 ; un fichier sans traduction |
+| aucune | un humain ou un agent relit | tout le reste : le jugement, les coupures de page, une traduction en retard, le suivi |
+
+Une construction sans avertissement ne dit donc pas que les règles sont respectées.

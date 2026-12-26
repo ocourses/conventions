@@ -1,198 +1,133 @@
 <!-- LTeX: language=fr-FR -->
 
-# Règles de rédaction — sujets d'examen
+# Sujets d'examen
 
-Prérequis : [`communes.md`](communes.md) et
-[`td.md`](td.md) (un sujet d'examen partage l'essentiel de la mécanique d'un TD :
-`exercise`, `question`, `subquestion`, `correction`).
+Ce qui vaut pour un sujet d'examen et son corrigé. Lire d'abord
+[`communes.md`](communes.md). Les moyens cités sont ceux de
+[`doc-engine`](https://github.com/ocots/doc-engine) ; un cours en LaTeX reste sur la
+version 2, et ce qui lui est propre est dans [`latex.md`](latex.md#sujets-dexamen).
 
-### Deux façons d'écrire un sujet
+**Le lecteur** est d'abord un étudiant en temps limité, sans son cours : tout ce qu'il lui
+faut est sur le sujet. Plus tard, un autre étudiant révise avec le corrigé. Entre les deux,
+les correcteurs s'en servent pour noter de la même façon.
 
-| | **En LaTeX** | **Avec le cours, en Quarto** |
-|---|---|---|
-| Exemple | `mesure-integration` | `demo-course` |
-| Pour | un cours écrit en LaTeX | un cours fait avec [`doc-engine`](https://github.com/ocots/doc-engine) |
-| Source | `contenu.tex`, avec `sujet.tex` et `correction.tex` | un fichier, `content/exams/AAAA-AAAA/sessionN.qmd`, déclaré par `[[exam]]` dans `content/structure.toml` |
-| On obtient | un sujet et un corrigé en PDF | les mêmes PDF, et une page du site |
-| Publier | une entrée dans `publication.toml` | `status` et `solutions` dans `content/structure.toml` |
-
-Les PDF des deux ont la même classe, `ocots-exam`. Les règles sont les mêmes ;
-quand l'une se tient autrement, elle le dit sous **LaTeX** et **Quarto**. Les
-moyens cités pour Quarto sont ceux de `doc-engine` v0.7.0.
-
-> **État.** `EX1`–`EX7` sont éprouvées sur le corpus (14 sujets de
-> `mesure-integration`, 2019–2025). `EX5` reste sans prise mécanique — un
-> jugement de relecture, comme TD2/TD4 avant révision. Les passages **Quarto**
-> viennent d'un seul examen, celui de `demo-course`, et restent à relire avec
-> l'auteur.
-
-Identifiants : `EX1`, `EX2`, … (voir [`README.md`](README.md#citer-une-règle--épingler-la-version)).
+C'est un guide. Un passage qui s'écarte d'une règle pour une bonne raison reste tel quel,
+et la raison est écrite à côté, dans la source.
 
 ---
 
-## EX1 — L'énoncé est autonome
+## Le sujet
 
-Un sujet se lit et se traite **sans le polycopié sous les yeux**, sauf si les
-documents sont explicitement autorisés (et alors le sujet le dit).
+### EX1 — L'énoncé est autonome
 
-Conséquence pratique : un résultat du cours mobilisé par le sujet est soit
-**rappelé dans l'énoncé**, soit **nommé sans ambiguïté** (« le théorème de
-convergence dominée »). **Pas de `\ref{…}` vers le polycopié** dans un sujet :
-c'est un autre document, le renvoi ne résout donc pas — et
-[C5](communes.md#c5--labels-et-renvois) exige zéro référence non résolue.
+Le sujet se traite sans le cours, sauf si les documents sont autorisés. Un résultat du cours
+dont on a besoin est rappelé dans l'énoncé, ou nommé sans ambiguïté (« le théorème de
+convergence dominée »). Le sujet ne renvoie pas au cours ; le corrigé, lu après l'épreuve,
+le peut.
 
-En **Quarto**, le renvoi se résoudrait : c'est donc le moteur qui le refuse, dans
-le sujet. Le corrigé, lui, peut renvoyer au cours : il se lit après l'épreuve.
+### EX2 — Conditions annoncées en tête
 
-C'est la différence avec un TD, qui lui **cite** le cours
-([TD5](td.md#td5--citer-le-résultat-du-cours-mobilisé-pas-le-redémontrer)) : en TD le polycopié est
-à portée de main, à l'examen non.
+La durée, les documents et la calculatrice sont annoncés avant le premier exercice. Vient
+ensuite ce que l'étudiant doit savoir pour s'organiser : quelles parties sont indépendantes,
+s'il faut justifier les réponses, ce qui se rend à part (une copie par partie, une feuille
+à compléter).
 
-### Le corpus
+> « Les trois exercices sont indépendants. Toute réponse doit être justifiée. »
 
-Clean sur les 14 sujets : chaque `\ref{…}` pointe vers une partie ou un
-exercice **du sujet lui-même** (`partie:martial`, `exo:olivier1`…), jamais
-vers le poly.
+### EX3 — Barème par les clés, pas à la main
 
-## EX2 — Conditions annoncées en tête
+Les points de chaque exercice sont donnés dans la source, à côté de son identifiant, et non
+dans le texte. Le total est calculé ; la relecture vérifie que c'est celui que l'on voulait.
+Rien n'oblige à noter sur 20.
 
-L'identité du document (titre, année, session, promotion) est dans l'en-tête.
-Les consignes viennent ensuite, dans un ordre fixe :
+### EX4 — Parties indépendantes, et le dire
 
-- **durée** ;
-- **documents et calculatrice** autorisés ou non ;
-- une remarque libre : barème indicatif ou ferme, indépendance des parties s'il y
-  en a (règle [EX4](#ex4--parties-indépendantes-et-le-dire)).
+Une question ratée ne bloque pas la suite. Les exercices ou les parties sont indépendants
+autant que possible, et le sujet le dit. Quand une question se sert d'une réponse
+précédente, l'énoncé donne cette réponse, ou la fait admettre.
 
-**LaTeX** : `\duree`, `\documents`, `\calculatrice` et `\examnote`, dans le
-préambule. Un champ oublié n'est pas signalé : il manque dans le sujet, à voir en
-relecture.
+> Avant : « Étudier la monotonie de $(u_n)$. En déduire, avec la question 1, que la suite
+> converge. »
+>
+> Après : « Montrer que $(u_n)$ est décroissante. En déduire, avec la question 1, que la
+> suite converge. »
+> L'étudiant qui n'a pas su montrer la décroissance peut s'en servir quand même.
 
-**Quarto** : `::: {.instructions duration="1 h 30" documents="aucun" calculator="interdite"}`,
-dont le texte est la remarque libre. Les trois champs sont obligatoires : sans l'un
-d'eux, le document n'est pas construit.
+### EX5 — Calibrage
 
-### Le corpus
+Le sujet se termine dans la durée annoncée. Pour le savoir, on le refait en entier, à la
+main, sur l'énoncé définitif : cela vérifie aussi les valeurs. Des questions accessibles
+viennent tôt, avant un problème long.
 
-Sur les 14 sujets de `mesure-integration` (2019–2025), la **durée manque dans
-5** — les plus anciens (2019-2020 ×2, 2020-2021 ×3). Devenue systématique
-depuis 2021, mais rien ne la rend obligatoire : un sujet qui l'omet compile
-sans se plaindre. Documents et calculatrice, eux, sont présents dans les
-**14** sujets.
+Les exercices sont propres à l'examen, différents de ceux du cours. Une reprise d'un TD ou
+d'un ancien sujet est une décision pédagogique : elle se signale à la relecture, d'autant
+plus que les anciens sujets sont accessibles.
 
-Ces sujets écrivent leurs consignes à la main, dans un `itemize`. Les champs de la
-classe sont venus depuis
-([chantier 4](template.md#chantier-4--champs-dexamen-et-barème-calculé)) ; un sujet
-ancien compile toujours.
+### EX7 — Notations identiques au cours
 
-## EX3 — Barème par les clés, pas à la main
+Un symbole garde le sens qu'il a dans le cours
+([C2](communes.md#c2--cohérence-terminologique-et-notationnelle)). Pendant l'épreuve,
+l'étudiant ne peut pas vérifier : un symbole qui change de sens est une faute du sujet. Une
+notation que le cours n'emploie pas est définie dans l'énoncé.
 
-Les points se donnent en clé de l'exercice, et s'affichent après son numéro. Ne pas
-les écrire dans le texte de l'énoncé : ils se désynchronisent à la première
-retouche.
+## Le corrigé
 
-Le total doit tomber juste — **sur quoi que ce soit**, 20 n'a rien d'obligatoire.
-Il se calcule, il ne se recopie pas ; la relecture vérifie qu'il est celui qu'on
-voulait.
+### EX6 — Corrigé et barème détaillé
 
-**LaTeX** : `\begin{exercise}[points=4]`.
+Chaque question a son corrigé, rédigé selon
+[TD10](td.md#td10--un-corrigé-est-rédigé-comme-on-attend-que-létudiant-rédige) : c'est la
+copie que l'on aimerait lire. Il n'emploie que ce que l'étudiant connaît le jour de
+l'épreuve.
 
-**Quarto** : `::: {#exo:… points="4"}`, un nombre entier. Tous les exercices du sujet
-ont des points, ou aucun.
+Les points sont répartis entre les questions, pour que deux correcteurs notent de la même
+façon. Dans une question qui en vaut plusieurs, les étapes nommées du corrigé montrent ce
+qui est attendu.
 
-### Le corpus
+> Avant : « On a $u_{n+1} - u_n = \frac{2 - u_n^2}{2 u_n} \le 0$, puisque
+> $u_n \ge \sqrt{2}$. »
+>
+> Après : « Soit $n \in \mathbb{N}$. On a
+> $u_{n+1} - u_n = \frac{2 - u_n^2}{2 u_n}$. D'après la question 1, $u_n \ge \sqrt{2} > 0$,
+> donc $u_n^2 \ge 2$ : le numérateur est négatif ou nul, et le dénominateur strictement
+> positif. Ainsi $u_{n+1} \le u_n$ pour tout $n$ : la suite est décroissante. »
 
-`points=` : **24 emplois** au total sur les 14 sujets, mais adopté puis
-abandonné d'une session à l'autre, par le même auteur — 100 % en 2020-2021,
-0 % en 2021-2022, 100 % puis 0 % en 2022-2023 et 2023-2024. Quand `points=`
-est absent, le barème reste écrit **en prose libre** dans `instructions`
-(« barème prévisionnel : 8 points ») — sans lien avec les exercices, et sans
-rien qui empêche les deux de diverger.
+---
 
-## EX4 — Parties indépendantes, et le dire
+## Dans la source
 
-Une question ratée ne doit pas bloquer tout le sujet. Structurer en parties
-(`docpart` en LaTeX, un titre de section en Quarto) et **annoncer explicitement**
-l'indépendance quand elle existe (« Les trois parties sont indépendantes. »).
+L'examen s'écrit dans son propre fichier, `content/exams/AAAA-AAAA/sessionN.qmd`, jamais
+dans un chapitre : les exercices y seraient visibles avant l'épreuve.
 
-À l'intérieur d'une partie, une question qui dépend d'un résultat non obtenu se
-formule pour rester traitable (« On admet désormais que… »).
+```markdown
+::: {.instructions duration="1 h 30" documents="aucun" calculator="interdite"}
+Les trois exercices sont indépendants. Toute réponse doit être justifiée.
+:::
 
-### Le corpus
+::: {#exo:exam-recurrence points="8"}
+L'énoncé.
 
-`docpart` : 13/14 sujets structurés, seul `exam2019_session2.tex` (le plus
-ancien) reste plat. Indépendance annoncée dans 10/14 ; les 4 absences
-(`exam2019.tex`, `exam2019_session2.tex`, `exam2021_1bis.tex`,
-`exam2021_2.tex`) suivent le même schéma de maturation que la durée
-([EX2](#ex2--conditions-annoncées-en-tête)) — concentrées dans les débuts.
+1. La première question.
 
-## EX5 — Calibrage
+   :::: {.answer points="3"}
+   Son corrigé.
+   ::::
+:::
+```
 
-Le sujet est calibré pour la durée annoncée. Les repères pratiques du cours
-(nombre de questions, longueur des calculs, proportion cours / application) se
-consignent dans le dépôt de cours — ils dépendent de la promotion.
+Les points d'un exercice sont un nombre entier ; ceux d'une question peuvent être décimaux.
 
-**Les exercices d'un examen sont les siens**, différents de ceux du polycopié. En
-Quarto, ils s'écrivent donc dans le fichier de l'examen, alors qu'un exercice de TD
-vient du poly : placés dans un chapitre, ils seraient visibles avant l'épreuve.
+**Rien n'est publié par défaut.** L'examen est déclaré dans `content/structure.toml` :
+`status = "published"` publie le sujet, une fois l'épreuve passée, et
+`solutions = "published"` y ajoute le corrigé. C'est l'auteur qui le décide.
 
-Un exercice repris d'un TD ou d'une annale se **signale en relecture** : c'est
-une décision pédagogique, pas un détail.
+---
 
-> **Sans prise mécanique.** Ni label partagé ni contenu dupliqué détecté entre
-> `exams/` et `td/` sur `mesure-integration` — mais une reprise ne se voit pas
-> forcément à un label commun. Reste un jugement de relecture, comme
-> [TD2](td.md#td2--un-énoncé-se-colle-tel-quel-du-td-au-polycopié).
+## Ce qui est vérifié
 
-## EX6 — Corrigé et barème détaillé
+| Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
+|---|---|---|
+| exacte, par le moteur | la construction s'arrête sinon | EX1 : aucun renvoi au cours dans le sujet. EX2 : la durée, les documents et la calculatrice sont donnés. EX3 : tous les exercices ont des points, ou aucun. EX6 : quand les corrigés d'un exercice portent des points, tous en portent, et leur somme est celle de l'exercice |
+| exacte, par la publication | elle s'arrête sinon | aucune trace d'un examen non publié : fichier, lien, résultat de recherche |
+| aucune | un humain ou un agent lit le texte | tout le reste : un résultat du cours utilisé sans être rappelé, EX4, EX5, EX7, la rédaction du corrigé |
 
-Même mécanique qu'en TD (règles [TD6](td.md#td6--corrigés--synthétiques-pour-les-intervenants)
-à [TD8](td.md#td8--un-corrigé-au-fil-des-questions)) : une seule source donne le
-sujet et le corrigé, et chaque correction suit la question qu'elle corrige.
-
-**LaTeX** : le contenu commun vit dans `contenu.tex` ; le sujet compile avec
-`solutions=none` et la version corrigée avec `solutions=inline`. Chaque
-environnement `correction` est dans l'`exercise`, après sa question.
-
-**Quarto** : `:::: {.answer points="1.5"}` après chaque question. Le moteur vérifie
-que les réponses totalisent les points de l'exercice.
-
-Spécifique à l'examen : le corrigé porte la **répartition des points à
-l'intérieur de l'exercice**, au niveau des questions — c'est ce qui rend la
-correction reproductible entre correcteurs.
-
-**Le sujet et le corrigé se publient séparément, et rien n'est publié par défaut.**
-En Quarto, `status = "published"` publie le sujet après l'épreuve, et
-`solutions = "published"` y ajoute le corrigé. La publication s'arrête si elle
-trouve la trace d'un examen non publié : un fichier, un lien, un résultat de
-recherche.
-
-### Le corpus
-
-Les 14 sujets de `mesure-integration` suivent cette structure. Leurs 59
-exercices contiennent 153 environnements `correction` et aucun `\solution` : le
-sujet les masque, tandis que la version corrigée les compose au fil des
-questions.
-
-## EX7 — Notations identiques au cours
-
-Règle [C2](communes.md#c2--cohérence-terminologique-et-notationnelle), appliquée
-avec sévérité : un symbole qui change de sens entre le cours et l'examen est une
-faute de sujet, pas une variante.
-
-### Le corpus
-
-Le même macro-diff qu'en [TD1](td.md#td1--le-polycopié-fait-référence),
-appliqué à `exams/` vs `poly/` :
-
-- **`\defeqq`** — redéfinie localement dans **quatre** sujets distincts (2021,
-  2022-s2, 2023-s1, 2023-s2), chacun avec son propre
-  `\newcommand{\defeqq}{\overset{\mathrm{def}}{=}}`. Le jumeau exact du `\eqdef`
-  trouvé en TD1 — même geste, nom différent, même divergence avec `\coloneqq`
-  du poly (171 emplois).
-- **`\Acal`** — tribu générique dans `exam2019.tex` et `exam2021_2.tex`
-  (« La famille $\Acal = \ldots$ »), quand le poly nomme sa tribu générique
-  `\AT` dans ses 280 emplois. Deux noms pour le même rôle structurel.
-
-Deux occurrences indépendantes du même geste (réinventer « défini comme »)
-suggèrent un manque réel de visibilité de `\coloneqq`, pas un accident isolé.
+Le moteur ne voit pas une question sans corrigé, ni un exercice repris du cours.

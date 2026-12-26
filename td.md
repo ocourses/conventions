@@ -1,216 +1,118 @@
 <!-- LTeX: language=fr-FR -->
 
-# Règles de rédaction — TD et corrigés
+# TD et corrigés
 
-Classe `ocots-td`. Prérequis : [`communes.md`](communes.md).
+Ce qui change pour une feuille de TD et pour les corrigés de ses exercices. Lire d'abord
+[`communes.md`](communes.md). Les moyens cités sont ceux de
+[`doc-engine`](https://github.com/ocots/doc-engine) ; un cours en LaTeX reste sur la
+version 2, et ce qui lui est propre est dans [`latex.md`](latex.md).
 
-Identifiants : `TD1`, `TD2`, … (voir [`README.md`](README.md#citer-une-règle--épingler-la-version)).
+**Le lecteur** est un étudiant. Il a la feuille pendant la séance, puis il revient seul
+aux exercices et à leurs corrigés, avant l'examen. L'enseignant qui anime la séance lit la
+même feuille ; il lui faut surtout retrouver vite la démarche et le résultat.
+
+C'est un guide. Un passage qui s'écarte d'une règle pour une bonne raison reste tel quel,
+et la raison est écrite à côté, dans la source.
 
 ---
 
-## TD1 — Le polycopié fait référence
+## La feuille
 
-Un TD **mobilise** le cours, il ne le refait pas. Notations, vocabulaire et
-énoncés de résultats sont **identiques à ceux du polycopié** (règle
-[C2](communes.md#c2--cohérence-terminologique-et-notationnelle)). Si l'exercice
-attend une méthode vue en cours (exponentielle de matrice plutôt que
-diagonalisation, Routh plutôt que valeurs propres…), c'est **celle du cours**
-qu'on suit.
+### TD1 — Le cours fait référence
 
-Une divergence énoncé / cours (notation, hypothèse) se **signale** en relecture,
-elle ne se corrige pas en silence.
+Un TD fait travailler le cours : il en suit les notations, le vocabulaire et les méthodes.
+Si le cours résout par l'exponentielle de matrice, le corrigé aussi ; une autre méthode
+peut venir ensuite, en remarque. Une divergence entre un énoncé et le cours se signale à
+l'auteur, elle ne se corrige pas en silence.
 
-### Le signal : un macro-diff entre `td/` et `poly/`
+L'exercice est écrit une seule fois, dans un chapitre du cours, et le TD l'inclut :
 
-Une macro utilisée dans les TD mais jamais dans le poly est un candidat direct :
-
-```bash
-comm -23 <(grep -rhoE '\\[A-Za-z]{2,}' --include='*.tex' td | sort -u) \
-         <(grep -rhoE '\\[A-Za-z]{2,}' --include='*.tex' poly | sort -u)
+```markdown
+::: {exercise="exo:racine"}
+:::
 ```
 
-Sur `mesure-integration`, ce diff ne remonte plus de macro mathématique locale
-au 1er octobre 2026 : `\shorttitle`, `\numero`, `\discipline` et `\promotion`
-sont des métadonnées propres aux wrappers des TD ; `\iff` et `\searrow` sont
-des commandes LaTeX standard. Les anciens écarts `\eqdef` / `\coloneqq` et
-`\norme` / `\norm` ont été résorbés lors de l'harmonisation des TD.
+### TD12 — Dire ce que la séance fait travailler, et tenir dans l'horaire
 
-## TD2 — Un énoncé se colle tel quel du TD au polycopié
+La feuille s'ouvre sur quelques lignes d'objectifs : les résultats utilisés et ce que l'on
+apprend à en faire. Elle contient ce qui se traite pendant la séance, soit quatre ou cinq
+exercices pour 1 h 45, avec des calculs faisables à la main. Le reste va à la fin, dans
+« Pour aller plus loin » : des exercices du cours, dans l'ordre où les regarder, avec ce
+que chacun apporte.
 
-C'est la promesse du template : `exercise`, `question`, `subquestion` sont les
-mêmes environnements des deux côtés. **Ne pas réécrire un énoncé pour le
-déplacer** — un exercice de TD promu en exercice de poly (ou l'inverse) se copie
-sans retouche.
+> Avant : « Ce TD porte sur les suites. »
+>
+> Après : « Le but de ce TD est de montrer qu'une suite converge en revenant à la
+> définition, de montrer qu'une suite diverge, puis d'utiliser le théorème de la limite
+> monotone pour une suite définie par récurrence. »
 
-> **Sans prise dans le corpus.** `mesure-integration` ne partage aujourd'hui
-> aucun exercice entre `td/` et `poly/` — pas de label commun, pas d'`\input`
-> croisé. La règle reste un garde-fou correct pour le jour où un exercice migre
-> d'un support à l'autre ; rien à mesurer pour l'instant.
+### TD4 — Un objectif par exercice, une mise en jambe, des thèmes équilibrés
 
-## TD3 — Questions : les environnements, pas la numérotation manuelle
+Chaque exercice fait travailler une notion ou une méthode que l'on peut nommer ; sinon, il
+est à découper ou à retirer. Le premier est accessible à tous. Ensuite, la difficulté n'a
+pas à monter régulièrement : mieux vaut alterner les thèmes, pour que la séance les
+aborde tous, qu'épuiser le plus facile.
 
-- `question` pour 1., 2., … · `subquestion` pour 2.1., 2.2., …
-- **Jamais** de « 1) 2) 3) » saisis à la main, ni d'`enumerate` détourné pour
-  numéroter des questions (règle [C6](communes.md#c6--listes-et-énumérations)).
-- `\begin{exercise}` **n'accepte pas de titre libre**, seulement des clés :
-  `label`, `points`, `nosolution`. Une citation de source
-  (« d'après Sontag, ex. 1.4 ») se met en **texte d'intro** de l'exercice, on ne
-  la perd pas.
-- Un exercice sans texte d'intro : `\exercisenotext` en première ligne.
+Dans un exercice, en revanche, les questions s'enchaînent : chacune prépare une suivante.
+Une question dont rien ne se sert ensuite est à déplacer, ou à justifier.
 
-> **`exercise` est déjà la forme cible.** C'est le seul environnement du template
-> qui prenne une liste clé-valeur et pose son label **tel quel**, sans préfixe
-> ajouté — exactement ce que demande [C5](communes.md#c5--labels-et-renvois), et
-> ce vers quoi le [chantier 1](template.md#chantier-1--signature-des-environnements-et-labels)
-> veut amener tous les autres. Écrire `label=ex:matrices` puis citer
-> `\ref{ex:matrices}` fonctionne donc **dès aujourd'hui**.
+## Le corrigé
 
-## TD4 — Progression
+L'étudiant s'en sert comme modèle : ce qu'il y lit est ce qu'il écrira à l'examen.
 
-**Chaque exercice a un objectif identifiable** (une notion, une méthode). Un
-exercice qui n'en a pas est un exercice à découper ou à retirer.
+### TD10 — Un corrigé est rédigé comme on attend que l'étudiant rédige
 
-Le TD **s'ouvre sur quelque chose d'accessible** — une mise en jambe. Au-delà,
-la progression n'est **pas un axe unique** facile → difficile : un TD qui
-couvre plusieurs thèmes (tribu, application mesurable, mesure…) **équilibre
-les thèmes**, plutôt que de grimper une seule pente. Alterner un exercice
-simple sur un thème et un exercice plus dense sur le suivant est légitime,
-et c'est souvent ce qui produit la meilleure séance — voir tous les thèmes
-du chapitre plutôt qu'épuiser le plus facile avant d'attaquer le reste.
+Il est propre et rigoureux, avec des phrases complètes, et aussi long qu'il le faut :
 
-`mesure-integration/td1` le fait déjà, sans que la règle ait été écrite :
-ex. 1–2 (applications mesurables), 3–4 (mesures), 5–6 (retour aux ensembles et
-applications), 7 (retour à la tribu de Borel) — les thèmes alternent, la
-difficulté ne grimpe pas en ligne droite.
+- **la démarche se voit** : un corrigé en plusieurs temps nomme ses étapes (« *Croissance.* »,
+  « *Convergence.* », « *Limite.* ») ;
+- **les hypothèses d'un théorème sont vérifiées** avant de l'appliquer, même quand c'est
+  court : c'est ce que l'étudiant oublie ;
+- **le résultat se voit** : la dernière phrase répond à la question posée, avec la valeur
+  finale s'il y en a une.
 
-À l'intérieur d'un exercice, en revanche, la chaîne reste stricte : les
-questions **s'enchaînent**, une question prépare la suivante. Une question
-isolée qui ne sert à rien de ce qui suit se signale — c'est un axe différent
-de celui du TD entier, à l'échelle d'un seul exercice.
+Il n'est pas un second cours : il ne recopie pas l'énoncé et ne raconte pas ce que
+l'exercice ne demande pas. Un contre-exemple ou une autre méthode qui éclaire le résultat
+vient après, en une ou deux phrases.
 
-## TD5 — Citer le résultat du cours mobilisé, pas le redémontrer
+> Avant : « La suite est croissante majorée, donc $\ell = \sqrt{2 + \ell}$ et $\ell = 2$. »
+>
+> Après : « *Convergence.* La suite est croissante, et majorée par $2$ d'après la
+> question 1 : elle converge vers un réel $\ell$. Comme $0 \le u_n \le 2$ pour tout $n$,
+> on a $0 \le \ell \le 2$. *Limite.* La fonction $x \mapsto \sqrt{2 + x}$ est continue en
+> $\ell$, donc… »
 
-**La base, c'est le `\ref`**, pas le nom : « D'après la
-Proposition~\ref{prop:xxx} » suffit, même quand le résultat n'a pas de titre.
-Si le résultat cité n'a pas encore de label, [P9](poly.md#p9--ne-pas-re-dériver-un-cas-particulier-dun-résultat-déjà-écrit)
-et [P12](poly.md#p12--labels-ref-ables-uniquement-si-le-résultat-est-cité) le
-disent déjà : on **ajoute** le label au poly, on ne réécrit rien.
+### TD5 — Citer le résultat du cours, ne pas le redémontrer
 
-**Le nom est un bonus, pas une obligation à fabriquer.** Quand le résultat a
-un nom reconnu — « critère de Kalman », « théorème de convergence dominée »,
-« théorème de Cauchy-Lipschitz » — l'utiliser rend le corrigé plus lisible que
-« Théorème 4.4.6 ». Mais la **majorité** des résultats d'un poly n'ont pas de
-nom (ce sont des étapes techniques, pas des résultats fondateurs) : ne pas en
-inventer un. **Ne pas ajouter de titre à une boîte du poly dans le seul but de
-pouvoir la nommer en TD** — un `\ref` sans nom reste conforme à la règle.
+Le corrigé renvoie au résultat (`@thm:monotone`) et montre qu'il s'applique. Le renvoi
+suffit, même si le résultat n'a pas de nom : ne pas lui en inventer un pour l'occasion.
+Quand il en a un que tout le monde emploie (« convergence dominée »), l'écrire aide à lire.
 
-### Le corpus
+### TD11 — La version courte garde la démarche, les étapes-clés et le résultat
 
-```bash
-grep -rc '\ref{' --include='contenu.tex' td/ | awk -F: '{s+=$2} END{print s}'
-```
+Un corrigé peut avoir une version courte, comme une démonstration. Elle sert à celui qui
+sait déjà faire et veut retrouver le chemin : l'enseignant en séance, l'étudiant qui
+vérifie. Elle suit la même méthode que la version complète, dans le même ordre, et
+n'ajoute rien. Un corrigé qui tient déjà en deux ou trois lignes n'en a pas besoin.
 
-`mesure-integration` compte cinq `\ref` dans ses `tdN/contenu.tex`, tous vers
-une question ou un exercice du même TD. Les résultats du poly restent cités par
-leur nom et leur numéro en clair — par exemple le théorème de convergence
-monotone dans `td/td2/contenu.tex` et `td/td3/contenu.tex` — plutôt que par un
-renvoi. La règle n'est donc pas encore suivie pour ces citations du cours.
+| Support | Corrigé |
+|---|---|
+| cours en PDF | complet |
+| site | les deux, au choix du lecteur |
+| TD en PDF, avec corrigés | court, ou complet s'il n'y a qu'une version |
 
-## TD6 — Corrigés : synthétiques, pour les intervenants
+> **Pas encore possible.** Le moteur refuse aujourd'hui deux versions dans un exercice
+> corrigé. D'ici là, on n'écrit que la version complète, et elle paraît partout.
 
-Le public d'un corrigé de TD, ce sont **les intervenants**, pas les étudiants.
-Donc : la démarche, les étapes-clés, le résultat. **Pas un cours.**
+---
 
-- Une question = quelques lignes : méthode + résultat.
-- Calcul long → étapes-clés seulement, résultat mis en évidence.
-- Résultats numériques ou matriciels : **valeur finale explicite**.
-- Notations **identiques à l'énoncé** (mêmes symboles, mêmes noms).
-- Ton direct — on s'adresse à un collègue. Ne pas recopier l'énoncé.
+## Ce qui est vérifié
 
-### Le corpus
+| Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
+|---|---|---|
+| exacte, par le moteur | la construction s'arrête sinon | TD1, seulement ceci : l'exercice d'un TD vient d'un chapitre du cours |
+| aucune | un humain ou un agent lit le texte | tout le reste : TD1 pour les notations et les méthodes, TD4, TD5, TD10, TD11, TD12 |
 
-Les 39 corrections de `mesure-integration` respectent désormais ce calibrage :
-aucune ne dépasse 25 lignes dans les `tdN/contenu.tex`; la plus longue occupe
-23 lignes dans `td/td3/contenu.tex`. La longueur reste un signal, pas un
-verdict : un calcul long réduit à ses étapes-clés peut être conforme à TD6.
-
-## TD7 — Une source, deux versions
-
-Chaque TD sépare le contenu commun de ses deux wrappers de compilation :
-
-```text
-tdN/contenu.tex
-tdN/sujet.tex       — solutions=none
-tdN/correction.tex  — solutions=inline
-```
-
-`contenu.tex` porte les énoncés et leurs corrigés. Les deux wrappers partagent
-le même préambule, au titre et à l'option `solutions=` près, puis chargent ce
-contenu par `\input{contenu}`. Il n'y a donc ni copie de l'énoncé, ni fichier
-`sol_tdN.tex`, ni préambule à basculer à la main avant chaque compilation.
-
-Dans un TD, un corrigé s'écrit avec l'environnement `correction` : il disparaît
-en `solutions=none` et paraît en `solutions=inline`. La commande `\solution`,
-qui sépare le haut et le bas d'un `exercise` et permet notamment le report avec
-`solutions=end`, reste le mécanisme des exercices du polycopié.
-
-### Le corpus
-
-```bash
-echo "exercises : $(grep -rc 'begin{exercise}' --include='contenu.tex' td/ | awk -F: '{s+=$2}END{print s}')"
-echo "solution : $(grep -rc '\\solution' --include='contenu.tex' td/ | awk -F: '{s+=$2}END{print s}')"
-echo "correction : $(grep -rc 'begin{correction}' --include='contenu.tex' td/ | awk -F: '{s+=$2}END{print s}')"
-```
-
-Au 1er octobre 2026 :
-
-| Cours | Exercices | `\solution` | `\begin{correction}` |
-|---|---:|---:|---:|
-| `automatique` | 8 | 0 | 39 |
-| `mesure-integration` | 21 | 0 | 39 |
-
-Les deux cours de référence suivent donc la même architecture et la même
-commande de filtrage.
-
-## TD8 — Un corrigé au fil des questions
-
-Chaque `correction` suit **immédiatement** la `question` ou `subquestion`
-qu'elle corrige, à l'intérieur de l'`exercise`. Elle est un environnement frère
-de la question, pas un environnement imbriqué dedans :
-
-```latex
-\begin{question}
-    Montrer que la suite converge.
-\end{question}
-\begin{correction}
-    Appliquer le théorème de convergence dominée.
-\end{correction}
-```
-
-Si une même démarche corrige plusieurs questions consécutives, la correction
-suit la dernière question concernée et l'annonce explicitement. Un exercice
-sans `question` place sa correction directement après son énoncé, toujours
-avant `\end{exercise}`.
-
-Cette proximité conserve l'association entre l'énoncé et sa correction sans
-rouvrir `question`, sans recopier les numéros dans une liste `description` et
-sans employer `\newquestion`. Un renvoi utile à une autre question se fait
-normalement par `\label` / `\ref`.
-
-## TD9 — Flottants dans un exercice
-
-`\begin{figure}` ou `\begin{table}` **dans** un `exercise` ou une `question`
-donne `! LaTeX Error: Float(s) lost.` (vérifié par compilation, y compris pour
-une figure dans un `question` imbriqué dans un `exercise` — c'est la boîte
-`exercise` qui décide, pas la présence du `question`). Sortir le flottant de la
-boîte, ou le passer en non-flottant :
-
-```latex
-\begin{center}…\captionof{figure}{…}\end{center}
-```
-
-Puis vérifier que le `\label` / `\ref` qui le vise pointe toujours (règle
-[C5](communes.md#c5--labels-et-renvois)). Même contrainte dans le polycopié,
-[P13](poly.md#p13--figures), qui donne la liste complète des environnements
-concernés — tout ce qui porte une décoration `tcolorbox`, `example` et `lemma`
-exceptés.
+Le moteur fait aussi ce qui demandait des règles dans la version 2 : il numérote les
+questions, tire l'énoncé et le corrigé de la même source, et place chaque corrigé après sa
+question dans le TD.
