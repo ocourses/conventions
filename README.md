@@ -8,7 +8,8 @@ dit ce qu'on cherche pour le lecteur, et l'auteur garde le dernier mot.
 
 La **version 3** est écrite pour les cours en Quarto : une seule source donne le site, les
 PDF, les transparents et les notebooks. Un cours en LaTeX reste sur la
-[version 2](https://github.com/ocourses/conventions/tree/v2.17.0).
+[version 2](https://github.com/ocourses/conventions/tree/v2), qui ne reçoit plus que des
+corrections, sur la branche `v2`.
 
 Les conventions disent quoi écrire. Le reste est ailleurs :
 
@@ -232,8 +233,7 @@ Dans la branche de la version 3 :
 | `communes.md` | réécrite pour la version 3, jugée avec l'auteur sur un essai |
 | `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
-| `methode.md`, `poly.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
-| `slides.md` | réécrite pour la version 3, éprouvée sur un essai, à relire par l'auteur |
+| `methode.md`, `poly.md`, `slides.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
 | `template.md` | historique du template LaTeX |
 
 ---
