@@ -21,8 +21,8 @@ published in this repository, and a typesetting template, published next to it.
 - **The template** ([`ocots/latex-template`](https://github.com/ocots/latex-template))
   says how all this is typeset: commands, environments, rendering.
 
-The main thread of the conventions, in one sentence: statements never follow one
-another without text around them. Each theorem is introduced by a sentence that
+The main thread of the conventions, in one sentence: avoid statements that follow
+one another without text around them. Each theorem is introduced by a sentence that
 says why it comes, and followed by a sentence that uses what it brings.
 
 Each course **pins a version** of these rules: its own page "How this course is
@@ -34,10 +34,11 @@ necessarily the latest.
 The course is proofread in passes, following a method written in
 [`methode.md`](methode.md). In short:
 
-- a pass is **either about form or about substance**, never both at once: the
-  mathematical substance is never changed without explicit human validation;
-- the work moves forward in small, coherent **batches**, each one checked and
-  proofread before it is recorded;
+- a pass is **either about form or about substance**, never both at once: a
+  pass about form leaves the mathematical substance alone; a change of substance is
+  submitted to the author, sometimes after it has gone in;
+- the work moves forward in small, coherent **batches**, each one checked, and
+  proofread by the agent, before it is recorded;
 - a few rules are **checked by the tool that builds the course**; the others,
   often the most important, are checked by eye: the tool certifies nothing;
 - each pass leaves a **trace**: what had been decided, what has changed, what

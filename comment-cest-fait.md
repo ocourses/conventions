@@ -22,7 +22,7 @@ publiées dans ce dépôt, et un gabarit de composition, publié à côté.
 - **Le template** ([`ocots/latex-template`](https://github.com/ocots/latex-template))
   dit comment tout cela se compose : commandes, environnements, rendu.
 
-Le fil conducteur des conventions, en une phrase : on n'enchaîne jamais des
+Le fil conducteur des conventions, en une phrase : on évite d'enchaîner des
 énoncés sans texte autour — chaque théorème est amené par une phrase qui dit
 pourquoi il arrive, et suivi d'une phrase qui exploite ce qu'il apporte.
 
@@ -35,10 +35,11 @@ ce cours est fait » indique laquelle, et c'est celle-ci qui fait foi pour lui
 Le cours est relu par passes, selon une méthode écrite dans
 [`methode.md`](methode.md). En résumé :
 
-- une passe est **soit de forme, soit de fond**, jamais les deux mélangées —
-  le fond mathématique n'est jamais modifié sans validation humaine explicite ;
-- le travail avance par **salves** petites et cohérentes, chacune vérifiée et
-  relue avant d'être enregistrée ;
+- une passe est **soit de forme, soit de fond**, jamais les deux mélangées :
+  une passe de forme ne touche pas au fond mathématique ; un changement de fond
+  est soumis à l'auteur, parfois après son intégration ;
+- le travail avance par **salves** petites et cohérentes, chacune vérifiée, et
+  relue par l'agent, avant d'être enregistrée ;
 - quelques règles sont **vérifiées par l'outil qui construit le cours** ; les
   autres, souvent les plus importantes, se relisent à l'œil : l'outil ne certifie
   rien ;
