@@ -1,415 +1,245 @@
 <!-- LTeX: language=fr-FR -->
 
-# Règles de rédaction — transparents
+# Transparents
 
-Support `beamer` + `\usepackage{ocots}` (le support est déduit de la classe).
-Prérequis : [`communes.md`](communes.md).
+Ce qui change pour les transparents d'un chapitre : ce qu'on choisit de montrer, ce qui vient du
+poly, ce que porte une diapositive, quand la salle travaille. Lire d'abord
+[`communes.md`](communes.md). Les moyens cités sont ceux de
+[`doc-engine`](https://github.com/ocots/doc-engine) ; un cours en LaTeX reste sur la version 2,
+et ce qui lui est propre est dans [`latex.md`](latex.md#transparents).
 
-> **État.** `SL1`–`SL11` sont toutes relues avec l'auteur et éprouvées sur
-> `mesure-integration`. `SL12`–`SL16`, et les variantes de `SL2`, `SL5` et
-> `SL10`, sont **proposées** : elles viennent du guide des transparents de
-> `controle-optimal`, où elles sont appliquées, et restent à relire avec
-> l'auteur.
+**Le lecteur** est un étudiant en séance. Il écoute l'enseignant et regarde l'écran en même
+temps ; il ne peut pas revenir en arrière. Pour revoir le cours, il a le poly.
 
-### Deux façons de faire des transparents
+C'est un guide. Un passage qui s'écarte d'une règle pour une bonne raison reste tel quel, et la
+raison est écrite à côté, dans la source.
 
-Un cours choisit l'une des deux, une fois pour toutes, et le dit dans son guide :
-
-| | **Les transparents reprennent le poly** | **Les transparents choisissent** |
-|---|---|---|
-| Exemple | `mesure-integration` | `controle-optimal` |
-| Contenu | tous les résultats, dans l'ordre du poly | ce qui porte le discours ([SL12](#sl12--un-discours-pas-un-déroulé)) |
-| Numérotation | celle du poly ([SL2](#sl2--viser-une-numérotation-identique-au-polycopié)) | boîtes non numérotées, titrées, ou numéro du poly s'il est calculé ([SL2](#variante--boîtes-non-numérotées)) |
-| Preuves | complètes, fractionnées s'il le faut ([SL5](#sl5--preuves-en-transparent--un-choix-de-cours-une-seule-bonne-façon)) | courte, idée ou renvoi ([SL5](#variante--courte-idée-ou-renvoi)) |
-| Manipulation | une par section ([SL10](#sl10--un-temps-de-manipulation-par-section)) | au plus deux par chapitre ([SL10](#variante--au-plus-deux-par-chapitre)) |
-
-Les règles sans variante valent pour les deux.
-
-Identifiants : `SL1`, `SL2`, … (voir [`README.md`](README.md#citer-une-règle--épingler-la-version)).
+Les transparents d'un chapitre ont leur propre fichier (`suites.slides.qmd`), qui raconte le
+chapitre et y inclut des blocs du poly. Sans ce fichier, le moteur fait une diapositive par bloc :
+c'est un point de départ, pas un cours.
 
 ---
 
-## SL1 — Le polycopié est la référence, dans un seul sens
+## Le discours
 
-**Tout ce qui est dans les transparents doit se retrouver dans le polycopié.
-L'inverse n'importe pas** — le poly peut être plus riche, les transparents sont
-une sélection.
+### SL12 — Un discours, pas un déroulé
 
-C'est la règle qui structure les passes d'harmonisation : on inventorie ce qui
-est en slide et absent du poly, et on le remonte dans le poly (jamais l'inverse).
-Les notations et le vocabulaire suivent le poly (règle
-[C2](communes.md#c2--cohérence-terminologique-et-notationnelle)).
+Les transparents racontent comment on arrive aux résultats importants. Ils ne montrent ni tous
+les résultats ni tous les exemples : le reste est dans le poly. Pour une notion ou un résultat
+central, l'ordre type est :
 
-### Ce que les transparents ont le droit de retirer
+1. un exemple traité à la main, qui montre le besoin ;
+2. l'énoncé, avec ses hypothèses ;
+3. ce dont la preuve a besoin, sans forcément la suivre ;
+4. le résultat au travail sur un exemple, puis un cas où une hypothèse manque ;
+5. une généralisation, quand elle sert, en disant ce qu'elle ajoute ;
+6. un lien avec un autre domaine, même sans résultat à retenir.
 
-| Retiré | Gardé |
+> Avant : la définition d'une suite convergente, l'unicité de la limite, puis trois exemples.
+>
+> Après : « $u_n = \frac{2n + 1}{n + 3}$ s'approche de $2$ : comment le dire ? », et la définition
+> répond à la question.
+
+Pour choisir, on part des objectifs du cours : une diapositive qui n'en sert aucun est à retirer,
+ou à marquer comme bonus ([SL16](#sl16--le-bonus-est-signalé)). Un même exemple qui revient d'une
+section à l'autre aide à suivre.
+
+### SL13 — Un titre qui dit ce qu'il faut retenir
+
+Le titre d'une diapositive est une phrase : ce qu'il faut en retenir, ou la question à laquelle
+elle répond.
+
+> Avant : « Théorème de la limite monotone »
+>
+> Après : « Croissante et majorée : elle converge, vers sa borne supérieure »
+
+La suite des titres raconte alors le chapitre ; on la relit seule pour le vérifier. Le plan et les
+diapositives d'organisation gardent un titre de thème.
+
+### SL14 — Ouverture et « À savoir faire »
+
+Le chapitre s'ouvre sur une diapositive sans titre, qui dit ce qu'il apporte en une phrase et une
+formule (`::: opening`). Le plan vient ensuite, écrit par le moteur.
+
+Il se ferme sur « À savoir faire » (`::: skills`) : les gestes attendus, chacun avec l'exercice du
+poly qui le fait travailler. C'est ce sur quoi l'étudiant sera évalué.
+
+> Avant : « Connaître les suites monotones. »
+>
+> Après : « Utiliser le théorème de la limite monotone pour une suite définie par récurrence
+> (`@exo:racine`). »
+
+### SL16 — Le bonus est signalé
+
+Ce qui va au-delà de l'attendu (une preuve plus longue, un résultat d'ouverture, un lien) est
+marqué dans le titre : `### Sans majorant, elle tend vers $+\infty$ {.bonus}`. L'étudiant sait que
+ce n'est pas exigé, et l'enseignant sait quoi sauter quand le temps manque.
+
+## Ce qui vient du poly
+
+### SL1 — Le polycopié est la référence, dans un seul sens
+
+Tout résultat montré vient du poly ; tout le poly n'est pas montré. Un énoncé qui manque au poly
+s'écrit d'abord dans le poly, puis les transparents l'incluent :
+
+```markdown
+::: {include="thm:monotone" proof="short"}
+:::
+```
+
+Un énoncé du poly peut être trop général pour la séance. Les transparents en écrivent alors une
+version simplifiée : un cas particulier, ou des hypothèses plus fortes. Elle reste vraie, et elle
+dit de quel énoncé elle vient (`::: {simplifies="thm:operations"}`).
+
+> Avant : « Les limites passent aux opérations. »
+>
+> Après : « Si $u_n \to \ell$ et $v_n \to \ell'$, alors $u_n + v_n \to \ell + \ell'$ », cas
+> particulier du théorème sur les opérations.
+
+L'exemple qui amène une notion, les questions posées à la salle et ce qui concerne l'organisation
+du cours n'ont pas à être dans le poly.
+
+### SL2 — Un énoncé garde le numéro du poly
+
+Un énoncé inclus porte le même numéro à l'écran et dans le poly : l'étudiant passe de l'un à
+l'autre pendant la séance. C'est le moteur qui l'écrit, même quand les transparents sautent des
+résultats ou suivent un autre découpage. On cite donc par un renvoi (`@thm:monotone`), jamais par
+un numéro tapé. Un énoncé simplifié n'a pas de numéro.
+
+### SL5 — Une preuve : courte, en idée ou au poly
+
+| La preuve | Sur la diapositive |
 |---|---|
-| les **preuves**, si le cours choisit de les renvoyer au poly (règle [SL5](#sl5--preuves-en-transparent--un-choix-de-cours-une-seule-bonne-façon)) | tout **énoncé** |
-| les **corrigés** d'exercices | les **définitions** |
-| les développements secondaires | la **progression** du cours |
-
-## SL2 — Viser une numérotation identique au polycopié
-
-**Objectif** : la Définition 2.3 des transparents est la Définition 2.3 du
-polycopié. Même découpage en sections, mêmes numéros de définitions, de
-théorèmes, de propositions.
-
-C'est ce qui permet à un étudiant de passer de l'un à l'autre pendant le cours,
-et à l'enseignant de dire « c'est la définition 2.3 » sans préciser laquelle des
-deux numérotations.
-
-**C'est un objectif, pas une contrainte absolue** — il n'est pas toujours
-tenable, et les retraits autorisés par [SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens)
-ne le mettent pas en péril, puisqu'ils ne portent pas sur des objets numérotés
-(une preuve retirée ne décale rien ; un corrigé d'exercice non plus). Ce qui le
-met en péril, c'est **une définition présente d'un seul côté**, ou **un
-découpage de sections différent**.
-
-Quand l'écart apparaît, c'est le signe qu'une notion manque au poly — et
-[SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens) dit dans quel sens
-le combler.
-
-### Variante : boîtes non numérotées
-
-Quand les transparents **choisissent**, ils sautent des résultats et suivent
-leur propre découpage : une numérotation propre aux transparents différerait
-de celle du poly et induirait en erreur. On n'en met donc **aucune** :
-
-- les boîtes sont **non numérotées** (`theorem*`, `definition*`…) et portent
-  un **titre** (« Règle des multiplicateurs ») ;
-- seul le **numéro de chapitre** est celui du poly ;
-- on renvoie au poly **par le titre** du résultat, pas par son numéro.
-
-**Exception : le numéro du poly est calculé.** Quand les transparents incluent
-les blocs du poly et que l'outil y reporte leur numéro (`doc-engine`), ce
-numéro ne peut pas différer : les boîtes le gardent, et les renvois aussi. Un
-énoncé simplifié, écrit pour les transparents, reste sans numéro et dit de quel
-énoncé du poly il est un cas particulier.
-
-[SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens) reste entière
-pour le fond, avec une liberté : un énoncé peut être une **version simplifiée**
-de celui du poly (cas particulier, hypothèses renforcées), pourvu qu'il soit
-vrai. Les diapositives sur le cours lui-même (attendus, organisation,
-évaluation) n'ont pas d'équivalent dans le poly.
-
-## SL3 — Une idée par diapositive
-
-Une diapositive porte **une** idée : un énoncé, un exemple, une étape de
-raisonnement. Deux idées → deux diapositives. Un `slide` qui déborde est un
-`slide` à couper, pas à réduire en corps 7.
-
-### Une idée n'est pas une boîte
-
-Deux objets **courts** qui forment une même idée vont sur la **même**
-diapositive, séparés par un `\pause`
-(règle [SL6](#sl6--pause--progression-pas-décoration)) :
-
-- **une définition et celle qui s'en sert** aussitôt : *subdivision*, puis
-  *fonction en escalier*. La seconde se lit mieux avec la première sous les
-  yeux ;
-- **deux exemples du même phénomène** : deux échecs du passage à la limite
-  sous l'intégrale, l'un corrigé par Lebesgue, l'autre non.
-
-La condition : les deux tiennent **sans compression**. S'il faut réduire la
-police ou tasser les formules, on revient à la règle générale et on coupe.
+| est courte et éclaire l'énoncé | elle y est, complète (`proof="full"`) ou en version courte (`proof="short"`) |
+| est longue | son idée, en une ou deux phrases ou par une figure (`::: idea`) |
+| n'aide pas à comprendre | un renvoi au poly (`proof="poly"`) |
 
-À l'inverse, deux objets indépendants qui se suivent dans le poly ne se
-regroupent pas pour remplir une diapositive : le lien doit être dans le
-contenu, pas dans la mise en page.
+Dire de quoi la preuve a besoin est souvent plus utile que la dérouler.
 
-La règle symétrique, pour une diapositive qui a trop de place, est
-[SL9](#sl9--aérer-quand-la-place-le-permet).
-
-## SL4 — Le transparent n'est pas le polycopié
-
-Le texte d'un transparent est **télégraphique** ; la narration est **orale**.
-Conséquence : les règles d'amorce et de reprise du polycopié
-([P3](poly.md#p3--une-phrase-damorce-motivée-avant-chaque-boîte) et
-[P4](poly.md#p4--un-résultat-qui-nest-pas-exploité-na-pas-été-posé)) **ne s'appliquent
-pas** ici — c'est l'enseignant qui fait la liaison.
+> Avant : la preuve de la limite d'une somme, avec ses deux rangs et leur maximum.
+>
+> Après : « L'inégalité triangulaire, avec $\frac{\varepsilon}{2}$ pour chacune des deux suites. »
 
-En revanche, la règle
-[P2](poly.md#p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte) survit sous une
-autre forme : **une suite de boîtes sans titre ni fil visible** reste illisible
-en projection. Le fil passe par les titres de diapositives — l'environnement
-`slide{titre}` (pas `frame` nu) est ce qui les porte.
-
-Deux boîtes qui se suivent sous un même `slide{titre}` (ou une `frame{titre}`)
-ne constituent donc pas un enchaînement P2 : le titre de la diapositive porte
-le fil. Seule une suite de boîtes sans titre, dans une `frame` nue, reste visée.
-
-### Le corpus
+Une preuve longue ne se montre en entier que si elle est ce que l'on veut enseigner, ou en bonus.
+Elle prend alors plusieurs diapositives, plutôt que d'être tassée sur une seule.
 
-Mesuré sur `mesure-integration` : **176 `slide` titrées contre 62 `frame`
-nues** (74 %). Les `frame` nues ne sont pas des titres oubliés — toutes
-partagent le même profil (`\vfill`, `\large`, `\vspace` en ouverture) : ce
-sont les pages de titre et les diapositives de transition (« Le but de ce
-chapitre est de… »), une catégorie à part qui n'a pas vocation à porter de
-titre au sens de cette règle.
+## La diapositive
 
-> **En attendant la révision du template.** Porter cette distinction par
-> deux mécanismes (`slide` / `frame` nu) plutôt que par un seul avec titre
-> optionnel est demandé au
-> [chantier 6](template.md#chantier-6--un-seul-environnement-de-diapositive-titre-optionnel).
+### SL3 — Une idée par diapositive
 
-## SL5 — Preuves en transparent : un choix de cours, une seule bonne façon
+Une diapositive porte un énoncé, un exemple ou une étape de raisonnement. Si elle déborde, on la
+coupe ; on ne réduit pas les caractères.
 
-**Inclure les preuves en slides ou non dépend du cours.** Certains renvoient
-au polycopié et gardent l'idée ; d'autres — c'est le choix de
-`mesure-integration` — veulent les preuves présentes, complètes. Cette règle
-ne tranche pas ce choix, elle porte sur **ce qu'on fait une fois le choix
-pris**.
+Une idée peut tenir dans deux blocs courts : une définition et la figure qui la montre, deux
+exemples du même phénomène. Ils vont ensemble s'ils tiennent sans être tassés. Deux blocs qui se
+suivent dans le poly sans dépendre l'un de l'autre ne se regroupent pas pour remplir l'écran.
 
-**Une preuve qui tient sur une diapositive** : elle y va. **Une preuve qui
-déborde** : elle se **fractionne** (`proofbegin` / `proofmiddle` / `proofend`),
-jamais compressée en corps 7 pour tenir sur une seule — c'est le cas
-particulier de [SL3](#sl3--une-idée-par-diapositive) appliqué à la preuve.
+### SL9 — Aérer quand la place le permet
 
-### Le corpus
+Une diapositive qui a de la place s'en sert : la formule sur laquelle on s'arrête a sa ligne, les
+étapes d'un calcul vont à la ligne, deux phrases qui disent deux choses sont séparées. On change
+la disposition, on n'ajoute pas de texte.
 
-`mesure-integration` fractionne largement : **40 preuves sur ~111** (36 %)
-utilisent `proofbegin`/`proofmiddle`/`proofend`. Cohérent avec le choix du
-cours — preuves gardées en entier, réparties sur autant de diapositives que
-nécessaire plutôt que raccourcies.
+### SL4 — Le transparent n'est pas le polycopié
 
-### Variante : courte, idée ou renvoi
+Le texte est bref, et c'est l'enseignant qui fait la liaison. Les phrases qui amènent et exploitent
+une boîte dans le poly ([P3](poly.md#p3--une-phrase-damorce-motivée-avant-chaque-boîte),
+[P4](poly.md#p4--un-résultat-qui-nest-pas-exploité-na-pas-été-posé)) ne sont donc pas demandées ici :
+le titre de la diapositive porte le fil.
 
-Quand les transparents **choisissent**, chaque preuve reçoit l'un de trois
-traitements :
+> Avant : « Une suite qui ne fait que croître sans dépasser un plafond ne peut pas osciller :
+> chaque terme est au-dessus des précédents, et tous restent sous le plafond. »
+>
+> Après : « croissante : pas d'oscillation ; majorée : un plafond ».
 
-- **courte et éclairante** : elle est donnée (quelques lignes) ;
-- **longue** : elle est remplacée par son **idée**, ou une version
-  synthétique (ingrédients, schéma, figure) ;
-- **sans apport** pour la compréhension : elle est **sautée**, avec un renvoi
-  (« Preuve : voir le polycopié »).
+Quand un paragraphe du poly sert aussi à l'écran, il peut avoir une version courte, écrite à côté
+de l'autre dans le chapitre.
 
-On ne fractionne pas une preuve sur plusieurs diapositives, sauf si elle est
-signalée en bonus ([SL16](#sl16--le-bonus-est-signalé)). Dire **de quoi la
-preuve a besoin** (« repose sur l'application ouverte ») est souvent plus utile
-que la preuve elle-même ([SL12](#sl12--un-discours-pas-un-déroulé)).
+### SL6 — Une pause : progression, pas décoration
 
-## SL6 — `\pause` : progression, pas décoration
+Une pause (`. . .`) sépare ce qu'on commente de ce qui suit : le second bloc d'une paire, la réponse
+à une question, un résultat inattendu. Une liste qu'on lit d'un trait n'en a pas besoin.
 
-On découvre progressivement ce qui doit être **commenté** au fur et à mesure, ou
-ce dont la surprise sert (un contre-exemple, un résultat inattendu). On ne met
-pas de `\pause` sur une liste que l'on lit intégralement.
+### SL11 — En gras, l'hypothèse à ne pas oublier
 
-**L'emploi type : le second objet d'une paire** regroupée par
-[SL3](#une-idée-nest-pas-une-boîte). On commente le premier, puis on découvre
-le second, qui s'appuie sur lui ou le prolonge.
+Dans le texte d'une diapositive, le gras attire l'œil sur une hypothèse que l'étudiant oublie. Il
+peut aussi ouvrir les points d'une liste. Une conclusion n'est pas en gras.
 
-**Autre emploi type : la réponse d'un temps de manipulation**
-([SL10](#sl10--un-temps-de-manipulation-par-section)). L'invite reste seule le
-temps de la réflexion, la réponse vient ensuite.
+> Avant : « La suite est croissante et majorée, donc **elle converge**. »
+>
+> Après : « La suite est **croissante** et **majorée**, donc elle converge. »
 
-La remise à zéro des compteurs entre deux `\pause` est gérée par le support du
-template — ne pas la bricoler dans le document. Vérifier dans le PDF que la
-numérotation des boîtes est la même sur chaque étape de la diapositive.
+### SL7 — Figures lisibles en projection
 
-> **Peu de prise dans le corpus.** Zéro `\pause` sur `mesure-integration`, les
-> 8 chapitres, avant la relecture du chapitre 1 (2026-09), qui introduit les
-> premières paires de SL3.
+Une figure se lit du fond de la salle : traits épais, étiquettes assez grandes, peu d'éléments. On
+le vérifie en plein écran, pas dans l'éditeur. Le poly et les transparents incluent la même figure :
+si elle ne se lit pas à l'écran, on la refait pour les deux.
 
-## SL7 — Figures lisibles en projection
+### SL8 — Le thème est un réglage global
 
-Une figure de transparent n'est pas une figure de polycopié rétrécie :
-épaisseurs de trait, taille des étiquettes et contraste se règlent **pour la
-projection**. Vérifier en plein écran, pas dans l'aperçu.
+Les couleurs, les polices et la page de titre viennent du moteur et du style commun ; le logo et les
+auteurs, de `content/metadata.toml`. Aucune couleur ni taille ne se règle dans une diapositive.
 
-Les figures des transparents vivent dans le dossier du chapitre
-(`slides/chapitreN/figures/`) — une figure partagée avec le poly se **copie**,
-elle ne se référence pas par un chemin relatif qui traverse les dossiers.
+## Faire travailler la salle
 
-### Le corpus
+### SL10 — Un ou deux temps de manipulation par chapitre
 
-Clean sur `mesure-integration` : tous les chemins de `\includegraphics` sont
-des noms de fichiers simples, aucune traversée de dossier. `figures/` existe
-dans les chapitres qui ont des images (1, 2, 3, 4, 8) ; 5, 6, 7 n'en ont
-aucune — cohérent, pas une absence à corriger.
+Pendant quelques minutes, les étudiants font eux-mêmes un geste que le cours attend d'eux. Deux
+formes :
 
-## SL8 — Le thème est un réglage global
+- **« Exercice : le démontrer. »** Un calcul ou une preuve courte, avec une seule idée : revenir à
+  une définition, appliquer une méthode que l'on vient de voir.
+- **« Qu'allons-nous montrer ? »** Une trentaine de secondes pour dire ce qu'il faut établir, sans
+  le faire.
 
-`theme=ocots` par défaut ; `legacy-dark` reste disponible pour la projection.
-Le choix se fait **au préambule**, une fois. Pas de couleur posée à la main dans
-le corps d'une diapositive (`\slidecolor` existe pour changer la couleur
-d'en-tête d'une série).
+L'énoncé vient du poly : un résultat, un exemple ou un exercice. Ce qui demande plusieurs idées ou
+un long calcul va en TD.
 
-**Même principe pour la page de titre** : `\slidetitlepage` fournit le
-mécanisme (logo via `\ocotslogos`, mis à jour si l'établissement change), on
-ne le recompose pas à la main.
+L'invite reste seule à l'écran, et la réponse vient après une pause. Le bloc `::: invite` s'en charge
+pour ce qui est dans `::: answer` et pour la preuve d'un énoncé inclus. Un exemple qui contient déjà
+sa solution la montrerait tout de suite : on écrit alors la question, et la réponse à part.
 
-### Le corpus
+> Avant : « Exercice : le démontrer. », puis l'exemple du poly, avec sa solution.
+>
+> Après :
+>
+> ```markdown
+> ::::: invite
+> Exercice : le démontrer.
+>
+> La suite $u_n = \frac{1}{n + 1}$ converge vers $0$.
+>
+> :::: answer
+> Soit $\varepsilon > 0$ et $N \ge 1/\varepsilon$. Pour $n \ge N$, on a…
+> ::::
+> :::::
+> ```
 
-Couleurs : clean — zéro `\textcolor`/`\color` posé à la main dans le corps
-des diapositives, `theme=ocots` partout.
+« Laissé en exercice » n'est pas un temps de manipulation : personne ne cherche en séance.
 
-Page de titre : **6 chapitres sur 8** appellent `\slidetitlepage`.
-`chapitre1` et `chapitre4` la recomposent entièrement, logo en dur
-(`\includegraphics{Logo-toulouse-inp-N7.png}`) au lieu de `\ocotslogos` — si
-l'établissement change, ces deux pages ne suivront pas. `chapitre1` a une
-raison réelle (un QR code que `\slidetitlepage` ne sait pas accueillir) ;
-`chapitre4` copie ce contournement sans en avoir besoin.
+### SL15 — Questions éclair, à main levée
 
-> **En attendant la révision du template.** L'absence de point d'extension
-> dans `\slidetitlepage` est demandée au
-> [chantier 7](template.md#chantier-7--un-hook-dans-slidetitlepage).
+Une question éclair a deux à quatre réponses possibles et se règle en trente secondes, à main levée
+(`::: quiz`). Trois ou quatre par chapitre suffisent, en plus des temps de manipulation. Les
+meilleures portent sur une erreur courante.
 
-## SL9 — Aérer quand la place le permet
+> Avant : « La définition est-elle claire ? »
+>
+> Après : « Une suite bornée converge-t-elle toujours ? — oui — non »
 
-Symétrique de [SL3](#sl3--une-idée-par-diapositive) : on ne tasse pas ce qui a
-de la place. Une diapositive qui ne porte qu'un objet court (une remarque, un
-petit exemple) n'a pas à garder la mise en page compacte d'un paragraphe de
-polycopié. On **aère les mathématiques** :
+---
 
-- une formule sur laquelle on s'arrête sort du texte, **en display** ;
-- les étapes d'un calcul ou d'une chaîne d'arguments vont sur des **lignes
-  distinctes** ;
-- les phrases qui portent des idées différentes sont **séparées** par un
-  espace vertical.
+## Ce qui est vérifié
 
-Aérer n'est pas rallonger : le texte reste télégraphique
-([SL4](#sl4--le-transparent-nest-pas-le-polycopié)). On change la disposition,
-pas le contenu.
-
-## SL10 — Un temps de manipulation par section
-
-Chaque section propose **au moins un** moment où les étudiants manipulent
-eux-mêmes une définition que l'on vient de poser. Deux formes :
-
-- **« Exercice : le démontrer. »** Une preuve courte, **une seule idée**,
-  faisable en quelques minutes pendant le cours : vérifier les axiomes d'une
-  tribu ou d'une mesure, déduire une propriété d'une définition.
-- **« Qu'allons-nous montrer ? »** L'énoncé demande une stratégie plutôt qu'un
-  calcul. Les étudiants ne font pas la preuve : ils réfléchissent une trentaine
-  de secondes à *ce qu'il faut montrer*, souvent en appliquant une méthode du
-  cours.
-
-La réponse vient **après** le temps de réflexion, sur la même diapositive :
-après un `\pause`, ou en remplaçant l'invite (`\only<1>` pour l'invite,
-`\only<2>` pour la réponse). L'invite est bien visible (centrée, en gros), pour
-marquer l'arrêt.
-
-### Choisir l'exercice
-
-On le prend dans le poly (résultat, exemple ou exercice) : un énoncé qui se
-démontre en **manipulant directement** une définition, ou en appliquant **une**
-méthode du cours. Ce qui demande plusieurs idées, un calcul long ou une astuce
-reste au TD.
-
-Les exemples types, pris dans `mesure-integration` (chapitre 2) :
-
-| Invite | Énoncé | Ce qu'on attend |
+| Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
 |---|---|---|
-| Qu'allons-nous montrer ? | $\sigma(\mathcal{C}) = \mathcal{B}(\mathbb{R})$, $\mathcal{C}$ les intervalles ouverts | $\mathcal{C} \subset \sigma(\mathcal{O})$ et $\mathcal{O} \subset \sigma(\mathcal{C})$ |
-| Exercice : faire la preuve. | l'image réciproque d'une tribu est une tribu | vérifier les trois axiomes (formules de Hausdorff) |
-| Exercice : le démontrer. | une application continue est borélienne | $f^{-1}(\mathcal{O}_2) \subset \mathcal{O}_1 \subset \sigma(\mathcal{O}_1)$ |
-| Exercice : le démontrer. | $\mu \in \{0, 1\}$ sur la tribu des parties dénombrables ou co-dénombrables | $\mu(\emptyset) = 0$ et $\sigma$-additivité |
+| exacte, par le moteur | la construction s'arrête sinon | SL1, seulement ceci : un bloc inclus existe et ne l'est qu'une fois, aucun bloc du cours n'est écrit dans les transparents, un énoncé simplifié désigne un énoncé du cours |
+| exacte, par le moteur | la construction s'arrête sinon | SL5, seulement ceci : la version de la preuve demandée existe |
+| aucune | un humain ou un agent lit le texte et regarde l'écran | tout le reste : SL3, SL4, SL6 à SL16, et le contenu de SL1 et SL5 |
 
-### Ce qu'il ne faut pas faire
+Le moteur ne voit pas un théorème écrit comme du texte ordinaire, ni une réponse affichée avec sa
+question, ni une diapositive qui déborde.
 
-Un temps de manipulation ne se remplace pas par « Laissée en exercice. Voir
-TD. » ni par une idée de preuve déjà rédigée sous l'énoncé : dans les deux cas,
-l'étudiant n'a plus rien à chercher en séance. C'est ce qui se perd le plus
-facilement lors d'une réécriture des transparents — la relecture vérifie qu'il
-en reste au moins un par section.
-
-### Variante : au plus deux par chapitre
-
-Quand les transparents **choisissent** et que l'évaluation porte sur les
-exercices plutôt que sur les preuves, les temps de manipulation sont **au plus
-deux par chapitre**. Ils portent sur un **geste attendu**, donc un calcul
-(écrire une équation, un gradient, lire un énoncé), plutôt que sur une preuve.
-On les prend parmi les exercices du poly, ils tiennent en quelques minutes, et
-la mise en scène ne change pas : l'invite seule, puis la réponse après
-`\pause`. Les questions éclair ([SL15](#sl15--questions-éclair-à-main-levée))
-s'y ajoutent.
-
-## SL11 — `\emphB` marque une hypothèse à ne pas oublier
-
-Dans le texte d'une diapositive, `\emphB{…}` sert à attirer l'attention sur
-une **hypothèse à ne pas oublier** : « deux à deux disjoints »,
-« $\sigma$-finies », « positive », « intégrable », « à valeurs dans
-$[0,+\infty]$ », etc.
-
-Il ne sert pas à marquer une conclusion ni un terme déjà défini. Une conclusion
-ou une emphase ordinaire utilise `\emph{…}` ou du texte normal ; un terme défini
-garde `\keyword{…}` conformément à [C4](latex.md#c4--typographie).
-L'invite `\invite` reste l'autre usage prévu de la couleur dans une
-présentation.
-
-Ne pas imbriquer `\textbf` dans `\emphB` : la couleur et la graisse sont deux
-signaux différents, et le renforcement visuel n'est pas nécessaire.
-
-Le sens d'un `\emphB` relève de la relecture ; le gras imbriqué se vérifie :
-`grep -rn '\\emphB{\\textbf' --include='*.tex' .`
-
-## SL12 — Un discours, pas un déroulé
-
-Quand les transparents **choisissent**, ils **racontent comment on arrive aux
-résultats importants** ; ils ne déroulent pas le poly. Pour une notion ou un
-résultat central, l'ordre type est :
-
-1. **un exemple traité à la main**, qui montre la situation, une limite ou un
-   besoin ;
-2. **l'énoncé**, hypothèses comprises ([SL11](#sl11--emphb-marque-une-hypothèse-à-ne-pas-oublier)),
-   éventuellement simplifié ([SL2](#variante--boîtes-non-numérotées)) ;
-3. **de quoi la preuve a besoin**, sans forcément la suivre
-   ([SL5](#variante--courte-idée-ou-renvoi)) ;
-4. **le résultat au travail** sur un exemple, et quand c'est éclairant, ce qui
-   se passe quand **une hypothèse fait défaut** (un ou deux cas, pas tous) ;
-5. **généraliser pas à pas**, chaque étape disant ce qu'elle ajoute ;
-6. **les liens** avec d'autres domaines : c'est le moment où l'on « montre des
-   choses », ils ont leur place même sans résultat à retenir.
-
-On ne montre **pas** tous les résultats ni tous les exemples : un résultat du
-poly peut être sauté, cité d'une phrase ou ramené à un exemple. La boussole
-est la liste des **objectifs** du cours (ce que l'on attend des étudiants),
-écrite dans son guide : une diapositive qui n'en sert aucun n'a pas sa place.
-
-Un **fil rouge** porte souvent le discours : un exemple qui revient d'une
-section à l'autre, le titre portant son nom (« Deux variables réelles,
-suite »).
-
-## SL13 — Un titre qui dit ce qu'il faut retenir
-
-Le titre d'une diapositive de contenu est **une phrase qui dit ce qu'il faut
-en retenir** : « Le multiplicateur devient une fonction du temps » plutôt que
-« Une loi de commande ». La suite des titres d'un chapitre raconte alors son
-discours ; **on la relit seule** pour le vérifier.
-
-Les ouvertures, sommaires et diapositives d'organisation gardent un titre de
-thème.
-
-La suite des titres se mesure, la relecture juge :
-`grep -n '\\begin{slide}' slides/*.tex`.
-
-## SL14 — Ouverture et « À savoir faire »
-
-Un chapitre s'**ouvre** sur une diapositive sans titre qui dit, en une phrase
-et une formule, ce qu'il apporte, puis sur le sommaire.
-
-Il se **clôt** sur « **À savoir faire** » : la liste des **gestes attendus**
-(« écrire l'équation adjointe d'un problème discret »), chacun renvoyant aux
-exercices du poly qui le font travailler, **par leur intitulé** (pas par leur
-numéro, qui peut changer, sauf s'il est calculé :
-[SL2](#variante--boîtes-non-numérotées)). C'est ce qui dit aux étudiants sur quoi ils seront
-évalués.
-
-## SL15 — Questions éclair, à main levée
-
-Une **question éclair** est une question à choix, posée en trente secondes
-(« ce problème est-il de Mayer ? », « que vaut $p_N$ ? »), à main levée. Au plus
-**trois ou quatre par chapitre**, en plus des temps de manipulation
-([SL10](#sl10--un-temps-de-manipulation-par-section)). Elles préparent la
-partie à choix multiples d'un examen.
-
-Même mise en scène que l'invite : la question et les choix, puis la réponse
-après `\pause`.
-
-## SL16 — Le bonus est signalé
-
-Ce qui va **au-delà de l'attendu** (un lien, une preuve plus longue, un
-résultat d'ouverture) peut être montré, mais il est **signalé comme bonus**
-dans le titre ou le sourcil. Les étudiants savent que ce n'est pas exigé, et
-l'enseignant sait quelles diapositives sauter quand le temps manque.
-
+Il fait aussi ce qui demandait des règles dans la version 2 : il reporte les numéros du poly (SL2),
+compose la page de titre et le plan, et marque les bonus. Les transparents traduits incluent les
+mêmes blocs, dans le même ordre ; sinon, la construction s'arrête.

@@ -20,8 +20,8 @@ qui doit y être corrigé pour que les règles soient applicables.
 | **3** | [Correctifs divers](#chantier-3--correctifs-divers) | appliqué | [C1](communes.md#c1--langue-et-registre), [C4](latex.md#c4--typographie) |
 | **4** | [Champs d'examen et barème calculé](#chantier-4--champs-dexamen-et-barème-calculé) | appliqué | [EX2](exam.md#ex2--conditions-annoncées-en-tête), [EX3](exam.md#ex3--barème-par-les-clés-pas-à-la-main) |
 | **5** | [Logo dans l'en-tête, pas au-dessus du titre](#chantier-5--logo-dans-len-tête-pas-au-dessus-du-titre) | appliqué | td.md, exam.md |
-| **6** | [Un seul environnement de diapositive, titre optionnel](#chantier-6--un-seul-environnement-de-diapositive-titre-optionnel) | appliqué | [SL4](slides.md#sl4--le-transparent-nest-pas-le-polycopié) |
-| **7** | [Un hook dans `\slidetitlepage`](#chantier-7--un-hook-dans-slidetitlepage) | appliqué | [SL8](slides.md#sl8--le-thème-est-un-réglage-global) |
+| **6** | [Un seul environnement de diapositive, titre optionnel](#chantier-6--un-seul-environnement-de-diapositive-titre-optionnel) | appliqué | [SL4](latex.md#sl4-en-latex--le-titre-de-la-diapositive) |
+| **7** | [Un hook dans `\slidetitlepage`](#chantier-7--un-hook-dans-slidetitlepage) | appliqué | [SL8](latex.md#sl8-en-latex--le-thème-et-la-page-de-titre) |
 
 Vérifié contre `ocots-latex-template` à `803e9bf9` (2026-09-15, `main`) : les
 sept chantiers sont appliqués. Cette colonne redatera comme tout le reste —
@@ -118,7 +118,7 @@ Ce que ça règle :
 - **la doc redevient vraie**, et `ocots-compat.sty:50` n'a plus à inventer `ex:` ;
 - **un numéro désigne un objet** — les 56 ambiguïtés relevées dans
   `mesure-integration` disparaissent, et la numérotation devient comparable
-  entre poly et transparents ([SL2](slides.md#sl2--viser-une-numérotation-identique-au-polycopié)).
+  entre poly et transparents ([SL2](latex.md#sl2-en-latex--la-numérotation)).
 
 ## Points techniques vérifiés
 
@@ -561,7 +561,7 @@ pour `theorem`/`example`/`exercise`.
 Sans titre, le rendu est celui d'aujourd'hui pour `frame` nu — pas de barre,
 pas de filet. Avec titre, le rendu est celui d'aujourd'hui pour `slide`. Le
 compteur (`\slidecounter`) et l'option de couleur (`\slidecolor`,
-[SL8](slides.md#sl8--le-thème-est-un-réglage-global)) restent disponibles
+[SL8](latex.md#sl8-en-latex--le-thème-et-la-page-de-titre)) restent disponibles
 dans les deux cas — c'est l'habillage du titre, pas la numérotation, qui
 devient conditionnel.
 

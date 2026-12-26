@@ -32,7 +32,7 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P7`, `P9`, `P13`, `P14`)
      et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
-   - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
+   - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`) ; en LaTeX, aussi **[`latex.md`](latex.md#transparents)**
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`tp.md`](tp.md)** — travaux pratiques en machine (`TP1`–`TP8`)
    - **[`exam.md`](exam.md)** — sujets d'examen (`EX1`–`EX7`) ; en LaTeX, aussi **[`latex.md`](latex.md)**
@@ -141,10 +141,10 @@ réordonner, fusionner ou scinder les règles.
 | `communes.md` | `C1`–`C7` |
 | `poly.md` | `P1`–`P7`, `P9`, `P13`, `P14` |
 | `exercices.md` | `EXO1`–`EXO5` |
-| `slides.md` | `SL1`, `SL2`, … |
+| `slides.md` | `SL1`–`SL16` |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
 | `tp.md` | `TP1`–`TP8` |
-| `latex.md` | `P8`, `P11`, `P12`, `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, des autres règles `P`, de `EX1`–`EX7` et de la méthode en LaTeX |
+| `latex.md` | `P8`, `P11`, `P12`, `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, des autres règles `P`, des règles `SL`, de `EX1`–`EX7` et de la méthode en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
 | `illustrations.md` | `ILL1`–`ILL4` |
@@ -232,8 +232,8 @@ Dans la branche de la version 3 :
 | `communes.md` | réécrite pour la version 3, jugée avec l'auteur sur un essai |
 | `exercices.md`, `tp.md`, `illustrations.md`, `versions.md` | nouvelles dans la version 3, jugées avec l'auteur sur un essai |
 | `latex.md` | règles de la version 2 déplacées, relues avec l'auteur |
-| `slides.md` | texte de la version 2, relu avec l'auteur |
-| `methode.md`, `poly.md` | réécrites pour la version 3, éprouvées sur un essai, à relire par l'auteur |
+| `methode.md`, `poly.md` | réécrites pour la version 3, jugées avec l'auteur sur un essai |
+| `slides.md` | réécrite pour la version 3, éprouvée sur un essai, à relire par l'auteur |
 | `template.md` | historique du template LaTeX |
 
 ---
