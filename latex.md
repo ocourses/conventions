@@ -497,6 +497,115 @@ décor global du cours, et le corps n'y revient pas :
 
 ---
 
+# Transparents
+
+Un cours en LaTeX fait ses transparents avec `beamer` et `\usepackage{ocots}` ; le support est
+déduit de la classe. Les règles sont dans [`slides.md`](slides.md) ; voici leurs moyens en LaTeX,
+et le texte de la version 2 pour ce que la version 3 ne garde pas.
+
+## Deux façons de faire des transparents
+
+Un cours choisit l'une des deux, une fois pour toutes, et le dit dans son guide. La version 3 ne
+garde que la seconde.
+
+| | **Les transparents reprennent le poly** | **Les transparents choisissent** |
+|---|---|---|
+| Exemple | `mesure-integration` | `controle-optimal` |
+| Contenu | tous les résultats, dans l'ordre du poly | ce qui porte le discours ([SL12](slides.md#sl12--un-discours-pas-un-déroulé)) |
+| Numérotation | celle du poly ([SL2](#sl2-en-latex--la-numérotation)) | boîtes non numérotées, titrées ([SL2](#sl2-en-latex--la-numérotation)) |
+| Preuves | complètes, fractionnées s'il le faut ([SL5](#sl5-en-latex--les-preuves)) | courte, idée ou renvoi ([SL5](slides.md#sl5--une-preuve--courte-en-idée-ou-au-poly)) |
+| Manipulation | une par section ([SL10](#sl10-en-latex--le-temps-de-manipulation)) | au plus deux par chapitre ([SL10](slides.md#sl10--un-ou-deux-temps-de-manipulation-par-chapitre)) |
+
+## SL2 en LaTeX — La numérotation
+
+**Quand les transparents reprennent le poly**, la Définition 2.3 des transparents est la
+Définition 2.3 du polycopié : même découpage en sections, mêmes numéros. C'est un objectif, pas
+une contrainte absolue. Retirer une preuve ou un corrigé ne décale rien ; ce qui décale, c'est
+**une définition présente d'un seul côté**, ou **un découpage de sections différent**. L'écart
+est le signe qu'une notion manque au poly : c'est là qu'on l'ajoute
+([SL1](slides.md#sl1--le-polycopié-est-la-référence-dans-un-seul-sens)).
+
+**Quand les transparents choisissent**, une numérotation propre différerait de celle du poly et
+induirait en erreur. On n'en met donc **aucune** :
+
+- les boîtes sont **non numérotées** (`theorem*`, `definition*`…) et portent un **titre**
+  (« Règle des multiplicateurs ») ;
+- seul le **numéro de chapitre** est celui du poly ;
+- on renvoie au poly **par le titre** du résultat, et aux exercices par leur intitulé, pas par
+  leur numéro.
+
+## SL4 en LaTeX — Le titre de la diapositive
+
+L'environnement `slide{titre}` porte le fil ; une `frame` nue sert aux pages de titre et aux
+transitions. Deux boîtes sous un même `slide{titre}` ou une `frame{titre}` ne sont pas un
+enchaînement [P2](poly.md#p2--pas-de-blocs-isolés-ou-enchaînés-sans-texte) ; une suite de boîtes
+dans une `frame` nue en est un.
+
+Pour relire la suite des titres
+([SL13](slides.md#sl13--un-titre-qui-dit-ce-quil-faut-retenir)) :
+
+```bash
+grep -n '\\begin{slide}' slides/*.tex
+```
+
+## SL5 en LaTeX — Les preuves
+
+Dans un cours qui garde les preuves complètes, une preuve qui tient sur une diapositive y va. Une
+preuve qui déborde se **fractionne** (`proofbegin`, `proofmiddle`, `proofend`) ; elle n'est jamais
+compressée en corps 7.
+
+## SL6 en LaTeX — `\pause`
+
+La remise à zéro des compteurs entre deux `\pause` est gérée par le support du template : ne pas
+la bricoler dans le document. Vérifier dans le PDF que la numérotation des boîtes est la même sur
+chaque étape de la diapositive.
+
+## SL7 en LaTeX — Où vivent les figures
+
+Les figures des transparents sont dans le dossier du chapitre (`slides/chapitreN/figures/`). Une
+figure partagée avec le poly se **copie** ; elle ne se référence pas par un chemin relatif qui
+traverse les dossiers.
+
+## SL8 en LaTeX — Le thème et la page de titre
+
+`theme=ocots` par défaut ; `legacy-dark` reste disponible pour la projection. Le choix se fait
+**au préambule**, une fois. Pas de couleur posée à la main dans le corps d'une diapositive ;
+`\slidecolor` change la couleur d'en-tête d'une série.
+
+`\slidetitlepage` compose la page de titre, avec les logos de `\ocotslogos` : on ne la recompose
+pas à la main, sinon elle ne suit pas un changement d'établissement.
+
+## SL10 en LaTeX — Le temps de manipulation
+
+L'invite (`\invite`) reste seule, bien visible, centrée ; la réponse vient sur la même diapositive,
+après un `\pause`, ou en remplaçant l'invite (`\only<1>` pour l'invite, `\only<2>` pour la réponse).
+
+Un cours dont les transparents reprennent le poly en propose **au moins un par section**. Des
+exemples, pris dans `mesure-integration` (chapitre 2) :
+
+| Invite | Énoncé | Ce qu'on attend |
+|---|---|---|
+| Qu'allons-nous montrer ? | $\sigma(\mathcal{C}) = \mathcal{B}(\mathbb{R})$, $\mathcal{C}$ les intervalles ouverts | $\mathcal{C} \subset \sigma(\mathcal{O})$ et $\mathcal{O} \subset \sigma(\mathcal{C})$ |
+| Exercice : faire la preuve. | l'image réciproque d'une tribu est une tribu | vérifier les trois axiomes (formules de Hausdorff) |
+| Exercice : le démontrer. | une application continue est borélienne | $f^{-1}(\mathcal{O}_2) \subset \mathcal{O}_1 \subset \sigma(\mathcal{O}_1)$ |
+| Exercice : le démontrer. | $\mu \in \{0, 1\}$ sur la tribu des parties dénombrables ou co-dénombrables | $\mu(\emptyset) = 0$ et $\sigma$-additivité |
+
+## SL11 en LaTeX — `\emphB`
+
+Dans le texte d'une diapositive, `\emphB{…}` marque une **hypothèse à ne pas oublier** : « deux à
+deux disjoints », « $\sigma$-finies », « intégrable ». Une conclusion ou une emphase ordinaire
+utilise `\emph{…}` ou du texte normal ; un terme défini garde `\keyword{…}`
+([C4](#c4--typographie)).
+
+Ne pas imbriquer `\textbf` dans `\emphB` : la couleur et la graisse sont deux signaux différents.
+Le gras imbriqué se vérifie :
+
+```bash
+grep -rn '\\emphB{\\textbf' --include='*.tex' .
+```
+
+---
+
 # TD et corrigés
 
 ## Le signal de TD1 : comparer les macros de `td/` et de `poly/`

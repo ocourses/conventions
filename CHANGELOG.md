@@ -120,8 +120,7 @@ chapitre, ce qu'elle ne prouve pas, ses sources. `P13` garde son sens et renvoie
 Il présente les conventions d'un cours en Quarto, renvoie un cours en LaTeX à la version 2,
 et nomme les dépôts par leur nom actuel : `ocots/latex-template`, `ocourses/lint`,
 `ocots/publish-tool`, avec `ocots/doc-engine` et `ocots/design-tokens` en plus. Il dit ce que
-le moteur signale (`P2` et `P5`), et quelles pages gardent le texte de la version 2. Aucune
-règle ne change.
+le moteur signale (`P2` et `P5`), et où en est chaque page. Aucune règle ne change.
 
 ### `communes.md` réécrite
 
@@ -183,6 +182,29 @@ les quatre polycopiés restent dans la v2.17.0.
 | `P12` | **retirée** | en Quarto, `C5` : l'étiquette sert aussi au moteur, et seule une équation attend d'être citée ; reste dans `latex.md` |
 | `P13` | `P13` | même sens, plus courte ; les flottants sont dans `latex.md` |
 | `P14` | `P14` | en Quarto : ce que l'auteur fournit et ce que le moteur compose ; l'avant-propos n'est plus obligatoire, une notice est sur la page de titre |
+
+### `slides.md` réécrite
+
+Les règles des transparents sont réécrites pour les cours en Quarto, avec un avant et un après.
+La version 2 décrivait deux façons de faire : la version 3 ne garde que les transparents qui
+choisissent ce qu'ils montrent. L'autre façon et les moyens propres à LaTeX passent dans
+[`latex.md`](latex.md#transparents). Les règles sont rangées autrement, sans changer de numéro.
+Les mesures faites sur les cours restent dans la v2.17.0.
+
+| Version 2 | Version 3 | Ce qui change |
+|---|---|---|
+| `SL1` | `SL1` | précisée : tout résultat montré vient du poly, mais un énoncé du poly peut manquer aux transparents ; un énoncé simplifié est permis s'il est vrai et dit d'où il vient |
+| `SL2` | `SL2` | en Quarto, le moteur reporte le numéro du poly ; l'objectif de numérotation identique et les boîtes non numérotées sont dans `latex.md`. Le titre change |
+| `SL3` | `SL3` | même sens, plus courte |
+| `SL4` | `SL4` | même sens, plus courte ; `slide` et `frame` sont dans `latex.md` |
+| `SL5` | `SL5` | ne garde que la variante : courte, en idée ou au poly ; la preuve complète fractionnée est dans `latex.md`. Le titre change |
+| `SL6` | `SL6` | même sens, plus courte. Le titre change |
+| `SL7` | `SL7` | en Quarto, le poly et les transparents ont la même figure ; la copie est dans `latex.md` |
+| `SL8` | `SL8` | même sens ; en Quarto, le moteur compose la page de titre |
+| `SL9` | `SL9` | même sens, plus courte |
+| `SL10` | `SL10` | un ou deux temps par chapitre, et non plus un par section ; un calcul ou une preuve courte ; la réponse ne s'affiche pas avec la question. Le titre change |
+| `SL11` | `SL11` | même idée, avec du gras au lieu de `\emphB`. Le titre change |
+| `SL12` à `SL16` | `SL12` à `SL16` | même sens, plus courtes ; elles valent pour tous les transparents |
 
 ### Outils
 
