@@ -41,7 +41,7 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
      `WEB26`) ; un site séparé suit la page de la
      [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md)
    - **[`illustrations.md`](illustrations.md)** — quand illustrer, et d'où vient une figure, sur
-     tous les supports (`ILL1`–`ILL4`)
+     tous les supports (`ILL1`–`ILL5`)
    - **[`versions.md`](versions.md)** — numéros de version, journal pour les étudiants,
      rentrée (`VC2`, `VC4`, `VC5`)
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
@@ -148,7 +148,7 @@ réordonner, fusionner ou scinder les règles.
 | `latex.md` | `P8`, `P11`, `P12`, `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, des autres règles `P`, des règles `SL`, de `EX1`–`EX7` et de la méthode en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
 | `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
-| `illustrations.md` | `ILL1`–`ILL4` |
+| `illustrations.md` | `ILL1`–`ILL5` |
 | `versions.md` | `VC2`, `VC4`, `VC5` |
 
 Un identifiant **préfixé** (`P5`, `C2`) dit à lui seul qu'il désigne ces

@@ -90,13 +90,42 @@ Ce que doit contenir un document que d'autres peuvent refaire est dans les
 
 ---
 
+### ILL5 — Une image de carte se lit en petit
+
+Sur la page d'accueil d'un site, la carte d'un chapitre a une image d'environ 200 px de large.
+Une figure du chapitre, avec ses étiquettes, y devient illisible : la carte a son propre
+dessin, fait pour cette taille.
+
+- **Une idée par image** : celle que l'on veut associer au chapitre. Ni résumé, ni schéma
+  complet.
+- **Un même cadre** pour toutes les cartes du cours, et un dessin qui le remplit.
+- **Deux étiquettes au plus**, courtes, sans légende ni graduations.
+- **Des traits épais**, des points et des pointes de flèches bien visibles.
+- **Une image fixe**, sans animation.
+- **Un dessin simple, mais exact** : ses courbes sont calculées à partir de leur formule, écrite
+  dans la source, sans coordonnées recopiées à la main
+  ([ILL4](#ill4--une-figure-se-refait-à-partir-de-ses-sources)).
+
+> Avant : la commande saturée du chapitre, avec ses axes, ses graduations, une légende et
+> trois valeurs de la limite $a$ ; les instants de bascule sont tapés à la main.
+>
+> Après : une seule valeur de $a$, la commande, ses deux limites et l'étiquette $u$ ; les
+> instants de bascule sont calculés depuis $a$.
+
+Le cadre, les épaisseurs en points et le rôle des couleurs sont fixés par le cours.
+
+Avec le moteur, l'image d'une carte se déclare par `picture` dans `content/structure.toml` ;
+sans cette ligne, la carte prend la première figure du chapitre.
+
+---
+
 ## Ce qui est vérifié
 
 | Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
 |---|---|---|
 | exacte, par le moteur | la construction s'arrête | ILL4, en partie : la source de la figure existe, ainsi que les données qu'elle lit et un script du même nom ; la version interactive ne lit que les données de la figure |
 | signalée, par le moteur | un avertissement dans la version de relecture | ILL4, en partie : une figure, des données ou un script ne servent à rien |
-| aucune | un humain ou un agent relit | tout le reste : l'utilité d'une figure, sa place, ce qu'elle laisse croire, la graine |
+| aucune | un humain ou un agent relit | tout le reste : l'utilité d'une figure, sa place, ce qu'elle laisse croire, la graine ; ILL5 |
 
 Le moteur ne relance pas les scripts : il ne voit pas que des données ne correspondent plus au
 script qui les a écrites.
