@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.2.0 — 2026-12-31
 
 - **ILL5, l'image d'une carte** (`illustrations.md`) : une image de la page d'accueil se lit à
   200 px de large. Une idée, un même cadre, deux étiquettes au plus, des traits épais, fixe, et
