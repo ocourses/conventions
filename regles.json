@@ -179,6 +179,13 @@
         "signalée"
       ]
     },
+    "ILL5": {
+      "titre": "Une image de carte se lit en petit",
+      "page": "illustrations.md",
+      "ancre": "ill5--une-image-de-carte-se-lit-en-petit",
+      "cours": "tous",
+      "garanties": []
+    },
     "P1": {
       "titre": "Placement des hypothèses",
       "page": "poly.md",
