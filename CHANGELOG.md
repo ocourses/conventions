@@ -16,8 +16,10 @@ git -C conventions describe --tags --always
 ## Non publié
 
 - `ocots-lint` passe à
-  [`v0.13.2`](https://github.com/ocourses/lint/releases/tag/v0.13.2) : ###
-  Modifié
+  [`v0.13.2`](https://github.com/ocourses/lint/releases/tag/v0.13.2) : avec
+  des conventions en version 3, `couverture` s'arrête et renvoie vers
+  `doc-engine` au lieu d'afficher « 0 règles ». Rien ne change pour les cours
+  en LaTeX, qui suivent la version 2.
 - **La version 2 se corrige et se publie depuis la branche `v2`.** Les règles ne changent pas.
 - `ocots-lint` passe à
   [`v0.13.1`](https://github.com/ocourses/lint/releases/tag/v0.13.1) : Aucun
