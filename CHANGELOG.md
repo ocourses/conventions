@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.4.0 — 2027-01-01
 
 - **Une règle pour l'index** (`poly.md`, `P15`) : un terme défini a son entrée, là où il est
   défini ; on y met les mots que le lecteur chercherait, synonymes compris ; forme d'une
