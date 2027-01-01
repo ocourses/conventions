@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.3.0 — 2027-01-01
 
 - **Les TP relient la théorie et l'expérience numérique** (`tp.md`). Six règles nouvelles :
   répartir les activités sur l'ensemble des TP d'un cours, sans part de temps imposée (`TP9`),
