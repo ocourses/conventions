@@ -206,9 +206,34 @@ met :
 | `content/notations.toml` | les notations et leur description ([C3](communes.md#c3--des-macros-pour-les-notations-et-une-page-qui-les-réunit)) |
 | `content/references.bib` | la bibliographie |
 
-Dans le texte, il marque aussi les termes de l'index, là où ils sont définis :
-`[suite convergente]{.idxdef entry="Suite convergente"}`. Des parties ne sont utiles que
-si les chapitres forment des groupes que l'on sait nommer.
+Dans le texte, il marque aussi les termes de l'index ([P15](#p15--index)). Des parties ne
+sont utiles que si les chapitres forment des groupes que l'on sait nommer.
+
+### P15 — Index
+
+Un lecteur ouvre l'index pour retrouver où un mot est défini. Chaque entrée mène à une
+définition, ou à un endroit où le mot sert vraiment, et on y trouve les mots que l'on
+chercherait.
+
+- **Un terme défini a une entrée, là où il est défini.** Tout terme défini par une boîte ou
+  mis en gras dans le texte est marqué `[suite convergente]{.idxdef entry="Suite convergente"}`.
+  Là où il sert ensuite, `.idx` suffit.
+- **On y met les mots que le lecteur chercherait**, synonymes compris
+  (`synonyms="valeur d'adhérence, point d'accumulation"`), et pas tous les mots du cours.
+- **La forme d'une entrée.** Au singulier, le nom d'abord (« Suite convergente », et non
+  « Convergente, suite »), avec une sous-entrée quand plusieurs termes partagent un nom :
+  `entry="Suite!bornée"`.
+- **Un théorème qui porte un nom a son entrée** : « Théorème de Bolzano–Weierstrass ».
+- **Un mot qui sert pour plusieurs notions est toujours précisé**, dans l'index comme dans le
+  texte ([C2](communes.md#c2--cohérence-terminologique-et-notationnelle)). La précision est
+  une sous-entrée ; un mot défini deux fois sous la même entrée laisse le lecteur sans savoir
+  laquelle suivre.
+
+> Avant : deux définitions sous la même entrée, « Extrémale », dans deux chapitres. Le
+> lecteur ne sait pas laquelle suivre.
+>
+> Après : « Extrémale » pour le cas général, et une autre pour l'état final libre :
+> `[extrémale]{.idxdef entry="Extrémale!à état final libre"}`.
 
 ---
 
@@ -216,8 +241,8 @@ si les chapitres forment des groupes que l'on sait nommer.
 
 | Garantie | Ce qu'elle veut dire | Ce qu'elle couvre |
 |---|---|---|
-| signalée, par le moteur | un avertissement, la construction continue | P2 : deux boîtes sans texte entre elles ; P5, seulement ceci : plus de trois remarques d'affilée |
-| aucune | un humain ou un agent lit le texte | tout le reste : P1, P3, P4, P6, P7, P9, P13, P14, et le contenu des remarques (P5) |
+| signalée, par le moteur | un avertissement, la construction continue | P2 : deux boîtes sans texte entre elles ; P5, seulement ceci : plus de trois remarques d'affilée ; P15, seulement ceci : une entrée utilisée et jamais définie, une entrée définie à plusieurs endroits, deux entrées presque identiques (casse, accents, pluriel, clé de tri), un chapitre sans aucune marque |
+| aucune | un humain ou un agent lit le texte | tout le reste : P1, P3, P4, P6, P7, P9, P13, P14, le contenu des remarques (P5), et dans P15 les mots à indexer, leur forme et la précision d'un mot à plusieurs sens |
 
 Une phrase entre deux boîtes suffit à faire taire l'avertissement de P2 ; elle ne suffit pas à
 P3.

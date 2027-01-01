@@ -15,6 +15,13 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+- **Une règle pour l'index** (`poly.md`, `P15`) : un terme défini a son entrée, là où il est
+  défini ; on y met les mots que le lecteur chercherait, synonymes compris ; forme d'une
+  entrée (singulier, nom d'abord, sous-entrée) ; un théorème nommé a son entrée. Elle reprend
+  la seule phrase que `P14` consacrait à l'index, qui renvoie désormais à `P15`. Le moteur
+  signale déjà une part de ce qu'elle demande.
+- **`C2` est complétée** (`communes.md`) : un mot qui sert pour plusieurs notions est toujours
+  précisé, dans le texte comme dans l'index. Aucun identifiant ne change. Pour #103.
 - **Les pages du site, pas seulement les activités** (`site.md`, qui s'intitule désormais
   « Le site : pages et activités »). Quatre règles nouvelles : sur un téléphone, rien ne fait
   défiler la page en largeur (`WEB27`) ; en thème sombre, une figure garde son sens et ses

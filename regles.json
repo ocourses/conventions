@@ -281,6 +281,15 @@
       "cours": "tous",
       "garanties": []
     },
+    "P15": {
+      "titre": "Index",
+      "page": "poly.md",
+      "ancre": "p15--index",
+      "cours": "tous",
+      "garanties": [
+        "signalée"
+      ]
+    },
     "SL1": {
       "titre": "Le polycopié est la référence, dans un seul sens",
       "page": "slides.md",
