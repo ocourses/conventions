@@ -201,7 +201,10 @@ Publier une version :
 2. sa fusion suffit : le workflow `release.yml` (l'action commune
    `ocots/agent-rules/actions/release`) pose le tag sur le commit de merge et
    crée la release GitHub, avec la section du CHANGELOG pour notes. Aucun tag
-   à la main.
+   à la main ;
+3. attendre la fin du workflow avant d'avancer un cours à cette version. Si la
+   release GitHub manque alors que le tag existe, relancer le workflow
+   (`gh workflow run release.yml`) : il la crée.
 
 ---
 
