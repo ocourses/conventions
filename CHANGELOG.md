@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v2.17.1 — 2027-01-01
 
 - `ocots-lint` passe à
   [`v0.13.2`](https://github.com/ocourses/lint/releases/tag/v0.13.2) : avec
