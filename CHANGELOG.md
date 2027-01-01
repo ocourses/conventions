@@ -13,6 +13,17 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+- **Les TP relient la théorie et l'expérience numérique** (`tp.md`). Six règles nouvelles :
+  répartir les activités sur l'ensemble des TP d'un cours, sans part de temps imposée (`TP9`),
+  confronter l'expérience à la théorie (`TP10`), faire varier les paramètres (`TP11`), juger un
+  résultat (`TP12`), programmer puis utiliser un outil reconnu (`TP13`), commencer par la mise
+  en place, avec un notebook facultatif (`TP14`).
+- **Trois règles complétées** : les objectifs disent ce que le TP met en avant (`TP1`) ; le
+  papier et le crayon servent aussi à l'analyse (`TP2`, qui change de titre, donc d'ancre) ; un
+  test porte aussi sur un cas quelconque (`TP5`). Aucun identifiant ne change.
+
 ## v3.2.0 — 2026-12-31
 
 - **ILL5, l'image d'une carte** (`illustrations.md`) : une image de la page d'accueil se lit à
