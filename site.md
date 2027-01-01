@@ -306,6 +306,8 @@ ne donne que le titre.
 |---|---|
 | une grandeur à régler (WEB14) | `champ()` : curseur, ▲ ▼, saisie ; `echelle: 'log'` pour une tolérance ou un pas |
 | un objet à saisir (WEB14) | `glisse()`, et la classe `.saisissable` |
+| les deux coordonnées d'un point que l'on saisit aussi à la souris (WEB14) | `champsPoint()` : deux `champ()` côte à côte, l'un sous l'autre sur téléphone |
+| une grandeur qui est l'échelle de la figure (WEB14) | `moletteLog()`, en décades ; pas avec `zoomable()`, qui prend aussi la molette |
 | le bouton droit sur la vue (WEB14) | `boutonVue`, ou `zoomable({ deplacer: 'droit' })` |
 | un choix qui change toute la page | `choixRadios`, au-dessus des cartes |
 | une figure qui s'adapte à sa carte (WEB2) | `toile()`, sans hauteur en pixels |
@@ -320,7 +322,7 @@ ne donne que le titre.
   tout : le curseur, le geste, les essais et « ↺ » passent par elle.
 - Un verdict qui change a `role="status"`, un bouton qui n'a qu'un symbole a un `aria-label`.
 - Si l'échelle est la grandeur elle-même, comme $\varepsilon$, la molette peut la régler, en
-  échelle logarithmique. Quand le bouton gauche déplace un point du plan, la molette zoome
+  échelle logarithmique (`moletteLog`). Quand le bouton gauche déplace un point du plan, la molette zoome
   sans déplacer la vue.
 - Une valeur qui se colle à un cas remarquable est exacte, pas approchée à $10^{-3}$.
 - Un calcul lent laisse l'ancien résultat affiché jusqu'au nouveau.
