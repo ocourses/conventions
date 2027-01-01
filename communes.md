@@ -90,6 +90,12 @@ Quand deux formes se font concurrence :
 4. **Écrire la décision** dans les rapports du dépôt de cours, sinon la question reviendra
    ([`README.md`](README.md)).
 
+**Un mot qui sert pour plusieurs notions est toujours précisé**, dans le texte comme dans
+l'index ([P15](poly.md#p15--index)). Le contexte le dit souvent déjà ; il suffit de l'écrire.
+
+> « Solution » sert pour beaucoup de choses : on écrit « solution d'un problème
+> d'optimisation », « solution d'un système d'équations linéaires ».
+
 Les noms propres suivent la même règle : on écrit Lyapunov et Pontryagin, et non Liapounov
 ou Pontriaguine. Pour Tchebychev, chaque cours choisit.
 
