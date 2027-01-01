@@ -761,6 +761,34 @@
       "garanties": [
         "exacte"
       ]
+    },
+    "WEB27": {
+      "titre": "Sur un téléphone, rien ne fait défiler la page en largeur",
+      "page": "site.md",
+      "ancre": "web27--sur-un-téléphone-rien-ne-fait-défiler-la-page-en-largeur",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB28": {
+      "titre": "En thème sombre, une figure garde son sens et ses contrastes",
+      "page": "site.md",
+      "ancre": "web28--en-thème-sombre-une-figure-garde-son-sens-et-ses-contrastes",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB29": {
+      "titre": "Tout s'atteint au clavier, dans l'ordre de la page",
+      "page": "site.md",
+      "ancre": "web29--tout-satteint-au-clavier-dans-lordre-de-la-page",
+      "cours": "tous",
+      "garanties": []
+    },
+    "WEB30": {
+      "titre": "Une figure a un texte qui dit ce qu'elle montre",
+      "page": "site.md",
+      "ancre": "web30--une-figure-a-un-texte-qui-dit-ce-quelle-montre",
+      "cours": "tous",
+      "garanties": []
     }
   }
 }

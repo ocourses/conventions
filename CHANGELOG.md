@@ -22,6 +22,14 @@ git -C conventions describe --tags --always
   signale déjà une part de ce qu'elle demande.
 - **`C2` est complétée** (`communes.md`) : un mot qui sert pour plusieurs notions est toujours
   précisé, dans le texte comme dans l'index. Aucun identifiant ne change. Pour #103.
+- **Les pages du site, pas seulement les activités** (`site.md`, qui s'intitule désormais
+  « Le site : pages et activités »). Quatre règles nouvelles : sur un téléphone, rien ne fait
+  défiler la page en largeur (`WEB27`) ; en thème sombre, une figure garde son sens et ses
+  contrastes (`WEB28`) ; tout s'atteint au clavier, dans l'ordre de la page (`WEB29`) ; une
+  figure a un texte qui dit ce qu'elle montre (`WEB30`).
+- **`WEB15` est durcie** : elle vaut aussi pour une figure animée du texte, et demande un
+  bouton pause, une image fixe qui dit la même chose, et rien qui démarre seul pour qui a
+  demandé moins de mouvement. Aucun identifiant ne change. Pour #104.
 
 ## v3.3.0 — 2027-01-01
 
