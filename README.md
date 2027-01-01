@@ -37,8 +37,8 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
    - **[`tp.md`](tp.md)** — travaux pratiques en machine (`TP1`–`TP14`)
    - **[`exam.md`](exam.md)** — sujets d'examen (`EX1`–`EX7`) ; en LaTeX, aussi **[`latex.md`](latex.md)**
-   - **[`site.md`](site.md)** — activités interactives d'un cours (19 règles, de `WEB1` à
-     `WEB26`) ; un site séparé suit la page de la
+   - **[`site.md`](site.md)** — pages et activités du site d'un cours (23 règles, de `WEB1` à
+     `WEB30`) ; un site séparé suit la page de la
      [v2.17.0](https://github.com/ocourses/conventions/blob/v2.17.0/site.md)
    - **[`illustrations.md`](illustrations.md)** — quand illustrer, et d'où vient une figure, sur
      tous les supports (`ILL1`–`ILL5`)
@@ -147,7 +147,7 @@ réordonner, fusionner ou scinder les règles.
 | `tp.md` | `TP1`–`TP14` |
 | `latex.md` | `P8`, `P11`, `P12`, `TD2`, `TD3`, `TD7`–`TD9` : propres aux cours en LaTeX ; les moyens de `C1`–`C6`, des autres règles `P`, des règles `SL`, de `EX1`–`EX7` et de la méthode en LaTeX |
 | `exam.md` | `EX1`–`EX7` |
-| `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB26` |
+| `site.md` | `WEB1`, `WEB2`, `WEB5`, `WEB7`, `WEB8`, `WEB10`, `WEB11`, `WEB13`–`WEB15`, `WEB17`, `WEB18`, `WEB20`–`WEB30` |
 | `illustrations.md` | `ILL1`–`ILL5` |
 | `versions.md` | `VC2`, `VC4`, `VC5` |
 

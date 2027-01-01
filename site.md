@@ -1,9 +1,10 @@
 <!-- LTeX: language=fr-FR -->
 
-# Activités interactives
+# Le site : pages et activités
 
-Ce qui vaut pour les pages d'un cours où l'on manipule, où l'on joue et où l'on se teste.
-Lire d'abord [`communes.md`](communes.md).
+Ce qui vaut pour les pages du site d'un cours : celles où l'on manipule, où l'on joue et où
+l'on se teste, et les chapitres eux-mêmes, qu'on lit sur un téléphone, en thème sombre ou au
+clavier. Lire d'abord [`communes.md`](communes.md).
 
 Un cours qui a un site séparé (`automatique`, `mesure-integration`, calcul différentiel)
 suit la [version 2 de cette page](https://github.com/ocourses/conventions/blob/v2.17.0/site.md).
@@ -146,9 +147,23 @@ faire défiler la page en touchant ailleurs. Un bouton « ↺ » remet les régl
 
 ### WEB15 — Une animation montre quelque chose, et s'arrête
 
-On anime une grandeur qui parcourt une suite ou le temps, quand le mouvement aide à
-comprendre. Le lecteur la lance et l'arrête ; toucher au réglage l'arrête aussi. Rien ne
-bouge tout seul pour qui a demandé moins de mouvement à son appareil.
+On anime une grandeur qui parcourt une suite ou le temps, quand le mouvement montre ce que
+l'image fixe ne montre pas. Cela vaut pour une activité comme pour une figure du texte.
+
+- Le lecteur la lance et l'arrête, par un bouton pause que le clavier atteint ; toucher au
+  réglage l'arrête aussi.
+- Rien ne bouge tout seul pour qui a demandé moins de mouvement à son appareil
+  (`prefers-reduced-motion`) : il voit l'image fixe, et lance l'animation s'il le veut.
+- Rien ne clignote plus de trois fois par seconde.
+- Une image fixe dit la même chose, pour le PDF, les transparents et ce lecteur-là ; le texte
+  de la figure ([WEB30](#web30--une-figure-a-un-texte-qui-dit-ce-quelle-montre)) décrit le
+  mouvement et l'état final.
+
+> Avant : une figure qui rejoue sans fin la convergence de la suite, dès l'ouverture de la
+> page.
+>
+> Après : l'image de la suite, un bouton « Lancer » qui déroule les termes, et un bouton
+> « Pause » ; la description dit que les termes finissent par rester dans la bande.
 
 ---
 
@@ -177,6 +192,58 @@ erreur que font les étudiants, pas un piège de lecture : l'explication dit d'o
 
 La question porte sur le sens d'un énoncé ou le choix d'une méthode ; un calcul long reste un
 exercice. Le quiz peut compter les bonnes réponses, mais rien n'est envoyé.
+
+---
+
+## Lire les pages du cours
+
+Ces règles valent pour tous les chapitres du site, activités comprises. Les pages sont lues
+sur un téléphone, en thème sombre, au clavier : un lecteur ne choisit pas ce qu'il a.
+
+### WEB27 — Sur un téléphone, rien ne fait défiler la page en largeur
+
+Écran de référence : 390 × 844, comme pour [WEB20](#web20--ouvrir-la-page-comme-un-étudiant-louvrira).
+Une formule ou un tableau trop large défile dans son cadre, et la page ne bouge pas. Quand
+une formule se coupe, c'est à un endroit qui a un sens : avant un signe `=` ou `+`, pas au
+milieu d'une fraction. Une figure reste lisible sans zoomer : ses étiquettes et ses chiffres
+se lisent à la taille du texte.
+
+> Avant : une équation de quatre lignes dépasse l'écran, et toute la page glisse de côté
+> quand on la lit.
+>
+> Après : l'équation défile dans son cadre, ou se coupe avant chaque `=` ; le titre et la
+> marge ne bougent pas.
+
+### WEB28 — En thème sombre, une figure garde son sens et ses contrastes
+
+Les couleurs d'une figure viennent du thème ([WEB11](#web11--une-couleur-un-rôle-défini-par-le-cours)),
+jamais d'un blanc ou d'un noir écrit en dur. Sur le fond du thème, un texte a un contraste
+d'au moins 4,5 : 1, et un trait ou un symbole qui porte une information d'au moins 3 : 1
+(WCAG 1.4.3 et 1.4.11). Une figure dont une courbe disparaît en sombre a perdu son sens.
+
+> Avant : une courbe bleu nuit, lisible sur fond clair, qui s'efface sur fond sombre.
+>
+> Après : la couleur du rôle « suite » dans le thème, lisible dans les deux.
+
+### WEB29 — Tout s'atteint au clavier, dans l'ordre de la page
+
+Le menu, la recherche, le plan de la page, les liens, les blocs que l'on plie et les boutons
+d'une figure. L'élément atteint se voit toujours. L'ordre du clavier suit l'ordre de lecture,
+et on sort de tout ce où l'on est entré, par Échap ou par Tab (WCAG 2.1.2, 2.4.3 et 2.4.7).
+Pour une activité, [WEB14](#web14--régler-sur-la-figure-au-curseur-au-clavier-et-au-doigt)
+donne aussi le geste équivalent.
+
+### WEB30 — Une figure a un texte qui dit ce qu'elle montre
+
+Le texte d'une figure dit ce qu'on y lit, pas ce qu'elle est. Il complète la légende
+([P13](poly.md#p13--figures)) : un lecteur qui ne voit pas la figure en retire la même chose.
+Une figure purement décorative a un texte vide. Pour une figure animée, il décrit le
+mouvement et l'état final ([WEB15](#web15--une-animation-montre-quelque-chose-et-sarrête)).
+
+> Avant : « Graphique de la suite. »
+>
+> Après : « Les termes de la suite entrent dans la bande autour de 1 à partir du rang 7, et
+> n'en sortent plus. »
 
 ---
 
@@ -272,3 +339,8 @@ ne donne que le titre.
 
 Le moteur ne lit pas les pages d'activité : il ne voit ni un rappel qui n'est plus celui du
 cours, ni un essai dont le texte est faux, ni une réponse de quiz sans explication.
+
+Il ne lit pas non plus ce qu'un lecteur voit d'un chapitre : WEB27 à WEB30 et WEB15 sont
+jugées sur les pages construites. Ce qui dépasse la largeur d'un téléphone sera mesuré
+(ocots/doc-engine#136). Un vrai téléphone, un lecteur d'écran et un vidéoprojecteur restent
+des essais de l'auteur : un audit les met dans « Non vérifié ».
