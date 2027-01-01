@@ -117,6 +117,35 @@ Le cadre, les épaisseurs en points et le rôle des couleurs sont fixés par le 
 Avec le moteur, l'image d'une carte se déclare par `picture` dans `content/structure.toml` ;
 sans cette ligne, la carte prend la première figure du chapitre.
 
+### ILL6 — Des courbes que chacun distingue
+
+Une figure qui superpose plusieurs courbes se lit aussi pour qui distingue mal les couleurs,
+sur une feuille imprimée en noir et blanc, ou par une projection pâle. La couleur ne suffit
+donc jamais à distinguer deux courbes.
+
+- **Deux signes au moins par courbe** : la couleur, et le style du trait (plein, tirets,
+  points-tirets) ou le marqueur (cercle, carré, triangle). Un marqueur est réservé aux courbes
+  de quelques points ; une courbe très échantillonnée ne se distingue que par son trait.
+- **Une palette sûre** : celle d'Okabe et Ito, faite pour les daltoniens, plutôt que la palette
+  par défaut de la bibliothèque. Elle est réglée une fois, pour tout le document, et non à
+  chaque figure.
+- **Une légende pour chaque courbe**, dans chaque panneau d'une figure à plusieurs : un
+  panneau qui ne reprend que les couleurs d'un autre oblige à deviner. Une légende courte se
+  place là où elle ne cache rien.
+- **Les références se voient d'un coup d'œil** : une valeur visée ou une borne est en noir,
+  plus fine, en pointillés, et elle est légendée.
+- **Un même objet garde son style** d'un panneau à l'autre et d'une figure à l'autre
+  ([WEB11](site.md#web11--une-couleur-un-rôle-défini-par-le-cours) pour le site).
+- **Un style de trait par courbe se donne par une fonction**, dans un fichier de réglages
+  partagé, pour que chaque figure l'appelle au lieu de le recopier ; le langage de la figure ne
+  change rien à la règle.
+
+> Avant : trois trajectoires du même trait, distinguées par la couleur seule ; le panneau de
+> droite n'a pas de légende.
+>
+> Après : trois couleurs d'Okabe-Ito, trois styles de trait, et la même légende sur les deux
+> panneaux, avec la cible en pointillés noirs fins.
+
 ---
 
 ## Ce qui est vérifié
@@ -125,7 +154,7 @@ sans cette ligne, la carte prend la première figure du chapitre.
 |---|---|---|
 | exacte, par le moteur | la construction s'arrête | ILL4, en partie : la source de la figure existe, ainsi que les données qu'elle lit et un script du même nom ; la version interactive ne lit que les données de la figure |
 | signalée, par le moteur | un avertissement dans la version de relecture | ILL4, en partie : une figure, des données ou un script ne servent à rien |
-| aucune | un humain ou un agent relit | tout le reste : l'utilité d'une figure, sa place, ce qu'elle laisse croire, la graine ; ILL5 |
+| aucune | un humain ou un agent relit | tout le reste : l'utilité d'une figure, sa place, ce qu'elle laisse croire, la graine ; ILL5 ; ILL6 |
 
 Le moteur ne relance pas les scripts : il ne voit pas que des données ne correspondent plus au
 script qui les a écrites.

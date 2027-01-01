@@ -118,6 +118,8 @@ et le texte le dit.
 
 Une figure ou un tableau de nombres est suivi, ou précédé, d'une question précise : quoi
 regarder, et pourquoi c'est ainsi. C'est là que le TP rejoint le cours.
+Les courbes d'une même figure se distinguent par leur style autant que par leur couleur, et
+chacune a sa légende ([ILL6](illustrations.md#ill6--des-courbes-que-chacun-distingue)).
 
 > Avant : « Vérifier numériquement que les termes croissent vers $2$. »
 >
