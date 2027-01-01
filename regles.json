@@ -186,6 +186,13 @@
       "cours": "tous",
       "garanties": []
     },
+    "ILL6": {
+      "titre": "Des courbes que chacun distingue",
+      "page": "illustrations.md",
+      "ancre": "ill6--des-courbes-que-chacun-distingue",
+      "cours": "tous",
+      "garanties": []
+    },
     "P1": {
       "titre": "Placement des hypothèses",
       "page": "poly.md",
