@@ -15,6 +15,9 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+- `ocots-lint` passe à
+  [`v0.13.2`](https://github.com/ocourses/lint/releases/tag/v0.13.2) : ###
+  Modifié
 - **La version 2 se corrige et se publie depuis la branche `v2`.** Les règles ne changent pas.
 - `ocots-lint` passe à
   [`v0.13.1`](https://github.com/ocourses/lint/releases/tag/v0.13.1) : Aucun
