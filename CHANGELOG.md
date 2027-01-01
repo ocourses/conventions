@@ -13,6 +13,10 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+- **`site.md`** : le tableau « Dans la source » cite `champsPoint()` et `moletteLog()`, deux briques de `site-kit` v0.12.0, pour `WEB14`. Aucune règle ne change.
+
 ## v3.4.0 — 2027-01-01
 
 - **Une règle pour l'index** (`poly.md`, `P15`) : un terme défini a son entrée, là où il est
