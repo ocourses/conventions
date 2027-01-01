@@ -13,6 +13,10 @@ git -C conventions describe --tags --always
 
 ---
 
+## v3.5.0 — 2027-01-01
+
+- **Une règle pour les courbes** (`illustrations.md`, `ILL6`) : des courbes que chacun distingue. La couleur ne suffit jamais : deux signes au moins par courbe (couleur et style de trait ou marqueur), palette d'Okabe et Ito, une légende par panneau, références en noir fin, style partagé par une fonction. `tp.md` (`TP6`) y renvoie. Aucun identifiant ne change.
+
 ## v3.4.1 — 2027-01-01
 
 - **`site.md`** : le tableau « Dans la source » cite `champsPoint()` et `moletteLog()`, deux briques de `site-kit` v0.12.0, pour `WEB14`. Aucune règle ne change.
