@@ -31,7 +31,7 @@ Les conventions disent quoi écrire. Le reste est ailleurs :
    les supports (langue, typographie, mots et notations, macros, renvois, listes, cours
    ouvert). **À lire dans tous les cas** ; en LaTeX, avec **[`latex.md`](latex.md#règles-communes)**.
 2. Le fichier du support sur lequel on travaille :
-   - **[`poly.md`](poly.md)** — polycopié (`P1`–`P7`, `P9`, `P13`, `P14`)
+   - **[`poly.md`](poly.md)** — polycopié (`P1`–`P7`, `P9`, `P13`–`P15`)
      et, pour ses exercices, **[`exercices.md`](exercices.md)** (`EXO1`–`EXO5`)
    - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`) ; en LaTeX, aussi **[`latex.md`](latex.md#transparents)**
    - **[`td.md`](td.md)** — TD et corrigés ; en LaTeX, aussi **[`latex.md`](latex.md)**
@@ -140,7 +140,7 @@ réordonner, fusionner ou scinder les règles.
 | Fichier | Espace |
 |---|---|
 | `communes.md` | `C1`–`C7` |
-| `poly.md` | `P1`–`P7`, `P9`, `P13`, `P14` |
+| `poly.md` | `P1`–`P7`, `P9`, `P13`–`P15` |
 | `exercices.md` | `EXO1`–`EXO5` |
 | `slides.md` | `SL1`–`SL16` |
 | `td.md` | `TD1`, `TD4`, `TD5`, `TD10`–`TD12` |
