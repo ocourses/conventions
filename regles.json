@@ -484,9 +484,9 @@
       "garanties": []
     },
     "TP2": {
-      "titre": "Le calcul d'abord sur feuille, quand il guide le code",
+      "titre": "Le papier et le crayon servent à prévoir et à analyser",
       "page": "tp.md",
-      "ancre": "tp2--le-calcul-dabord-sur-feuille-quand-il-guide-le-code",
+      "ancre": "tp2--le-papier-et-le-crayon-servent-à-prévoir-et-à-analyser",
       "cours": "tous",
       "garanties": []
     },
@@ -535,6 +535,48 @@
       "garanties": [
         "exacte"
       ]
+    },
+    "TP9": {
+      "titre": "Répartir les activités sur l'ensemble des TP",
+      "page": "tp.md",
+      "ancre": "tp9--répartir-les-activités-sur-lensemble-des-tp",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP10": {
+      "titre": "Confronter l'expérience à la théorie",
+      "page": "tp.md",
+      "ancre": "tp10--confronter-lexpérience-à-la-théorie",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP11": {
+      "titre": "Faire varier les paramètres, et expliquer leur effet",
+      "page": "tp.md",
+      "ancre": "tp11--faire-varier-les-paramètres-et-expliquer-leur-effet",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP12": {
+      "titre": "Juger un résultat avant de s'en servir",
+      "page": "tp.md",
+      "ancre": "tp12--juger-un-résultat-avant-de-sen-servir",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP13": {
+      "titre": "Programmer pour comprendre, puis utiliser un outil reconnu",
+      "page": "tp.md",
+      "ancre": "tp13--programmer-pour-comprendre-puis-utiliser-un-outil-reconnu",
+      "cours": "tous",
+      "garanties": []
+    },
+    "TP14": {
+      "titre": "Le sujet commence par la mise en place, et le notebook reste facultatif",
+      "page": "tp.md",
+      "ancre": "tp14--le-sujet-commence-par-la-mise-en-place-et-le-notebook-reste-facultatif",
+      "cours": "tous",
+      "garanties": []
     },
     "VC2": {
       "titre": "Le numéro dit où en est le cours",
