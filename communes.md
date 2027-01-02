@@ -104,6 +104,27 @@ deux notations. Le passage qui explique que $f'(x)$ est un nombre et $\mathrm{d}
 application linéaire emploie les deux, même si le reste du cours n'en garde qu'une. Un
 commentaire le dit dans la source, pour que personne ne le « corrige ».
 
+**Un signe ajouté à un symbole garde le même sens dans tout le cours.** Un indice, une barre, un
+chapeau ou un exposant se lit alors sans définition nouvelle. Avant d'en ajouter un, se demander
+ce qu'il dit :
+
+- **Ce qui ne varie pas ne s'écrit pas.** Un paramètre fixé par l'hypothèse est nommé une fois,
+  dans la définition. Il revient dans la notation là où il varie.
+- **Un signe qui ne distingue rien se retire.** Le chapeau de $\hat{J}(u) = J(u, x(u))$ sert tant
+  que $J(u, x)$ sert aussi ; ensuite, $J(u)$ suffit.
+- **Une dépendance ne s'écrit que si elle est vraie.** $p_u$ veut dire que $p$ se calcule à partir
+  de $u$. Un multiplicateur dont on affirme seulement l'existence se note $p$.
+- **L'énoncé porte l'indice, la formule s'en passe** : « soient $x = x_u$ et $p = p_u$ », puis
+  $H(t, x, p, u)$.
+
+> Avant : $\mathcal{U}_{x_0, t_f}$ dans trente énoncés où $x_0$ et $t_f$ sont fixés.
+>
+> Après : $\mathcal{U}$, et la définition dit que l'ensemble dépend de $x_0$ et de $t_f$. Là où
+> $x_0$ varie, on écrit « $u$ est admissible pour $x_0$ ».
+
+Le cours écrit ces choix, avec leur raison, dans une page de son dépôt, comme
+`docs/notations.md`.
+
 ### C3 — Des macros pour les notations, et une page qui les réunit
 
 Une notation qui a une macro s'écrit avec elle : `\abs{u_n - \ell}`, et non
