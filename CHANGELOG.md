@@ -13,6 +13,10 @@ git -C conventions describe --tags --always
 
 ---
 
+## Non publié
+
+- **`C2` est complétée** (`communes.md`) : un signe ajouté à un symbole (indice, barre, chapeau, exposant) garde le même sens dans tout le cours ; ce qui ne varie pas ne s'écrit pas, un signe qui ne distingue rien se retire, une dépendance ne s'écrit que si elle est vraie. Aucun identifiant ne change. Tirée de la reprise des notations du cours de contrôle optimal.
+
 ## v3.5.0 — 2027-01-01
 
 - **Une règle pour les courbes** (`illustrations.md`, `ILL6`) : des courbes que chacun distingue. La couleur ne suffit jamais : deux signes au moins par courbe (couleur et style de trait ou marqueur), palette d'Okabe et Ito, une légende par panneau, références en noir fin, style partagé par une fonction. `tp.md` (`TP6`) y renvoie. Aucun identifiant ne change.
