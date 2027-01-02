@@ -13,7 +13,7 @@ git -C conventions describe --tags --always
 
 ---
 
-## Non publié
+## v3.6.0 — 2027-01-02
 
 - **`C2` est complétée** (`communes.md`) : un signe ajouté à un symbole (indice, barre, chapeau, exposant) garde le même sens dans tout le cours ; ce qui ne varie pas ne s'écrit pas, un signe qui ne distingue rien se retire, une dépendance ne s'écrit que si elle est vraie. Aucun identifiant ne change. Tirée de la reprise des notations du cours de contrôle optimal.
 
